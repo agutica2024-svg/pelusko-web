@@ -62,3 +62,35 @@ function pay(){
 window.addEventListener('storage',function(e){if(e.key===KEY)paint()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
+
+/* Nieve de Navidad (del 1 de diciembre al 7 de enero) */
+(function(){
+  var d=new Date(),m=d.getMonth(),day=d.getDate();
+  if(!((m===11)||(m===0&&day<=7)))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function start(){
+    var c=document.createElement('canvas');c.id='pk-nieve';c.setAttribute('aria-hidden','true');
+    c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150';
+    document.body.appendChild(c);
+    var x=c.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2),F=[];
+    function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+    size();addEventListener('resize',size);
+    var N=W<700?22:45;
+    function nuevo(top){return{x:Math.random()*W,y:top?-20:Math.random()*H,r:9+Math.random()*12,v:.4+Math.random()*.9,o:Math.random()*6.28,a:.5+Math.random()*.5,g:Math.random()<.55}}
+    for(var i=0;i<N;i++)F.push(nuevo(false));
+    var on=true;document.addEventListener('visibilitychange',function(){on=!document.hidden;if(on)requestAnimationFrame(loop)});
+    function loop(){
+      if(!on)return;
+      x.clearRect(0,0,W,H);
+      for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.o+=.012;f.x+=Math.sin(f.o)*.5;
+        if(f.y>H+20){F[i]=nuevo(true);continue}
+        x.globalAlpha=f.a;
+        if(f.g){x.font=f.r*1.8+'px sans-serif';x.fillStyle='#9CC8EC';x.shadowColor='rgba(35,48,92,.25)';x.shadowBlur=3;x.fillText('❄',f.x,f.y)}
+        else{x.beginPath();x.arc(f.x,f.y,f.r/4,0,6.28);x.fillStyle='#fff';x.shadowColor='rgba(35,48,92,.35)';x.shadowBlur=4;x.fill()}
+      }
+      x.globalAlpha=1;x.shadowBlur=0;requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
