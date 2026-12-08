@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gracias por tu pedido · Pelusko</title><meta name="robots" content="noindex">
+<meta name="description" content="Pelusko: quitapelos y accesorios para casas con perros y gatos. Limpieza rápida, sin pilas y reutilizable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<style>
+:root{--ink:#23305C;--cream:#FDFAF5;--coral:#EE6A4D;--mint:#EAF6F3;--sun:#FFF1D6;--blush:#FFE6DD;--muted:#4E5676}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#FFFDF9;line-height:1.55}
+h1,h2,h3,.brand{font-family:'Fredoka',system-ui,sans-serif;margin:0}
+a{color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid #EFEAE3}
+.nav{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:30px;font-weight:600;letter-spacing:-1px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);margin-left:8px}
+.cart:hover{background:var(--cream)}
+.cart .count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--coral);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.nav nav a{text-decoration:none;font-weight:700;padding:10px 0}
+.hero{background:#F5ECDF}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:64px;padding-bottom:64px}
+.hero-text{flex:1 1 460px;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.03;font-weight:700;letter-spacing:-1px}
+.hero p{font-size:20px;margin:0;max-width:520px;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent}
+.hero-art{flex:0 1 380px;aspect-ratio:1;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.hero-art svg{width:68%;height:auto}
+section{padding:64px 0}
+.section-title{font-size:clamp(30px,4vw,40px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:23px;font-weight:600}
+.card p{margin:0}
+.prod{border:2px solid #EFEAE3;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.prod .ph svg{width:46%;height:auto}
+.prod .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{font-size:22px;font-weight:600}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--sun);border-radius:999px;padding:4px 12px}
+.prod p{margin:0;color:var(--muted)}
+.prod .list{margin:0;padding-left:20px;font-weight:600}
+.prod .btn{margin-top:auto;align-self:flex-start;font-size:15px;padding:10px 20px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:var(--cream);border-radius:22px;padding:26px}
+.step::before{counter-increment:s;content:counter(s);font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.step p{margin:0;color:var(--muted)}
+.about{background:var(--ink);color:#fff;border-radius:28px;padding:44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.about h2{font-size:36px}
+.about p{margin:0;font-size:18px;max-width:640px;opacity:.92}
+.about .txt{flex:1 1 380px;display:flex;flex-direction:column;gap:12px}
+.promo{background:#FFEDE6;border:2px solid #F7C9BB;border-radius:28px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.promo h2{font-size:clamp(28px,4vw,38px)}
+.promo p{margin:6px 0 0;font-size:18px;max-width:560px;color:var(--muted)}
+.promo h2 .pct{color:var(--coral)}
+.promo .small{font-size:14px;margin-top:10px}
+.promo .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pet{display:flex;flex-wrap:wrap;gap:28px;align-items:center;border:2px solid #EFEAE3;border-radius:28px;padding:32px;background:#fff}
+.pet .frame{flex:0 0 200px;aspect-ratio:1;border-radius:24px;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.pet .frame svg{width:55%}
+.pet .txt{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+.pet .txt p{margin:0;color:var(--muted);font-size:17px}
+.pet ol{margin:0;padding-left:20px;font-weight:600}
+.pet .frame.photo{flex:0 0 260px;aspect-ratio:auto;background:none;display:block;margin:0;position:relative}
+.pet .frame.photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:24px;display:block}
+.pet .frame.photo figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.pet .petname{font-family:"Fredoka",sans-serif;font-size:24px;font-weight:600;color:var(--ink)!important}
+@media(max-width:600px){.pet .frame.photo{flex-basis:100%}}
+.faq{max-width:820px}
+.faq details{border-bottom:2px solid #EFEAE3;padding:18px 4px}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:'Fredoka',sans-serif;font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--muted);font-size:17px}
+footer{border-top:1px solid #EFEAE3;padding:32px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+.hero-art{position:relative;background:none!important;border-radius:0!important;aspect-ratio:auto!important;flex:0 1 440px!important}
+.hero-art img{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.hero-badge{position:absolute;top:8%;right:6%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;transform:rotate(6deg)}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.catcard{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:2px solid #EFEAE3;border-radius:24px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.catcard:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(35,48,92,.10)}
+.catcard .ph{aspect-ratio:1;position:relative;background:#fff;border-bottom:2px solid #EFEAE3}
+.catcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px}
+.catcard .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.catcard h3{margin:0;font-size:20px}.catcard p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.catcard .btn{align-self:flex-start;margin-top:6px;white-space:nowrap;padding:10px 16px;font-size:15px}
+
+.xmasbar{background:#C8102E;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:9px 16px}
+.hero.xmas{background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.9) 0 3px,transparent 4px),radial-gradient(circle at 78% 12%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 40% 85%,rgba(255,255,255,.85) 0 3px,transparent 4px),radial-gradient(circle at 92% 70%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 25% 60%,rgba(255,255,255,.8) 0 2px,transparent 3px),radial-gradient(circle at 60% 30%,rgba(255,255,255,.8) 0 2px,transparent 3px),linear-gradient(160deg,#1F5E46 0%,#174A37 100%);color:#fff}
+.hero.xmas h1{color:#fff}.hero.xmas p{color:#E7F3EC}
+.hero.xmas .btn.primary{background:#C8102E;border-color:#C8102E}
+.hero.xmas .btn.ghost{color:#fff;border-color:#fff}
+.xmas-kicker{display:inline-block;align-self:flex-start;background:#fff;color:#C8102E;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:6px}
+.xmas-hat{position:absolute;width:23%;left:20%;top:3%;transform:rotate(-14deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.hero.xmas .hero-badge{background:#C8102E}
+</style>
+<style id="menu-lateral-css">
+.menu-btn,.menu-head,.menu-overlay{display:none}
+@media(max-width:820px){
+ .nav{flex-wrap:nowrap}
+ .nav .cart{margin-left:auto}
+ .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:0;border-radius:12px;background:transparent;cursor:pointer;order:3}
+ .menu-btn span{display:block;height:2.5px;border-radius:2px;background:#23305C}
+ .nav nav{position:fixed;top:0;right:0;bottom:0;width:min(82vw,320px);margin:0;padding:18px 22px 30px;background:#FBF7F2;box-shadow:-12px 0 40px rgba(35,48,92,.18);display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;z-index:1001;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto}
+ .nav nav a{padding:15px 4px;border-bottom:1px solid rgba(35,48,92,.1);font-size:1.08rem;color:#23305C}
+ .nav nav a:last-child{border-bottom:0}
+ .menu-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px;margin-bottom:6px;font-weight:800;font-size:1.15rem;color:#23305C}
+ .menu-close{width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1;color:#23305C;cursor:pointer}
+ .menu-overlay{display:block;position:fixed;inset:0;background:rgba(20,26,50,.45);opacity:0;pointer-events:none;transition:opacity .28s;z-index:1000}
+ body.menu-abierto{overflow:hidden}
+ body.menu-abierto header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;z-index:1000}
+ body.menu-abierto .nav nav{transform:none}
+ body.menu-abierto .menu-overlay{opacity:1;pointer-events:auto}
+}
+</style>
+<link rel="stylesheet" href="/css/pelusko.css?v=35b"></head>
+<body>
+
+<div class="xmasbar">🎄 Especial Navidad · Envío gratis a península y Baleares · Pide antes del 16 de diciembre y llega antes de Nochebuena 🎁</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/#inicio" aria-label="Pelusko, inicio">
+      <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#EE6A4D"/></svg>
+      Pelusko
+    </a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><span></span><span></span><span></span></button>
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <nav aria-label="Principal" id="menu-lateral"><div class="menu-head"><span>Menú</span><button class="menu-close" type="button" aria-label="Cerrar menú">&times;</button></div>
+      <a href="/tienda/">Tienda</a>
+      <a href="/#productos">Categorías</a>
+      <a href="/quitapelos/#como">Cómo funciona</a>
+      <a href="/#faq">Preguntas</a>
+      <a href="/#sobre">Sobre Pelusko</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="cart" href="/tienda/" aria-label="Tienda">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6.2"/></svg>
+      
+    </a>
+  </div>
+</header>
+
+<main class="cuenta"><div class="wrap" style="text-align:center;max-width:640px">
+<h1>¡Gracias por tu pedido! 🐾</h1>
+<p style="font-size:18px">Hemos recibido tu pago. Te llegará un e-mail de confirmación de Stripe y te enviamos el pedido en 3 a 5 días hábiles.</p>
+<p>Si te has creado una cuenta con el mismo e-mail, podrás ver el pedido y su seguimiento en <a href="/cuenta/#pedidos">Mi cuenta</a>.</p>
+<p>¿Alguna duda? Escríbenos a <a href="mailto:info@peluskoshop.com">info@peluskoshop.com</a> o llama al 672 518 746 (lunes a viernes de 09:00 a 13:00 h).</p>
+<a class="btn primary" href="/tienda/">Seguir comprando</a>
+</div></main>
+
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pelusko · peluskoshop.com</span>
+    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/fabricantes.html">Fabricantes</a> · <a href="/condiciones-de-venta.html">Condiciones de venta</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></span>
+  </div>
+</footer>
+
+<script>(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-lateral'),o=document.querySelector('.menu-overlay');if(!b||!n)return;
+function set(a){document.body.classList.toggle('menu-abierto',a);b.setAttribute('aria-expanded',a);}
+b.addEventListener('click',function(){set(!document.body.classList.contains('menu-abierto'))});
+o.addEventListener('click',function(){set(false)});
+n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
+<script src="/js/config.js?v=35"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=35"></script><script src="/js/carrito.js?v=35"></script><script>try{localStorage.removeItem("pelusko_cart")}catch(e){}</script></body>
+</html>
