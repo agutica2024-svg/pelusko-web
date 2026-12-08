@@ -85,7 +85,7 @@ footer a{color:var(--muted)}
  body.menu-abierto .menu-overlay{opacity:1;pointer-events:auto}
 }
 </style>
-</head>
+<link rel="stylesheet" href="/css/pelusko.css?v=33"></head>
 <body>
 
 <header>
@@ -145,5 +145,5 @@ b.addEventListener('click',function(){set(!document.body.classList.contains('men
 o.addEventListener('click',function(){set(false)});
 n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
-</body>
+<script src="/js/config.js?v=33"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=33"></script></body>
 </html>
