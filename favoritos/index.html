@@ -127,7 +127,7 @@ footer a{color:var(--muted)}
  body.menu-abierto .menu-overlay{opacity:1;pointer-events:auto}
 }
 </style>
-<link rel="stylesheet" href="/css/pelusko.css?v=34b"></head>
+<link rel="stylesheet" href="/css/pelusko.css?v=35b"></head>
 <body>
 
 <div class="xmasbar">🎄 Especial Navidad · Envío gratis a península y Baleares · Pide antes del 16 de diciembre y llega antes de Nochebuena 🎁</div>
@@ -174,7 +174,7 @@ b.addEventListener('click',function(){set(!document.body.classList.contains('men
 o.addEventListener('click',function(){set(false)});
 n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
-<script src="/js/config.js?v=34"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=34"></script><script>
+<script src="/js/config.js?v=35"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=35"></script><script src="/js/carrito.js?v=35"></script><script>
 (function(){
 var P=window.Pelusko,box=document.getElementById('favs'),todos=null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -185,7 +185,7 @@ function pinta(){
    :'<p class="empty">Aún no tienes favoritos. Pulsa el ❤️ en las fotos de la tienda para guardarlos aquí.</p><a class="btn primary" href="/tienda/">Ir a la tienda</a>';
   box.querySelectorAll('[data-fav]').forEach(function(card){var b=document.createElement('button');b.type='button';b.className='heart on';b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';b.setAttribute('aria-label','Quitar de favoritos');b.onclick=function(e){e.preventDefault();P.toggleFav(card.dataset.fav)};card.querySelector('.ph').appendChild(b)});
 }
-fetch('/productos.json?v=34').then(function(r){return r.json()}).then(function(d){todos=d;pinta()});
+fetch('/productos.json?v=35').then(function(r){return r.json()}).then(function(d){todos=d;pinta()});
 document.addEventListener('pk:favs',pinta);
 })();
 </script></body>
