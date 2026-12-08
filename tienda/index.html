@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%2323305C'%3E%3Ccircle cx='60' cy='62' r='42'/%3E%3Ccircle cx='100' cy='62' r='13'/%3E%3Ccircle cx='94.6' cy='82' r='13'/%3E%3Ccircle cx='80' cy='96.6' r='13'/%3E%3Ccircle cx='60' cy='102' r='13'/%3E%3Ccircle cx='40' cy='96.6' r='13'/%3E%3Ccircle cx='25.4' cy='82' r='13'/%3E%3Ccircle cx='20' cy='62' r='13'/%3E%3Ccircle cx='25.4' cy='42' r='13'/%3E%3Ccircle cx='40' cy='27.4' r='13'/%3E%3Ccircle cx='60' cy='22' r='13'/%3E%3Ccircle cx='80' cy='27.4' r='13'/%3E%3Ccircle cx='94.6' cy='42' r='13'/%3E%3C/g%3E%3Ccircle cx='45' cy='58' r='11' fill='%23fff'/%3E%3Ccircle cx='75' cy='58' r='11' fill='%23fff'/%3E%3Ccircle cx='48' cy='61' r='5.5' fill='%2323305C'/%3E%3Ccircle cx='78' cy='61' r='5.5' fill='%2323305C'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <style>
 :root{--ink:#23305C;--cream:#FDFAF5;--coral:#EE6A4D;--mint:#EAF6F3;--sun:#FFF1D6;--blush:#FFE6DD;--muted:#4E5676}
 *{box-sizing:border-box}
@@ -87,7 +87,9 @@ footer a{color:var(--muted)}
 .shop-hero h1{font-size:clamp(36px,5vw,56px);font-weight:700}.shop-hero p{margin:0;font-size:19px;color:var(--muted);max-width:640px}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.chips a{text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;background:#fff}
 .cat{scroll-margin-top:90px}.cat p.lead{margin:-12px 0 24px;color:var(--muted);font-size:17px}
-.prod .ph{aspect-ratio:1;background:#fff;border-bottom:2px solid #EFEAE3}.prod .ph img{width:100%;height:100%;object-fit:contain;padding:14px}
+.prod .ph{aspect-ratio:1;background:#fff;border-bottom:2px solid #EFEAE3;position:relative;overflow:hidden}.prod .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
+.prod .ph.donut{position:relative;overflow:hidden}.ph.donut .crop{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 43.3% 23.7% at 50% 50%,#000 86%,transparent 100%);mask-image:radial-gradient(ellipse 43.3% 23.7% at 50% 50%,#000 86%,transparent 100%)}.prod .ph.donut img{position:absolute;width:264.1%;height:auto;max-width:none;left:-82.07%;top:-19.13%;right:auto;bottom:auto;padding:0;object-fit:fill;aspect-ratio:1}
+.fab{font-size:12px;line-height:1.4;color:var(--muted)}
 .brandline{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 .price{font-family:'Fredoka',sans-serif;font-size:26px;font-weight:600}
 .prod select{font:inherit;font-weight:600;padding:10px 12px;border-radius:12px;border:2px solid #EFEAE3;background:#fff;color:var(--ink)}
@@ -96,6 +98,31 @@ footer a{color:var(--muted)}
 .soon{font-size:13px;color:var(--muted)}
 .info{background:var(--mint);border-radius:22px;padding:24px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .info b{display:block;font-family:'Fredoka',sans-serif;font-size:18px}
+
+.cattiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px;max-width:720px}
+.cattiles a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:700;background:#fff;border:2px solid #EFEAE3;border-radius:20px;padding:10px 8px 12px;transition:transform .15s}
+.cattiles a:hover{transform:translateY(-3px);border-color:var(--ink)}
+.cattiles img{width:100%;aspect-ratio:1;object-fit:contain}
+@media(max-width:560px){.cattiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style id="menu-lateral-css">
+.menu-btn,.menu-head,.menu-overlay{display:none}
+@media(max-width:820px){
+ .nav{flex-wrap:nowrap}
+ .nav .cart{margin-left:auto}
+ .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:0;border-radius:12px;background:transparent;cursor:pointer;order:3}
+ .menu-btn span{display:block;height:2.5px;border-radius:2px;background:#23305C}
+ .nav nav{position:fixed;top:0;right:0;bottom:0;width:min(82vw,320px);margin:0;padding:18px 22px 30px;background:#FBF7F2;box-shadow:-12px 0 40px rgba(35,48,92,.18);display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;z-index:1001;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto}
+ .nav nav a{padding:15px 4px;border-bottom:1px solid rgba(35,48,92,.1);font-size:1.08rem;color:#23305C}
+ .nav nav a:last-child{border-bottom:0}
+ .menu-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px;margin-bottom:6px;font-weight:800;font-size:1.15rem;color:#23305C}
+ .menu-close{width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1;color:#23305C;cursor:pointer}
+ .menu-overlay{display:block;position:fixed;inset:0;background:rgba(20,26,50,.45);opacity:0;pointer-events:none;transition:opacity .28s;z-index:1000}
+ body.menu-abierto{overflow:hidden}
+ body.menu-abierto header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;z-index:1000}
+ body.menu-abierto .nav nav{transform:none}
+ body.menu-abierto .menu-overlay{opacity:1;pointer-events:auto}
+}
 </style>
 </head>
 <body>
@@ -107,7 +134,9 @@ footer a{color:var(--muted)}
       <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#EE6A4D"/></svg>
       Pelusko
     </a>
-    <nav aria-label="Principal">
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><span></span><span></span><span></span></button>
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <nav aria-label="Principal" id="menu-lateral"><div class="menu-head"><span>Menú</span><button class="menu-close" type="button" aria-label="Cerrar menú">&times;</button></div>
       <a href="/tienda/">Tienda</a>
       <a href="/#como">Cómo funciona</a>
       <a href="/#faq">Preguntas</a>
@@ -124,7 +153,7 @@ footer a{color:var(--muted)}
 <div class="shop-hero"><div class="wrap">
 <h1>Tienda Pelusko</h1>
 <p>Lo que de verdad usan los perros y gatos en casa: camas cómodas, comederos para comer despacio y rascadores que salvan tu sofá.</p>
-<div class="chips"><a href="#camas">Camas para perros y gatos</a><a href="#comederos">Comederos y alfombras de lamer</a><a href="#gatos">Para gatos</a></div>
+<div class="cattiles"><a href="#camas"><img src="https://odoo.grupoyagu.com/web/image/product.template/46318/image" alt="Camas" loading="lazy"><span>Camas</span></a><a href="#comederos"><img src="https://odoo.grupoyagu.com/web/image/product.template/46776/image" alt="Comederos" loading="lazy"><span>Comederos</span></a><a href="#gatos"><img src="https://odoo.grupoyagu.com/web/image/product.template/46876/image" alt="Para gatos" loading="lazy"><span>Para gatos</span></a><a href="#accesorios"><img src="https://odoo.grupoyagu.com/web/image/product.template/29993/image" alt="Accesorios" loading="lazy"><span>Accesorios</span></a></div>
 </div></div>
 <section class="cat" id="camas"><div class="wrap">
 <h2 class="section-title">Camas para perros y gatos</h2><p class="lead">Camas cómodas, con bordes para apoyar la cabeza, en las tallas que más se usan.</p>
@@ -132,179 +161,311 @@ footer a{color:var(--muted)}
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/47024/image" alt="Cuna Beti beige estampada" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Perro pequeño</span>
-    <span class="brandline">Marca: Yagu</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p01">Ref. 1128225</span></span>
     <h3>Cuna Beti beige estampada</h3>
     <p>Cama rectangular con bordes acolchados para apoyar la cabeza. Tejido suave en beige con flores claras que combina con cualquier salón.</p>
     <span class="tag" style="background:var(--cream)">60 × 45 × 14 cm · perro pequeño</span>
-    <div class="buy"><span class="price" data-price="p01">24,99 €</span><a class="btn primary" data-buy="p01" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p01">29,99 €</span><a class="btn primary" data-buy="p01" href="#" rel="noopener">Comprar</a></div>
   </div>
 </article><article class="prod" data-id="p02">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/47006/image" alt="Cuna Gulliver gris geométrica" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Más vendida</span>
-    <span class="brandline">Marca: Yagu</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p02">Ref. 1128181</span></span>
     <h3>Cuna Gulliver gris geométrica</h3>
     <p>Cama mullida con bordes altos y estampado geométrico gris. Ideal para perros pequeños y medianos que duermen hechos una bola.</p>
     <span class="tag" style="background:var(--cream)">74 × 60 × 21 cm · perro pequeño-mediano</span>
-    <div class="buy"><span class="price" data-price="p02">39,99 €</span><a class="btn primary" data-buy="p02" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p02">44,99 €</span><a class="btn primary" data-buy="p02" href="#" rel="noopener">Comprar</a></div>
   </div>
 </article><article class="prod" data-id="p03">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46998/image" alt="Cuna Confort Grasse de rayas" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">2 tallas</span>
-    <span class="brandline">Marca: Yagu</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p03">Ref. 1128149</span></span>
     <h3>Cuna Confort Grasse de rayas</h3>
     <p>Cama confort de rayas con cojín interior grueso y bordes altos que dan sensación de refugio. Muy cómoda para siestas largas.</p>
     <select aria-label="Talla de Cuna Confort Grasse de rayas" data-sel="p03"><option value="0">74 × 60 cm · pequeño-mediano</option><option value="1">84 × 69 cm · mediano</option></select>
-    <div class="buy"><span class="price" data-price="p03">54,99 €</span><a class="btn primary" data-buy="p03" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p03">64,99 €</span><a class="btn primary" data-buy="p03" href="#" rel="noopener">Comprar</a></div>
   </div>
 </article><article class="prod" data-id="p04">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/47018/image" alt="Cuna Confort verde de topitos" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Perro mediano</span>
-    <span class="brandline">Marca: Yagu</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p04">Ref. 1128202</span></span>
     <h3>Cuna Confort verde de topitos</h3>
     <p>Cama confort con cojín interior acolchado y bordes altos, en verde con topitos. Pensada para perros medianos.</p>
     <span class="tag" style="background:var(--cream)">84 × 69 × 23 cm · perro mediano</span>
-    <div class="buy"><span class="price" data-price="p04">59,99 €</span><a class="btn primary" data-buy="p04" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p04">64,99 €</span><a class="btn primary" data-buy="p04" href="#" rel="noopener">Comprar</a></div>
   </div>
 </article><article class="prod" data-id="p05">
-  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41904/image" alt="Cama donut antiestrés" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="ph donut"><div class="crop"><img src="https://odoo.grupoyagu.com/web/image/product.template/41904/image" alt="Cama donut antiestrés · Rosa" style="filter:saturate(1.1)"></div></div>
+  <div class="body">
+    <span class="tag">Color rosa</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p05">Ref. 1127368</span></span>
+    <h3>Cama donut antiestrés · Rosa</h3>
+    <p>Cama redonda de pelo largo y suave con bordes mullidos donde tu perro o gato se hunde y se siente protegido. Ayuda a calmar a los peludos nerviosos.</p>
+    <span class="tag" style="background:var(--cream)">65 × 65 × 15 cm · gato o perro pequeño</span>
+    <div class="buy"><span class="price" data-price="p05">34,99 €</span><a class="btn primary" data-buy="p05" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p06">
+  <div class="ph donut"><div class="crop"><img src="https://odoo.grupoyagu.com/web/image/product.template/41904/image" alt="Cama donut antiestrés · Turquesa" style="filter:hue-rotate(170deg) saturate(0.9)"></div></div>
+  <div class="body">
+    <span class="tag">Color turquesa</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p06">Ref. 1127368</span></span>
+    <h3>Cama donut antiestrés · Turquesa</h3>
+    <p>Cama redonda de pelo largo y suave con bordes mullidos donde tu perro o gato se hunde y se siente protegido. Ayuda a calmar a los peludos nerviosos.</p>
+    <span class="tag" style="background:var(--cream)">65 × 65 × 15 cm · gato o perro pequeño</span>
+    <div class="buy"><span class="price" data-price="p06">34,99 €</span><a class="btn primary" data-buy="p06" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p07">
+  <div class="ph donut"><div class="crop"><img src="https://odoo.grupoyagu.com/web/image/product.template/41904/image" alt="Cama donut antiestrés · Lila" style="filter:hue-rotate(-45deg) saturate(0.65) brightness(1.05)"></div></div>
+  <div class="body">
+    <span class="tag">Color lila</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p07">Ref. 1127368</span></span>
+    <h3>Cama donut antiestrés · Lila</h3>
+    <p>Cama redonda de pelo largo y suave con bordes mullidos donde tu perro o gato se hunde y se siente protegido. Ayuda a calmar a los peludos nerviosos.</p>
+    <span class="tag" style="background:var(--cream)">65 × 65 × 15 cm · gato o perro pequeño</span>
+    <div class="buy"><span class="price" data-price="p07">34,99 €</span><a class="btn primary" data-buy="p07" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p08">
+  <div class="ph donut"><div class="crop"><img src="https://odoo.grupoyagu.com/web/image/product.template/41904/image" alt="Cama donut antiestrés · Gris perla" style="filter:grayscale(1) brightness(1.15)"></div></div>
+  <div class="body">
+    <span class="tag">Color gris perla</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p08">Ref. 1127368</span></span>
+    <h3>Cama donut antiestrés · Gris perla</h3>
+    <p>Cama redonda de pelo largo y suave con bordes mullidos donde tu perro o gato se hunde y se siente protegido. Ayuda a calmar a los peludos nerviosos.</p>
+    <span class="tag" style="background:var(--cream)">65 × 65 × 15 cm · gato o perro pequeño</span>
+    <div class="buy"><span class="price" data-price="p08">34,99 €</span><a class="btn primary" data-buy="p08" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p09">
+  <div class="ph donut"><div class="crop"><img src="https://odoo.grupoyagu.com/web/image/product.template/41904/image" alt="Cama donut antiestrés · Antracita" style="filter:grayscale(1) brightness(0.55) contrast(1.2)"></div></div>
+  <div class="body">
+    <span class="tag">Color antracita</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p09">Ref. 1127368</span></span>
+    <h3>Cama donut antiestrés · Antracita</h3>
+    <p>Cama redonda de pelo largo y suave con bordes mullidos donde tu perro o gato se hunde y se siente protegido. Ayuda a calmar a los peludos nerviosos.</p>
+    <span class="tag" style="background:var(--cream)">65 × 65 × 15 cm · gato o perro pequeño</span>
+    <div class="buy"><span class="price" data-price="p09">34,99 €</span><a class="btn primary" data-buy="p09" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p20">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46318/image" alt="Cama donut de pana · Malva" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Novedad</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p20">Ref. 1128032</span></span>
+    <h3>Cama donut de pana · Malva</h3>
+    <p>Cama redonda de pana ancha muy suave, con bordes altos y mullidos para que se acurruque. Un color malva que queda precioso en casa.</p>
+    <span class="tag" style="background:var(--cream)">52 × 52 × 13 cm · gato o perro mini</span>
+    <div class="buy"><span class="price" data-price="p20">34,99 €</span><a class="btn primary" data-buy="p20" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p21">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46317/image" alt="Cama donut de pana · Gris" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Novedad</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p21">Ref. 1128029</span></span>
+    <h3>Cama donut de pana · Gris</h3>
+    <p>Cama redonda de pana ancha muy suave, con bordes altos y mullidos para que se acurruque. Gris oscuro elegante que combina con todo.</p>
+    <span class="tag" style="background:var(--cream)">52 × 52 × 13 cm · gato o perro mini</span>
+    <div class="buy"><span class="price" data-price="p21">34,99 €</span><a class="btn primary" data-buy="p21" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p22">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46311/image" alt="Cuna Misi antiestrés beige" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Antiestrés</span>
-    <span class="brandline">Marca: Yagu</span>
-    <h3>Cama donut antiestrés</h3>
-    <p>Cama redonda de pelo suave y bordes mullidos donde tu perro o gato se hunde y se siente protegido. Ayuda a calmar a los peludos nerviosos. Color surtido.</p>
-    <span class="tag" style="background:var(--cream)">65 × 65 × 15 cm · gato o perro pequeño</span>
-    <div class="buy"><span class="price" data-price="p05">29,99 €</span><a class="btn primary" data-buy="p05" href="#" rel="noopener">Comprar</a></div>
+    <span class="brandline">Marca: Yagu · <span data-ref="p22">Ref. 1128017</span></span>
+    <h3>Cuna Misi antiestrés beige</h3>
+    <p>Cuna redonda de pelo suave con paredes altas que le rodean y le dan sensación de nido. Perfecta para gatos y perros pequeños que duermen hechos una bola.</p>
+    <span class="tag" style="background:var(--cream)">47 × 47 × 25 cm · gato o perro mini</span>
+    <div class="buy"><span class="price" data-price="p22">39,99 €</span><a class="btn primary" data-buy="p22" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p23">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/47035/image" alt="Cojín cueva antiestrés" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Para frioleros</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p23">Ref. 1128251</span></span>
+    <h3>Cojín cueva antiestrés</h3>
+    <p>Cojín de pelo suave con una capa por encima para que se meta debajo y duerma tapadito. Ideal para los que buscan esconderse entre las mantas.</p>
+    <span class="tag" style="background:var(--cream)">50 × 50 × 11 cm · gato o perro mini</span>
+    <div class="buy"><span class="price" data-price="p23">32,99 €</span><a class="btn primary" data-buy="p23" href="#" rel="noopener">Comprar</a></div>
   </div>
 </article></div></div></section><section class="cat" id="comederos"><div class="wrap">
 <h2 class="section-title">Comederos y alfombras de lamer</h2><p class="lead">Para que coman despacio, sin atracones y más tranquilos.</p>
-<div class="grid"><article class="prod" data-id="p06">
+<div class="grid"><article class="prod" data-id="p10">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46774/image" alt="Alfombra de lamer · perro" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Calma la ansiedad</span>
-    <span class="brandline">Marca: Duvo+</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p10">Ref. 7515987</span></span>
     <h3>Alfombra de lamer · perro</h3>
     <p>Alfombra de silicona para untar paté, yogur o premios. Lamer relaja, entretiene y ayuda en el baño, el cepillado o con petardos.</p>
     <span class="tag" style="background:var(--cream)">21,5 × 15 cm · gris</span>
-    <div class="buy"><span class="price" data-price="p06">9,99 €</span><a class="btn primary" data-buy="p06" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p10">12,99 €</span><a class="btn primary" data-buy="p10" href="#" rel="noopener">Comprar</a></div>
   </div>
-</article><article class="prod" data-id="p07">
+</article><article class="prod" data-id="p11">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46775/image" alt="Alfombra de lamer · gato" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Para gatos</span>
-    <span class="brandline">Marca: Duvo+</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p11">Ref. 7515988</span></span>
     <h3>Alfombra de lamer · gato</h3>
     <p>Versión gatuna de la alfombra de lamer, con forma de gato. Para servir su comida húmeda o premios y que coma más despacio.</p>
     <span class="tag" style="background:var(--cream)">18 × 16 cm · lila</span>
-    <div class="buy"><span class="price" data-price="p07">9,99 €</span><a class="btn primary" data-buy="p07" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p11">12,99 €</span><a class="btn primary" data-buy="p11" href="#" rel="noopener">Comprar</a></div>
   </div>
-</article><article class="prod" data-id="p08">
+</article><article class="prod" data-id="p12">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46776/image" alt="Comedero antiestrés 4 en 1" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Come despacio</span>
-    <span class="brandline">Marca: Duvo+</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p12">Ref. 7515993</span></span>
     <h3>Comedero antiestrés 4 en 1</h3>
     <p>Comedero de goma con cuatro zonas de laberinto para que coma despacio. Evita atracones, gases y vómitos en perros comilones.</p>
     <span class="tag" style="background:var(--cream)">30 × 20 × 4 cm · gris</span>
-    <div class="buy"><span class="price" data-price="p08">19,99 €</span><a class="btn primary" data-buy="p08" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p12">22,99 €</span><a class="btn primary" data-buy="p12" href="#" rel="noopener">Comprar</a></div>
   </div>
-</article><article class="prod" data-id="p09">
+</article><article class="prod" data-id="p13">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30316/image" alt="Comedero lento Sensibowl Slomo" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Diseño</span>
-    <span class="brandline">Marca: Moderna</span>
+    <span class="brandline">Marca: Moderna · <span data-ref="p13">Ref. 9235074</span></span>
     <h3>Comedero lento Sensibowl Slomo</h3>
     <p>Comedero de diseño con relieves que obligan a comer más despacio. Patas antideslizantes y apto para lavavajillas.</p>
     <span class="tag" style="background:var(--cream)">950 ml · blanco</span>
-    <div class="buy"><span class="price" data-price="p09">16,99 €</span><a class="btn primary" data-buy="p09" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p13">19,99 €</span><a class="btn primary" data-buy="p13" href="#" rel="noopener">Comprar</a></div>
   </div>
-</article><article class="prod" data-id="p10">
+</article><article class="prod" data-id="p14">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/47167/image" alt="Comedero de acero con tornillos" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Básico</span>
-    <span class="brandline">Marca: Duvo+</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p14">Ref. 7543116</span></span>
     <h3>Comedero de acero con tornillos</h3>
     <p>Comedero de acero inoxidable que se atornilla a la jaula, transportín o parque para que no se vuelque. Fácil de limpiar.</p>
     <span class="tag" style="background:var(--cream)">21 cm</span>
-    <div class="buy"><span class="price" data-price="p10">9,99 €</span><a class="btn primary" data-buy="p10" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p14">14,99 €</span><a class="btn primary" data-buy="p14" href="#" rel="noopener">Comprar</a></div>
   </div>
-</article><article class="prod" data-id="p11">
+</article><article class="prod" data-id="p15">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30310/image" alt="Comedero Sensibowl para gatos" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Para gatos</span>
-    <span class="brandline">Marca: Moderna</span>
+    <span class="brandline">Marca: Moderna · <span data-ref="p15">Ref. 9235076</span></span>
     <h3>Comedero Sensibowl para gatos</h3>
     <p>Cuenco plano y bajo, cómodo para sus bigotes. Exterior mate, base antideslizante y apto para lavavajillas.</p>
     <span class="tag" style="background:var(--cream)">210 ml · blanco</span>
-    <div class="buy"><span class="price" data-price="p11">5,99 €</span><a class="btn primary" data-buy="p11" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p15">9,99 €</span><a class="btn primary" data-buy="p15" href="#" rel="noopener">Comprar</a></div>
   </div>
 </article></div></div></section><section class="cat" id="gatos"><div class="wrap">
-<h2 class="section-title">Para gatos: rascadores y juguetes</h2><p class="lead">Para que rasquen donde deben y se entretengan.</p>
-<div class="grid"><article class="prod" data-id="p12">
+<h2 class="section-title">Para gatos: casitas, rascadores y juguetes</h2><p class="lead">Para que rasquen donde deben, se escondan y se entretengan.</p>
+<div class="grid"><article class="prod" data-id="p16">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27171/image" alt="Rascador de cartón con catnip" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Protege el sofá</span>
-    <span class="brandline">Marca: Duvo+</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p16">Ref. 7517040</span></span>
     <h3>Rascador de cartón con catnip</h3>
     <p>Rascador plano de cartón corrugado con catnip incluido para atraerle. Protege tus muebles y se puede dejar en el suelo o apoyado en la pared.</p>
     <span class="tag" style="background:var(--cream)">50 × 13 × 6 cm</span>
-    <div class="buy"><span class="price" data-price="p12">8,99 €</span><a class="btn primary" data-buy="p12" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p16">12,99 €</span><a class="btn primary" data-buy="p16" href="#" rel="noopener">Comprar</a></div>
   </div>
-</article><article class="prod" data-id="p13">
+</article><article class="prod" data-id="p17">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46229/image" alt="Rascador poste Sole beige" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Clásico</span>
-    <span class="brandline">Marca: Duvo+</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p17">Ref. 7515813</span></span>
     <h3>Rascador poste Sole beige</h3>
     <p>Poste rascador de sisal con base estable, en tono beige que pega en cualquier casa. Perfecto para afilar uñas y estirarse.</p>
     <span class="tag" style="background:var(--cream)">30 × 30 × 45 cm</span>
-    <div class="buy"><span class="price" data-price="p13">24,99 €</span><a class="btn primary" data-buy="p13" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p17">29,99 €</span><a class="btn primary" data-buy="p17" href="#" rel="noopener">Comprar</a></div>
   </div>
-</article><article class="prod" data-id="p14">
+</article><article class="prod" data-id="p18">
   <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46232/image" alt="Rascador túnel Square gris" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">2 en 1</span>
-    <span class="brandline">Marca: Duvo+</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p18">Ref. 7515816</span></span>
     <h3>Rascador túnel Square gris</h3>
     <p>Rascador y escondite en uno: túnel de peluche para echarse la siesta con laterales de sisal para rascar.</p>
     <span class="tag" style="background:var(--cream)">30 × 30 × 28 cm</span>
-    <div class="buy"><span class="price" data-price="p14">44,99 €</span><a class="btn primary" data-buy="p14" href="#" rel="noopener">Comprar</a></div>
+    <div class="buy"><span class="price" data-price="p18">49,99 €</span><a class="btn primary" data-buy="p18" href="#" rel="noopener">Comprar</a></div>
   </div>
-</article><article class="prod" data-id="p15">
-  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27055/image" alt="Ratón con orejas peludas" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+</article><article class="prod" data-id="p19">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27055/image" alt="Pack juguetes para gatos" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Pack ahorro</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p19">Ref. 7517050 + 7517033 + 7500815</span></span>
+    <h3>Pack juguetes para gatos</h3>
+    <p>Tres en uno para que no se aburra: ratón con orejas peludas que despierta su instinto cazador, bola que suelta premios mientras rueda y hierba natural para cultivar en casa, que les ayuda con las bolas de pelo.</p>
+    <span class="tag" style="background:var(--cream)">Ratón + bola de premios + hierba 70 g</span>
+    <div class="buy"><span class="price" data-price="p19">14,99 €</span><a class="btn primary" data-buy="p19" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p24">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46876/image" alt="Casita cubo Frida malva" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Refugio</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p24">Ref. 1128075</span></span>
+    <h3>Casita cubo Frida malva</h3>
+    <p>Casita en forma de cubo con entrada redonda: un refugio cerrado y tranquilo para que tu gato se esconda y descanse.</p>
+    <span class="tag" style="background:var(--cream)">33 × 33 × 33 cm</span>
+    <div class="buy"><span class="price" data-price="p24">42,99 €</span><a class="btn primary" data-buy="p24" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p25">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46249/image" alt="Iglú Louise" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Refugio</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p25">Ref. 1127841</span></span>
+    <h3>Iglú Louise</h3>
+    <p>Iglú acolchado con entrada redonda. A los gatos y perros mini les encanta tener su propio escondite calentito.</p>
+    <span class="tag" style="background:var(--cream)">40 × 40 × 40 cm</span>
+    <div class="buy"><span class="price" data-price="p25">46,99 €</span><a class="btn primary" data-buy="p25" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article></div></div></section><section class="cat" id="accesorios"><div class="wrap">
+<h2 class="section-title">Accesorios: cepillado, paseo y juego</h2><p class="lead">Lo práctico del día a día: menos pelos en casa, agua en el paseo y juguetes.</p>
+<div class="grid"><article class="prod" data-id="p26">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/29993/image" alt="Cepillo doble de bambú" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Menos pelos</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p26">Ref. 7558009</span></span>
+    <h3>Cepillo doble de bambú</h3>
+    <p>Dos cepillos en uno: púas metálicas para desenredar y cerdas para dar brillo y recoger el pelo suelto. Mango de bambú.</p>
+    <span class="tag" style="background:var(--cream)">23 × 7 cm</span>
+    <div class="buy"><span class="price" data-price="p26">15,99 €</span><a class="btn primary" data-buy="p26" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p27">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46641/image" alt="Manta flannel beige" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Protege el sofá</span>
+    <span class="brandline">Marca: Yagu · <span data-ref="p27">Ref. 1128066</span></span>
+    <h3>Manta flannel beige</h3>
+    <p>Mantita suave de franela para su cama, el sofá o el coche. Protege tus muebles de los pelos y se lava fácil.</p>
+    <span class="tag" style="background:var(--cream)">60 × 50 cm</span>
+    <div class="buy"><span class="price" data-price="p27">12,99 €</span><a class="btn primary" data-buy="p27" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p28">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30013/image" alt="Bebedero de viaje" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Para el paseo</span>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p28">Ref. 7500100</span></span>
+    <h3>Bebedero de viaje</h3>
+    <p>Botella con cuenco integrado para darle agua en los paseos y viajes. Se lleva en la mano y no se derrama.</p>
+    <span class="tag" style="background:var(--cream)">250 ml · azul</span>
+    <div class="buy"><span class="price" data-price="p28">12,99 €</span><a class="btn primary" data-buy="p28" href="#" rel="noopener">Comprar</a></div>
+  </div>
+</article><article class="prod" data-id="p29">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46784/image" alt="Peluche oso Huggi" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Juguete</span>
-    <span class="brandline">Marca: Duvo+</span>
-    <h3>Ratón con orejas peludas</h3>
-    <p>Ratoncito de juguete con orejas de pelo que despiertan su instinto cazador. Ideal para jugar solo o contigo.</p>
-    <span class="tag" style="background:var(--cream)">13 × 11 cm</span>
-    <div class="buy"><span class="price" data-price="p15">4,99 €</span><a class="btn primary" data-buy="p15" href="#" rel="noopener">Comprar</a></div>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p29">Ref. 7516411</span></span>
+    <h3>Peluche oso Huggi</h3>
+    <p>Peluche suave para morder, abrazar y llevar a todas partes. Un compañero de siestas.</p>
+    <span class="tag" style="background:var(--cream)">38 × 17 cm</span>
+    <div class="buy"><span class="price" data-price="p29">13,99 €</span><a class="btn primary" data-buy="p29" href="#" rel="noopener">Comprar</a></div>
   </div>
-</article><article class="prod" data-id="p16">
-  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27033/image" alt="Bola dispensadora de premios" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+</article><article class="prod" data-id="p30">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41741/image" alt="Cuerda de algodón 4 nudos" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
   <div class="body">
     <span class="tag">Juguete</span>
-    <span class="brandline">Marca: Duvo+</span>
-    <h3>Bola dispensadora de premios</h3>
-    <p>Pelota que suelta premios mientras rueda. Entretiene, le hace moverse y le ayuda a comer despacio.</p>
-    <span class="tag" style="background:var(--cream)">5 cm · azul</span>
-    <div class="buy"><span class="price" data-price="p16">4,99 €</span><a class="btn primary" data-buy="p16" href="#" rel="noopener">Comprar</a></div>
-  </div>
-</article><article class="prod" data-id="p17">
-  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/31096/image" alt="Hierba natural para gatos" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
-  <div class="body">
-    <span class="tag">Bolas de pelo</span>
-    <span class="brandline">Marca: Duvo+</span>
-    <h3>Hierba natural para gatos</h3>
-    <p>Hierba para cultivar en casa. A los gatos les encanta mordisquearla y les ayuda a expulsar las bolas de pelo.</p>
-    <span class="tag" style="background:var(--cream)">70 g</span>
-    <div class="buy"><span class="price" data-price="p17">4,99 €</span><a class="btn primary" data-buy="p17" href="#" rel="noopener">Comprar</a></div>
+    <span class="brandline">Marca: Duvo+ · <span data-ref="p30">Ref. 7505028</span></span>
+    <h3>Cuerda de algodón 4 nudos</h3>
+    <p>Cuerda de algodón para jugar a tirar y morder. Ayuda a limpiar los dientes mientras juega.</p>
+    <span class="tag" style="background:var(--cream)">55 cm</span>
+    <div class="buy"><span class="price" data-price="p30">12,99 €</span><a class="btn primary" data-buy="p30" href="#" rel="noopener">Comprar</a></div>
   </div>
 </article></div></div></section>
 <section><div class="wrap"><div class="info">
-<div><b>Envío en 3–5 días hábiles</b>Península y Baleares. Los gastos de envío se muestran antes de pagar.</div>
+<div><b>Envío gratis en 3–5 días hábiles</b>A España peninsular y Baleares, en todos los productos.</div>
 <div><b>Pago seguro</b>Tarjeta, Apple Pay o Google Pay con Stripe.</div>
 <div><b>14 días para devolver</b>Si no te convence, te lo cambiamos o te devolvemos el dinero. <a href="/condiciones-de-venta.html">Condiciones de venta</a></div>
 <div><b>¿Dudas?</b><a href="mailto:info@peluskoshop.com">info@peluskoshop.com</a></div>
@@ -313,7 +474,7 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <span>© 2026 Pelusko · peluskoshop.com</span>
-    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/condiciones-de-venta.html">Condiciones de venta</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></span>
+    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/fabricantes.html">Fabricantes</a> · <a href="/condiciones-de-venta.html">Condiciones de venta</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></span>
   </div>
 </footer>
 
@@ -326,8 +487,9 @@ const PRODUCTOS = [
   "variantes": [
    {
     "talla": "60 × 45 × 14 cm · perro pequeño",
-    "precio": 24.99,
-    "enlace_stripe": ""
+    "precio": 29.99,
+    "ref": "1128225",
+    "enlace_stripe": "https://buy.stripe.com/8x2dRbc7uaZagZugmWbZe00"
    }
   ]
  },
@@ -337,8 +499,9 @@ const PRODUCTOS = [
   "variantes": [
    {
     "talla": "74 × 60 × 21 cm · perro pequeño-mediano",
-    "precio": 39.99,
-    "enlace_stripe": ""
+    "precio": 44.99,
+    "ref": "1128181",
+    "enlace_stripe": "https://buy.stripe.com/00w14pdby9V64cIdaKbZe01"
    }
   ]
  },
@@ -348,13 +511,15 @@ const PRODUCTOS = [
   "variantes": [
    {
     "talla": "74 × 60 cm · pequeño-mediano",
-    "precio": 54.99,
-    "enlace_stripe": ""
+    "precio": 64.99,
+    "ref": "1128149",
+    "enlace_stripe": "https://buy.stripe.com/cNi4gB8Vi9V6dNidaKbZe02"
    },
    {
     "talla": "84 × 69 cm · mediano",
-    "precio": 69.99,
-    "enlace_stripe": ""
+    "precio": 79.99,
+    "ref": "1128150",
+    "enlace_stripe": "https://buy.stripe.com/3cI00l5J62sEdNi7QqbZe03"
    }
   ]
  },
@@ -364,151 +529,321 @@ const PRODUCTOS = [
   "variantes": [
    {
     "talla": "84 × 69 × 23 cm · perro mediano",
-    "precio": 59.99,
-    "enlace_stripe": ""
+    "precio": 64.99,
+    "ref": "1128202",
+    "enlace_stripe": "https://buy.stripe.com/fZu4gB9Zm3wIeRm4EebZe04"
    }
   ]
  },
  {
   "id": "p05",
-  "nombre": "Cama donut antiestrés",
+  "nombre": "Cama donut antiestrés · Rosa",
   "variantes": [
    {
     "talla": "65 × 65 × 15 cm · gato o perro pequeño",
-    "precio": 29.99,
-    "enlace_stripe": ""
+    "precio": 34.99,
+    "ref": "1127368",
+    "enlace_stripe": "https://buy.stripe.com/bJe4gB9ZmebmaB60nYbZe05"
    }
   ]
  },
  {
   "id": "p06",
-  "nombre": "Alfombra de lamer · perro",
+  "nombre": "Cama donut antiestrés · Turquesa",
   "variantes": [
    {
-    "talla": "21,5 × 15 cm · gris",
-    "precio": 9.99,
-    "enlace_stripe": ""
+    "talla": "65 × 65 × 15 cm · gato o perro pequeño",
+    "precio": 34.99,
+    "ref": "1127368",
+    "enlace_stripe": "https://buy.stripe.com/3cI28tgnK5EQbFagmWbZe06"
    }
   ]
  },
  {
   "id": "p07",
-  "nombre": "Alfombra de lamer · gato",
+  "nombre": "Cama donut antiestrés · Lila",
   "variantes": [
    {
-    "talla": "18 × 16 cm · lila",
-    "precio": 9.99,
-    "enlace_stripe": ""
+    "talla": "65 × 65 × 15 cm · gato o perro pequeño",
+    "precio": 34.99,
+    "ref": "1127368",
+    "enlace_stripe": "https://buy.stripe.com/4gM6oJefC5EQbFa9YybZe07"
    }
   ]
  },
  {
   "id": "p08",
-  "nombre": "Comedero antiestrés 4 en 1",
+  "nombre": "Cama donut antiestrés · Gris perla",
   "variantes": [
    {
-    "talla": "30 × 20 × 4 cm · gris",
-    "precio": 19.99,
-    "enlace_stripe": ""
+    "talla": "65 × 65 × 15 cm · gato o perro pequeño",
+    "precio": 34.99,
+    "ref": "1127368",
+    "enlace_stripe": "https://buy.stripe.com/5kQ4gB6NaebmfVqb2CbZe08"
    }
   ]
  },
  {
   "id": "p09",
-  "nombre": "Comedero lento Sensibowl Slomo",
+  "nombre": "Cama donut antiestrés · Antracita",
   "variantes": [
    {
-    "talla": "950 ml · blanco",
-    "precio": 16.99,
-    "enlace_stripe": ""
+    "talla": "65 × 65 × 15 cm · gato o perro pequeño",
+    "precio": 34.99,
+    "ref": "1127368",
+    "enlace_stripe": "https://buy.stripe.com/00weVffjGgju38E5IibZe09"
    }
   ]
  },
  {
   "id": "p10",
-  "nombre": "Comedero de acero con tornillos",
+  "nombre": "Alfombra de lamer · perro",
   "variantes": [
    {
-    "talla": "21 cm",
-    "precio": 9.99,
-    "enlace_stripe": ""
+    "talla": "21,5 × 15 cm · gris",
+    "precio": 12.99,
+    "ref": "7515987",
+    "enlace_stripe": "https://buy.stripe.com/3cIaEZ5J64AM4cI0nYbZe0a"
    }
   ]
  },
  {
   "id": "p11",
-  "nombre": "Comedero Sensibowl para gatos",
+  "nombre": "Alfombra de lamer · gato",
   "variantes": [
    {
-    "talla": "210 ml · blanco",
-    "precio": 5.99,
-    "enlace_stripe": ""
+    "talla": "18 × 16 cm · lila",
+    "precio": 12.99,
+    "ref": "7515988",
+    "enlace_stripe": "https://buy.stripe.com/6oUeVf8Vi8R2fVqgmWbZe0b"
    }
   ]
  },
  {
   "id": "p12",
-  "nombre": "Rascador de cartón con catnip",
+  "nombre": "Comedero antiestrés 4 en 1",
   "variantes": [
    {
-    "talla": "50 × 13 × 6 cm",
-    "precio": 8.99,
-    "enlace_stripe": ""
+    "talla": "30 × 20 × 4 cm · gris",
+    "precio": 22.99,
+    "ref": "7515993",
+    "enlace_stripe": "https://buy.stripe.com/8x26oJefCffq5gMfiSbZe0c"
    }
   ]
  },
  {
   "id": "p13",
-  "nombre": "Rascador poste Sole beige",
+  "nombre": "Comedero lento Sensibowl Slomo",
   "variantes": [
    {
-    "talla": "30 × 30 × 45 cm",
-    "precio": 24.99,
-    "enlace_stripe": ""
+    "talla": "950 ml · blanco",
+    "precio": 19.99,
+    "ref": "9235074",
+    "enlace_stripe": "https://buy.stripe.com/5kQ3cx3AY4AMfVq8UubZe0d"
    }
   ]
  },
  {
   "id": "p14",
-  "nombre": "Rascador túnel Square gris",
+  "nombre": "Comedero de acero con tornillos",
   "variantes": [
    {
-    "talla": "30 × 30 × 28 cm",
-    "precio": 44.99,
-    "enlace_stripe": ""
+    "talla": "21 cm",
+    "precio": 14.99,
+    "ref": "7543116",
+    "enlace_stripe": "https://buy.stripe.com/00weVf2wUaZa38EgmWbZe0e"
    }
   ]
  },
  {
   "id": "p15",
-  "nombre": "Ratón con orejas peludas",
+  "nombre": "Comedero Sensibowl para gatos",
   "variantes": [
    {
-    "talla": "13 × 11 cm",
-    "precio": 4.99,
-    "enlace_stripe": ""
+    "talla": "210 ml · blanco",
+    "precio": 9.99,
+    "ref": "9235076",
+    "enlace_stripe": "https://buy.stripe.com/8x2bJ37Red7ibFa7QqbZe0f"
    }
   ]
  },
  {
   "id": "p16",
-  "nombre": "Bola dispensadora de premios",
+  "nombre": "Rascador de cartón con catnip",
   "variantes": [
    {
-    "talla": "5 cm · azul",
-    "precio": 4.99,
-    "enlace_stripe": ""
+    "talla": "50 × 13 × 6 cm",
+    "precio": 12.99,
+    "ref": "7517040",
+    "enlace_stripe": "https://buy.stripe.com/eVqcN77Re5EQ8sY1s2bZe0g"
    }
   ]
  },
  {
   "id": "p17",
-  "nombre": "Hierba natural para gatos",
+  "nombre": "Rascador poste Sole beige",
   "variantes": [
    {
-    "talla": "70 g",
-    "precio": 4.99,
-    "enlace_stripe": ""
+    "talla": "30 × 30 × 45 cm",
+    "precio": 29.99,
+    "ref": "7515813",
+    "enlace_stripe": "https://buy.stripe.com/14A8wR0oM1oAgZub2CbZe0h"
+   }
+  ]
+ },
+ {
+  "id": "p18",
+  "nombre": "Rascador túnel Square gris",
+  "variantes": [
+   {
+    "talla": "30 × 30 × 28 cm",
+    "precio": 49.99,
+    "ref": "7515816",
+    "enlace_stripe": "https://buy.stripe.com/5kQ9AV8Vi6IU5gM5IibZe0i"
+   }
+  ]
+ },
+ {
+  "id": "p19",
+  "nombre": "Pack juguetes para gatos",
+  "variantes": [
+   {
+    "talla": "Ratón + bola de premios + hierba 70 g",
+    "precio": 14.99,
+    "ref": "7517050 + 7517033 + 7500815",
+    "enlace_stripe": "https://buy.stripe.com/8x2eVf3AY4AMcJe0nYbZe0j"
+   }
+  ]
+ },
+ {
+  "id": "p20",
+  "nombre": "Cama donut de pana · Malva",
+  "variantes": [
+   {
+    "talla": "52 × 52 × 13 cm · gato o perro mini",
+    "precio": 34.99,
+    "ref": "1128032",
+    "enlace_stripe": "https://buy.stripe.com/cNi6oJ6Nad7i9x24EebZe0k"
+   }
+  ]
+ },
+ {
+  "id": "p21",
+  "nombre": "Cama donut de pana · Gris",
+  "variantes": [
+   {
+    "talla": "52 × 52 × 13 cm · gato o perro mini",
+    "precio": 34.99,
+    "ref": "1128029",
+    "enlace_stripe": "https://buy.stripe.com/dRm8wRc7u7MYdNi5IibZe0l"
+   }
+  ]
+ },
+ {
+  "id": "p22",
+  "nombre": "Cuna Misi antiestrés beige",
+  "variantes": [
+   {
+    "talla": "47 × 47 × 25 cm · gato o perro mini",
+    "precio": 39.99,
+    "ref": "1128017",
+    "enlace_stripe": "https://buy.stripe.com/dRm8wRfjG9V67oU7QqbZe0m"
+   }
+  ]
+ },
+ {
+  "id": "p23",
+  "nombre": "Cojín cueva antiestrés",
+  "variantes": [
+   {
+    "talla": "50 × 50 × 11 cm · gato o perro mini",
+    "precio": 32.99,
+    "ref": "1128251",
+    "enlace_stripe": "https://buy.stripe.com/aFa9AV9Zm1oA4cIc6GbZe0n"
+   }
+  ]
+ },
+ {
+  "id": "p24",
+  "nombre": "Casita cubo Frida malva",
+  "variantes": [
+   {
+    "talla": "33 × 33 × 33 cm",
+    "precio": 42.99,
+    "ref": "1128075",
+    "enlace_stripe": "https://buy.stripe.com/bJeeVf3AYd7ifVqgmWbZe0o"
+   }
+  ]
+ },
+ {
+  "id": "p25",
+  "nombre": "Iglú Louise",
+  "variantes": [
+   {
+    "talla": "40 × 40 × 40 cm",
+    "precio": 46.99,
+    "ref": "1127841",
+    "enlace_stripe": "https://buy.stripe.com/14A4gB3AYd7iaB69YybZe0p"
+   }
+  ]
+ },
+ {
+  "id": "p26",
+  "nombre": "Cepillo doble de bambú",
+  "variantes": [
+   {
+    "talla": "23 × 7 cm",
+    "precio": 15.99,
+    "ref": "7558009",
+    "enlace_stripe": "https://buy.stripe.com/7sYaEZc7uebmeRmgmWbZe0q"
+   }
+  ]
+ },
+ {
+  "id": "p27",
+  "nombre": "Manta flannel beige",
+  "variantes": [
+   {
+    "talla": "60 × 50 cm",
+    "precio": 12.99,
+    "ref": "1128066",
+    "enlace_stripe": "https://buy.stripe.com/eVq7sN0oM3wI9x2c6GbZe0r"
+   }
+  ]
+ },
+ {
+  "id": "p28",
+  "nombre": "Bebedero de viaje",
+  "variantes": [
+   {
+    "talla": "250 ml · azul",
+    "precio": 12.99,
+    "ref": "7500100",
+    "enlace_stripe": "https://buy.stripe.com/3cIaEZdbyebm5gM2w6bZe0s"
+   }
+  ]
+ },
+ {
+  "id": "p29",
+  "nombre": "Peluche oso Huggi",
+  "variantes": [
+   {
+    "talla": "38 × 17 cm",
+    "precio": 13.99,
+    "ref": "7516411",
+    "enlace_stripe": "https://buy.stripe.com/5kQcN74F24AM10w0nYbZe0t"
+   }
+  ]
+ },
+ {
+  "id": "p30",
+  "nombre": "Cuerda de algodón 4 nudos",
+  "variantes": [
+   {
+    "talla": "55 cm",
+    "precio": 12.99,
+    "ref": "7505028",
+    "enlace_stripe": "https://buy.stripe.com/00wfZjefCebm7oU0nYbZe0u"
    }
   ]
  }
@@ -516,10 +851,16 @@ const PRODUCTOS = [
 function eur(x){return x.toFixed(2).replace('.',',')+' €'}
 PRODUCTOS.forEach(p=>{
   const sel=document.querySelector(`[data-sel="${p.id}"]`), btn=document.querySelector(`[data-buy="${p.id}"]`), pr=document.querySelector(`[data-price="${p.id}"]`);
-  function upd(){const v=p.variantes[sel?+sel.value:0]; pr.textContent=eur(v.precio);
+  function upd(){const v=p.variantes[sel?+sel.value:0]; pr.textContent=eur(v.precio); const rf=document.querySelector(`[data-ref="${p.id}"]`); if(rf) rf.textContent='Ref. '+v.ref;
     if(v.enlace_stripe){btn.href=v.enlace_stripe;btn.textContent='Comprar';btn.classList.remove('disabled');btn.target='_blank'}
     else{btn.href='#';btn.textContent='Muy pronto';btn.classList.add('disabled')}}
   if(sel) sel.addEventListener('change',upd); upd();
 });
-</script>\n</body>
+</script>\n<script>(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-lateral'),o=document.querySelector('.menu-overlay');if(!b||!n)return;
+function set(a){document.body.classList.toggle('menu-abierto',a);b.setAttribute('aria-expanded',a);}
+b.addEventListener('click',function(){set(!document.body.classList.contains('menu-abierto'))});
+o.addEventListener('click',function(){set(false)});
+n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
+</body>
 </html>
