@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%2323305C'%3E%3Ccircle cx='60' cy='62' r='42'/%3E%3Ccircle cx='100' cy='62' r='13'/%3E%3Ccircle cx='94.6' cy='82' r='13'/%3E%3Ccircle cx='80' cy='96.6' r='13'/%3E%3Ccircle cx='60' cy='102' r='13'/%3E%3Ccircle cx='40' cy='96.6' r='13'/%3E%3Ccircle cx='25.4' cy='82' r='13'/%3E%3Ccircle cx='20' cy='62' r='13'/%3E%3Ccircle cx='25.4' cy='42' r='13'/%3E%3Ccircle cx='40' cy='27.4' r='13'/%3E%3Ccircle cx='60' cy='22' r='13'/%3E%3Ccircle cx='80' cy='27.4' r='13'/%3E%3Ccircle cx='94.6' cy='42' r='13'/%3E%3C/g%3E%3Ccircle cx='45' cy='58' r='11' fill='%23fff'/%3E%3Ccircle cx='75' cy='58' r='11' fill='%23fff'/%3E%3Ccircle cx='48' cy='61' r='5.5' fill='%2323305C'/%3E%3Ccircle cx='78' cy='61' r='5.5' fill='%2323305C'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <style>
 :root{--ink:#23305C;--cream:#FDFAF5;--coral:#EE6A4D;--mint:#EAF6F3;--sun:#FFF1D6;--blush:#FFE6DD;--muted:#4E5676}
 *{box-sizing:border-box}
@@ -66,6 +66,25 @@ footer a{color:var(--muted)}
 .legal ul{padding-left:22px}
 .legal .meta{color:var(--muted);font-size:14px}
 </style>
+<style id="menu-lateral-css">
+.menu-btn,.menu-head,.menu-overlay{display:none}
+@media(max-width:820px){
+ .nav{flex-wrap:nowrap}
+ .nav .cart{margin-left:auto}
+ .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:0;border-radius:12px;background:transparent;cursor:pointer;order:3}
+ .menu-btn span{display:block;height:2.5px;border-radius:2px;background:#23305C}
+ .nav nav{position:fixed;top:0;right:0;bottom:0;width:min(82vw,320px);margin:0;padding:18px 22px 30px;background:#FBF7F2;box-shadow:-12px 0 40px rgba(35,48,92,.18);display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;z-index:1001;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto}
+ .nav nav a{padding:15px 4px;border-bottom:1px solid rgba(35,48,92,.1);font-size:1.08rem;color:#23305C}
+ .nav nav a:last-child{border-bottom:0}
+ .menu-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px;margin-bottom:6px;font-weight:800;font-size:1.15rem;color:#23305C}
+ .menu-close{width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1;color:#23305C;cursor:pointer}
+ .menu-overlay{display:block;position:fixed;inset:0;background:rgba(20,26,50,.45);opacity:0;pointer-events:none;transition:opacity .28s;z-index:1000}
+ body.menu-abierto{overflow:hidden}
+ body.menu-abierto header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;z-index:1000}
+ body.menu-abierto .nav nav{transform:none}
+ body.menu-abierto .menu-overlay{opacity:1;pointer-events:auto}
+}
+</style>
 </head>
 <body>
 
@@ -75,7 +94,9 @@ footer a{color:var(--muted)}
       <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#EE6A4D"/></svg>
       Pelusko
     </a>
-    <nav aria-label="Principal">
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><span></span><span></span><span></span></button>
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <nav aria-label="Principal" id="menu-lateral"><div class="menu-head"><span>Menú</span><button class="menu-close" type="button" aria-label="Cerrar menú">&times;</button></div>
       <a href="/tienda/">Tienda</a>
       <a href="/#productos">Productos</a>
       <a href="/#como">Cómo funciona</a>
@@ -87,7 +108,7 @@ footer a{color:var(--muted)}
 
 <main class="legal">
 <h1>Aviso legal</h1>
-<p class="meta">Última actualización: 4 de diciembre de 2026</p>
+<p class="meta">Última actualización: 8 de diciembre de 2026</p>
 <h2>1. Datos del titular</h2>
 <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos del titular de este sitio web:</p>
 <ul>
@@ -98,11 +119,11 @@ footer a{color:var(--muted)}
 <li><strong>Sitio web:</strong> peluskoshop.com</li>
 </ul>
 <h2>2. Objeto</h2>
-<p>Este sitio web presenta la marca Pelusko y sus productos (accesorios de limpieza y cuidado para hogares con mascotas). En este sitio no se realizan ventas: los productos se venden a través de plataformas de terceros, como Amazon, que aplican sus propias condiciones de venta.</p>
+<p>Este sitio web presenta la marca Pelusko y sus productos (accesorios de limpieza y cuidado para hogares con mascotas). En la <a href="/tienda/">tienda online</a> de este sitio se venden productos de Pelusko y de otras marcas. Las compras se rigen por las <a href="/condiciones-de-venta.html">condiciones de venta</a>. Los productos Pelusko también pueden venderse en plataformas de terceros, como Amazon, que aplican sus propias condiciones.</p>
 <h2>3. Condiciones de uso</h2>
 <p>El acceso a este sitio web es gratuito y no requiere registro. La persona usuaria se compromete a hacer un uso adecuado de los contenidos, conforme a la ley y a este aviso legal.</p>
 <h2>4. Propiedad intelectual e industrial</h2>
-<p>La marca Pelusko y su logotipo están solicitados en la Oficina Española de Patentes y Marcas (solicitud n.º M4420630). Los textos, diseños, imágenes y demás contenidos de este sitio son titularidad de Pelusko o se usan con autorización. Queda prohibida su reproducción, distribución o transformación sin autorización expresa.</p>
+<p>La marca Pelusko y su logotipo están solicitados en la Oficina Española de Patentes y Marcas (solicitud n.º M4420630). Los textos, diseños, imágenes y demás contenidos de este sitio son titularidad de Pelusko o se usan con autorización. Las marcas de terceros que aparecen en la tienda (como Yagu, Duvo+ o Moderna) pertenecen a sus respectivos titulares. Queda prohibida su reproducción, distribución o transformación sin autorización expresa.</p>
 <h2>5. Responsabilidad</h2>
 <p>El titular procura que la información de este sitio sea correcta y esté actualizada, pero no garantiza la ausencia de errores ni se responsabiliza de los daños derivados del uso de la información o de interrupciones técnicas del sitio. Los enlaces a sitios de terceros se ofrecen solo como información; el titular no es responsable de sus contenidos.</p>
 <h2>6. Protección de datos</h2>
@@ -114,9 +135,15 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <span>© 2026 Pelusko · peluskoshop.com</span>
-    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></span>
+    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/fabricantes.html">Fabricantes</a> · <a href="/condiciones-de-venta.html">Condiciones de venta</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></span>
   </div>
 </footer>
 
+<script>(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-lateral'),o=document.querySelector('.menu-overlay');if(!b||!n)return;
+function set(a){document.body.classList.toggle('menu-abierto',a);b.setAttribute('aria-expanded',a);}
+b.addEventListener('click',function(){set(!document.body.classList.contains('menu-abierto'))});
+o.addEventListener('click',function(){set(false)});
+n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
 </body>
 </html>

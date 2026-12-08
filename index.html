@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%2323305C'%3E%3Ccircle cx='60' cy='62' r='42'/%3E%3Ccircle cx='100' cy='62' r='13'/%3E%3Ccircle cx='94.6' cy='82' r='13'/%3E%3Ccircle cx='80' cy='96.6' r='13'/%3E%3Ccircle cx='60' cy='102' r='13'/%3E%3Ccircle cx='40' cy='96.6' r='13'/%3E%3Ccircle cx='25.4' cy='82' r='13'/%3E%3Ccircle cx='20' cy='62' r='13'/%3E%3Ccircle cx='25.4' cy='42' r='13'/%3E%3Ccircle cx='40' cy='27.4' r='13'/%3E%3Ccircle cx='60' cy='22' r='13'/%3E%3Ccircle cx='80' cy='27.4' r='13'/%3E%3Ccircle cx='94.6' cy='42' r='13'/%3E%3C/g%3E%3Ccircle cx='45' cy='58' r='11' fill='%23fff'/%3E%3Ccircle cx='75' cy='58' r='11' fill='%23fff'/%3E%3Ccircle cx='48' cy='61' r='5.5' fill='%2323305C'/%3E%3Ccircle cx='78' cy='61' r='5.5' fill='%2323305C'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <style>
 :root{--ink:#23305C;--cream:#FDFAF5;--coral:#EE6A4D;--mint:#EAF6F3;--sun:#FFF1D6;--blush:#FFE6DD;--muted:#4E5676}
 *{box-sizing:border-box}
@@ -71,6 +71,11 @@ section{padding:64px 0}
 .pet .txt{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
 .pet .txt p{margin:0;color:var(--muted);font-size:17px}
 .pet ol{margin:0;padding-left:20px;font-weight:600}
+.pet .frame.photo{flex:0 0 260px;aspect-ratio:auto;background:none;display:block;margin:0;position:relative}
+.pet .frame.photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:24px;display:block}
+.pet .frame.photo figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.pet .petname{font-family:"Fredoka",sans-serif;font-size:24px;font-weight:600;color:var(--ink)!important}
+@media(max-width:600px){.pet .frame.photo{flex-basis:100%}}
 .faq{max-width:820px}
 .faq details{border-bottom:2px solid #EFEAE3;padding:18px 4px}
 .faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -81,17 +86,60 @@ section{padding:64px 0}
 footer{border-top:1px solid #EFEAE3;padding:32px 0;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer a{color:var(--muted)}
+
+.hero-art{position:relative;background:none!important;border-radius:0!important;aspect-ratio:auto!important;flex:0 1 440px!important}
+.hero-art img{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.hero-badge{position:absolute;top:8%;right:6%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;transform:rotate(6deg)}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.catcard{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:2px solid #EFEAE3;border-radius:24px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.catcard:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(35,48,92,.10)}
+.catcard .ph{aspect-ratio:1;position:relative;background:#fff;border-bottom:2px solid #EFEAE3}
+.catcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px}
+.catcard .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.catcard h3{margin:0;font-size:20px}.catcard p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.catcard .btn{align-self:flex-start;margin-top:6px;white-space:nowrap;padding:10px 16px;font-size:15px}
+
+.xmasbar{background:#C8102E;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:9px 16px}
+.hero.xmas{background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.9) 0 3px,transparent 4px),radial-gradient(circle at 78% 12%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 40% 85%,rgba(255,255,255,.85) 0 3px,transparent 4px),radial-gradient(circle at 92% 70%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 25% 60%,rgba(255,255,255,.8) 0 2px,transparent 3px),radial-gradient(circle at 60% 30%,rgba(255,255,255,.8) 0 2px,transparent 3px),linear-gradient(160deg,#1F5E46 0%,#174A37 100%);color:#fff}
+.hero.xmas h1{color:#fff}.hero.xmas p{color:#E7F3EC}
+.hero.xmas .btn.primary{background:#C8102E;border-color:#C8102E}
+.hero.xmas .btn.ghost{color:#fff;border-color:#fff}
+.xmas-kicker{display:inline-block;align-self:flex-start;background:#fff;color:#C8102E;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:6px}
+.xmas-hat{position:absolute;width:23%;left:20%;top:3%;transform:rotate(-14deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.hero.xmas .hero-badge{background:#C8102E}
+</style>
+<style id="menu-lateral-css">
+.menu-btn,.menu-head,.menu-overlay{display:none}
+@media(max-width:820px){
+ .nav{flex-wrap:nowrap}
+ .nav .cart{margin-left:auto}
+ .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:0;border-radius:12px;background:transparent;cursor:pointer;order:3}
+ .menu-btn span{display:block;height:2.5px;border-radius:2px;background:#23305C}
+ .nav nav{position:fixed;top:0;right:0;bottom:0;width:min(82vw,320px);margin:0;padding:18px 22px 30px;background:#FBF7F2;box-shadow:-12px 0 40px rgba(35,48,92,.18);display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;z-index:1001;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto}
+ .nav nav a{padding:15px 4px;border-bottom:1px solid rgba(35,48,92,.1);font-size:1.08rem;color:#23305C}
+ .nav nav a:last-child{border-bottom:0}
+ .menu-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px;margin-bottom:6px;font-weight:800;font-size:1.15rem;color:#23305C}
+ .menu-close{width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1;color:#23305C;cursor:pointer}
+ .menu-overlay{display:block;position:fixed;inset:0;background:rgba(20,26,50,.45);opacity:0;pointer-events:none;transition:opacity .28s;z-index:1000}
+ body.menu-abierto{overflow:hidden}
+ body.menu-abierto header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;z-index:1000}
+ body.menu-abierto .nav nav{transform:none}
+ body.menu-abierto .menu-overlay{opacity:1;pointer-events:auto}
+}
 </style>
 </head>
 <body>
 
+<div class="xmasbar">🎄 Especial Navidad · Envío gratis a península y Baleares · Pide antes del 16 de diciembre y llega antes de Nochebuena 🎁</div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#inicio" aria-label="Pelusko, inicio">
       <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#EE6A4D"/></svg>
       Pelusko
     </a>
-    <nav aria-label="Principal">
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><span></span><span></span><span></span></button>
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <nav aria-label="Principal" id="menu-lateral"><div class="menu-head"><span>Menú</span><button class="menu-close" type="button" aria-label="Cerrar menú">&times;</button></div>
       <a href="/tienda/">Tienda</a>
       <a href="#productos">Categorías</a>
       <a href="#como">Cómo funciona</a>
@@ -107,19 +155,18 @@ footer a{color:var(--muted)}
 </header>
 
 <main>
-<div class="hero" id="inicio">
+<div class="hero xmas" id="inicio">
   <div class="wrap">
     <div class="hero-text">
-      <h1>Tu sofá, sin rastro de pelos</h1>
-      <p>Quitapelos y accesorios pensados para casas con perros y gatos. Limpieza rápida, sin pilas y reutilizable.</p>
+      <span class="xmas-kicker">❄ Especial Navidad ❄</span>
+      <h1>Esta Navidad, regala mimos y no pelos</h1>
+      <p>Camas, casitas y accesorios para perros y gatos con envío gratis. Y muy pronto, nuestro rodillo quitapelos Pelusko: sin pilas y reutilizable.</p>
       <div class="btns">
-        <a class="btn primary" href="#productos">Ver productos</a>
+        <a class="btn primary" href="/tienda/">🎁 Ver regalos</a>
         <a class="btn ghost" href="#como">Cómo funciona</a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 120 120"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#FBF7F2"/></svg>
-    </div>
+    <div class="hero-art"><img src="/img/rodillo-pelusko.png" alt="Ilustración de un perrito con gorro de Papá Noel en el sofá junto al rodillo quitapelos Pelusko" width="800" height="800"><span class="hero-badge">🎄 Muy pronto</span></div>
   </div>
 </div>
 
@@ -134,38 +181,27 @@ footer a{color:var(--muted)}
 <section id="productos" style="padding-top:0">
   <div class="wrap">
     <h2 class="section-title">Categorías</h2>
-    <div class="grid">
-      <article class="prod">
-        <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="18" y="38" width="84" height="44" rx="22" fill="#23305C"/><rect x="52" y="78" width="16" height="34" rx="8" fill="#EE6A4D"/></svg></div>
-        <div class="body">
-          <span class="tag">Muy pronto en Amazon</span>
-          <h3>Quitapelos</h3>
-          <p>Para sofás, camas, ropa y la tapicería del coche. Sin pilas ni hojas adhesivas.</p>
-          <ul class="list">
-            <li>Quitapelos reutilizable</li>
-            <li>Piedra quitapelos con mango</li>
-          </ul>
-          <a class="btn ghost" href="mailto:info@peluskoshop.com?subject=Av%C3%ADsame%20-%20Quitapelos%20Pelusko">Avísame</a>
-        </div>
-      </article>
-      <article class="prod">
-        <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="76" rx="46" ry="24" fill="#23305C"/><ellipse cx="60" cy="70" rx="30" ry="13" fill="#FBF7F2"/><circle cx="60" cy="60" r="11" fill="#EE6A4D"/></svg></div>
-        <div class="body">
-          <span class="tag">Próximamente</span>
-          <h3>Camas y cestos</h3>
-          <p>Camas mullidas y lavables para que tu perro o tu gato descanse a gusto.</p>
-          <a class="btn ghost" href="mailto:info@peluskoshop.com?subject=Av%C3%ADsame%20-%20Camas%20Pelusko">Avísame</a>
-        </div>
-      </article>
-      <article class="prod">
-        <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M22 62h76l-8 30a8 8 0 0 1-8 6H38a8 8 0 0 1-8-6z" fill="#23305C"/><ellipse cx="60" cy="62" rx="38" ry="8" fill="#EE6A4D"/></svg></div>
-        <div class="body">
-          <span class="tag">Próximamente</span>
-          <h3>Comederos y bebederos</h3>
-          <p>Cuencos y bebederos prácticos y fáciles de limpiar para el día a día.</p>
-          <a class="btn ghost" href="mailto:info@peluskoshop.com?subject=Av%C3%ADsame%20-%20Comederos%20Pelusko">Avísame</a>
-        </div>
-      </article>
+    <div class="catgrid">
+      <a class="catcard" href="#avisame">
+        <div class="ph"><img src="/img/rodillo-pelusko-card.jpg" alt="Rodillo quitapelos Pelusko" loading="lazy"></div>
+        <div class="body"><span class="tag">Muy pronto</span><h3>Quitapelos Pelusko</h3><p>Nuestro rodillo reutilizable para sofás, camas, ropa y coche. Sin pilas ni hojas adhesivas.</p><span class="btn ghost">Avísame</span></div>
+      </a>
+      <a class="catcard" href="/tienda/#camas">
+        <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46318/image" alt="Cama donut de pana malva" loading="lazy"></div>
+        <div class="body"><span class="tag">🎁 Envío gratis</span><h3>Camas</h3><p>Camas donut, cunas y cojines mullidos para que descanse a gusto.</p><span class="btn ghost">Ver camas</span></div>
+      </a>
+      <a class="catcard" href="/tienda/#comederos">
+        <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46776/image" alt="Comedero antiestrés 4 en 1" loading="lazy"></div>
+        <div class="body"><span class="tag">🎁 Envío gratis</span><h3>Comederos</h3><p>Comederos lentos y alfombras de lamer para comer despacio y sin ansiedad.</p><span class="btn ghost">Ver comederos</span></div>
+      </a>
+      <a class="catcard" href="/tienda/#gatos">
+        <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46876/image" alt="Casita cubo para gatos" loading="lazy"></div>
+        <div class="body"><span class="tag">🎁 Envío gratis</span><h3>Para gatos</h3><p>Casitas, rascadores y juguetes para que se escondan, rasquen y jueguen.</p><span class="btn ghost">Ver gatos</span></div>
+      </a>
+      <a class="catcard" href="/tienda/#accesorios">
+        <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/29993/image" alt="Cepillo doble de bambú" loading="lazy"></div>
+        <div class="body"><span class="tag">🎁 Envío gratis</span><h3>Accesorios</h3><p>Cepillos, mantas, bebederos de viaje y juguetes para el día a día.</p><span class="btn ghost">Ver accesorios</span></div>
+      </a>
     </div>
   </div>
 </section>
@@ -198,8 +234,10 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <h2 class="section-title">La mascota del mes</h2>
     <div class="pet">
-      <div class="frame"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="66" rx="34" ry="30" fill="#23305C"/><ellipse cx="30" cy="48" rx="12" ry="22" fill="#23305C" transform="rotate(-18 30 48)"/><ellipse cx="90" cy="48" rx="12" ry="22" fill="#23305C" transform="rotate(18 90 48)"/><circle cx="48" cy="60" r="6" fill="#fff"/><circle cx="72" cy="60" r="6" fill="#fff"/><ellipse cx="60" cy="76" rx="7" ry="5" fill="#EE6A4D"/><path d="M44 22l6 10 10-12 10 12 6-10 2 16H42z" fill="#EE6A4D"/></svg></div>
+      <figure class="frame photo"><img src="/img/mascota-diciembre-2026.jpg" alt="Perro disfrazado de árbol de Navidad, la mascota Pelusko de diciembre" width="640" height="954" loading="lazy"><figcaption>Diciembre 2026</figcaption></figure>
       <div class="txt">
+        <p class="petname">🎄 Nuestra mascota de diciembre</p>
+        <p>Este mes la corona es para este peludo, que se ha vestido de árbol de Navidad con toda la dignidad del mundo. ¡Felices fiestas!</p>
         <p>Cada mes elegimos a un perro o un gato de nuestra comunidad y lo presentamos aquí y en nuestras redes. ¿Quieres que el próximo sea el tuyo?</p>
         <ol>
           <li>Hazle una foto bonita (si sale con Pelusko, ¡mejor!).</li>
@@ -248,9 +286,15 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <span>© 2026 Pelusko · peluskoshop.com</span>
-    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></span>
+    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/fabricantes.html">Fabricantes</a> · <a href="/condiciones-de-venta.html">Condiciones de venta</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></span>
   </div>
 </footer>
 
+<script>(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-lateral'),o=document.querySelector('.menu-overlay');if(!b||!n)return;
+function set(a){document.body.classList.toggle('menu-abierto',a);b.setAttribute('aria-expanded',a);}
+b.addEventListener('click',function(){set(!document.body.classList.contains('menu-abierto'))});
+o.addEventListener('click',function(){set(false)});
+n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
 </body>
 </html>
