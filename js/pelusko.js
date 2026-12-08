@@ -15,7 +15,7 @@ function headerIcon(){
   var a=document.createElement('a'); a.className='acct'; a.href='/cuenta/'; a.setAttribute('aria-label','Mi cuenta');
   a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="dot" hidden></span>';
   cart.parentNode.insertBefore(a,cart);
-  var f=document.createElement('a'); f.className='acct favlink'; f.href='/cuenta/#favoritos'; f.setAttribute('aria-label','Mis favoritos');
+  var f=document.createElement('a'); f.className='acct favlink'; f.href='/favoritos/'; f.setAttribute('aria-label','Mis favoritos');
   f.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="count" hidden>0</span>';
   cart.parentNode.insertBefore(f,a);
   var h=document.createElement('div'); h.className='pk-helpwrap';
