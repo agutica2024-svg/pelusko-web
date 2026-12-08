@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelusko · Tu sofá, sin rastro de pelos</title>
+<meta name="description" content="Pelusko: quitapelos y accesorios para casas con perros y gatos. Limpieza rápida, sin pilas y reutilizable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%2323305C'%3E%3Ccircle cx='60' cy='62' r='42'/%3E%3Ccircle cx='100' cy='62' r='13'/%3E%3Ccircle cx='94.6' cy='82' r='13'/%3E%3Ccircle cx='80' cy='96.6' r='13'/%3E%3Ccircle cx='60' cy='102' r='13'/%3E%3Ccircle cx='40' cy='96.6' r='13'/%3E%3Ccircle cx='25.4' cy='82' r='13'/%3E%3Ccircle cx='20' cy='62' r='13'/%3E%3Ccircle cx='25.4' cy='42' r='13'/%3E%3Ccircle cx='40' cy='27.4' r='13'/%3E%3Ccircle cx='60' cy='22' r='13'/%3E%3Ccircle cx='80' cy='27.4' r='13'/%3E%3Ccircle cx='94.6' cy='42' r='13'/%3E%3C/g%3E%3Ccircle cx='45' cy='58' r='11' fill='%23fff'/%3E%3Ccircle cx='75' cy='58' r='11' fill='%23fff'/%3E%3Ccircle cx='48' cy='61' r='5.5' fill='%2323305C'/%3E%3Ccircle cx='78' cy='61' r='5.5' fill='%2323305C'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#23305C;--cream:#FDFAF5;--coral:#EE6A4D;--mint:#EAF6F3;--sun:#FFF1D6;--blush:#FFE6DD;--muted:#4E5676}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#FFFDF9;line-height:1.55}
+h1,h2,h3,.brand{font-family:'Fredoka',system-ui,sans-serif;margin:0}
+a{color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid #EFEAE3}
+.nav{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:30px;font-weight:600;letter-spacing:-1px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);margin-left:8px}
+.cart:hover{background:var(--cream)}
+.cart .count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--coral);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.nav nav a{text-decoration:none;font-weight:700;padding:10px 0}
+.hero{background:#F5ECDF}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:64px;padding-bottom:64px}
+.hero-text{flex:1 1 460px;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.03;font-weight:700;letter-spacing:-1px}
+.hero p{font-size:20px;margin:0;max-width:520px;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent}
+.hero-art{flex:0 1 380px;aspect-ratio:1;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.hero-art svg{width:68%;height:auto}
+section{padding:64px 0}
+.section-title{font-size:clamp(30px,4vw,40px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:23px;font-weight:600}
+.card p{margin:0}
+.prod{border:2px solid #EFEAE3;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.prod .ph svg{width:46%;height:auto}
+.prod .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{font-size:22px;font-weight:600}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--sun);border-radius:999px;padding:4px 12px}
+.prod p{margin:0;color:var(--muted)}
+.prod .list{margin:0;padding-left:20px;font-weight:600}
+.prod .btn{margin-top:auto;align-self:flex-start;font-size:15px;padding:10px 20px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:var(--cream);border-radius:22px;padding:26px}
+.step::before{counter-increment:s;content:counter(s);font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.step p{margin:0;color:var(--muted)}
+.about{background:var(--ink);color:#fff;border-radius:28px;padding:44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.about h2{font-size:36px}
+.about p{margin:0;font-size:18px;max-width:640px;opacity:.92}
+.about .txt{flex:1 1 380px;display:flex;flex-direction:column;gap:12px}
+.promo{background:#FFEDE6;border:2px solid #F7C9BB;border-radius:28px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.promo h2{font-size:clamp(28px,4vw,38px)}
+.promo p{margin:6px 0 0;font-size:18px;max-width:560px;color:var(--muted)}
+.promo h2 .pct{color:var(--coral)}
+.promo .small{font-size:14px;margin-top:10px}
+.promo .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pet{display:flex;flex-wrap:wrap;gap:28px;align-items:center;border:2px solid #EFEAE3;border-radius:28px;padding:32px;background:#fff}
+.pet .frame{flex:0 0 200px;aspect-ratio:1;border-radius:24px;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.pet .frame svg{width:55%}
+.pet .txt{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+.pet .txt p{margin:0;color:var(--muted);font-size:17px}
+.pet ol{margin:0;padding-left:20px;font-weight:600}
+.faq{max-width:820px}
+.faq details{border-bottom:2px solid #EFEAE3;padding:18px 4px}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:'Fredoka',sans-serif;font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--muted);font-size:17px}
+footer{border-top:1px solid #EFEAE3;padding:32px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Pelusko, inicio">
+      <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#EE6A4D"/></svg>
+      Pelusko
+    </a>
+    <nav aria-label="Principal">
+      <a href="/tienda/">Tienda</a>
+      <a href="#productos">Categorías</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#sobre">Sobre Pelusko</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="cart" href="/tienda/" aria-label="Tienda">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6.2"/></svg>
+      
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>Tu sofá, sin rastro de pelos</h1>
+      <p>Quitapelos y accesorios pensados para casas con perros y gatos. Limpieza rápida, sin pilas y reutilizable.</p>
+      <div class="btns">
+        <a class="btn primary" href="#productos">Ver productos</a>
+        <a class="btn ghost" href="#como">Cómo funciona</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#FBF7F2"/></svg>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap grid">
+    <div class="card" style="background:var(--mint)"><h3>Sin pilas ni recambios</h3><p>Se vacía en un segundo y vuelve a estar listo.</p></div>
+    <div class="card" style="background:var(--sun)"><h3>Sofá, cama, ropa y coche</h3><p>Para tejidos, mantas, alfombras y tapicerías.</p></div>
+    <div class="card" style="background:var(--blush)"><h3>Para perros y gatos</h3><p>Pelo corto o largo, de una o de varias mascotas.</p></div>
+  </div>
+</section>
+
+<section id="productos" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="section-title">Categorías</h2>
+    <div class="grid">
+      <article class="prod">
+        <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="18" y="38" width="84" height="44" rx="22" fill="#23305C"/><rect x="52" y="78" width="16" height="34" rx="8" fill="#EE6A4D"/></svg></div>
+        <div class="body">
+          <span class="tag">Muy pronto en Amazon</span>
+          <h3>Quitapelos</h3>
+          <p>Para sofás, camas, ropa y la tapicería del coche. Sin pilas ni hojas adhesivas.</p>
+          <ul class="list">
+            <li>Quitapelos reutilizable</li>
+            <li>Piedra quitapelos con mango</li>
+          </ul>
+          <a class="btn ghost" href="mailto:info@peluskoshop.com?subject=Av%C3%ADsame%20-%20Quitapelos%20Pelusko">Avísame</a>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="76" rx="46" ry="24" fill="#23305C"/><ellipse cx="60" cy="70" rx="30" ry="13" fill="#FBF7F2"/><circle cx="60" cy="60" r="11" fill="#EE6A4D"/></svg></div>
+        <div class="body">
+          <span class="tag">Próximamente</span>
+          <h3>Camas y cestos</h3>
+          <p>Camas mullidas y lavables para que tu perro o tu gato descanse a gusto.</p>
+          <a class="btn ghost" href="mailto:info@peluskoshop.com?subject=Av%C3%ADsame%20-%20Camas%20Pelusko">Avísame</a>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M22 62h76l-8 30a8 8 0 0 1-8 6H38a8 8 0 0 1-8-6z" fill="#23305C"/><ellipse cx="60" cy="62" rx="38" ry="8" fill="#EE6A4D"/></svg></div>
+        <div class="body">
+          <span class="tag">Próximamente</span>
+          <h3>Comederos y bebederos</h3>
+          <p>Cuencos y bebederos prácticos y fáciles de limpiar para el día a día.</p>
+          <a class="btn ghost" href="mailto:info@peluskoshop.com?subject=Av%C3%ADsame%20-%20Comederos%20Pelusko">Avísame</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="como" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="section-title">Cómo funciona</h2>
+    <div class="steps">
+      <div class="step"><h3>Pasa el rodillo</h3><p>Muévelo adelante y atrás sobre el tejido.</p></div>
+      <div class="step"><h3>Atrapa el pelo</h3><p>El pelo queda recogido en el depósito.</p></div>
+      <div class="step"><h3>Vacía y listo</h3><p>Abre el depósito, tira el pelo y vuelve a usarlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="avisame" style="padding-top:0">
+  <div class="wrap">
+    <div class="promo">
+      <div>
+        <h2>Avísame cuando salga y llévate un <span class="pct">10 %</span></h2>
+        <p>Apúntate a la lista y el día del lanzamiento te enviamos tu código de descuento del 10 % para tu primera compra.</p>
+        <p class="small">Solo usaremos tu correo para avisarte del lanzamiento. Puedes darte de baja cuando quieras.</p>
+      </div>
+      <a class="btn primary" href="mailto:info@peluskoshop.com?subject=Quiero%20mi%2010%25%20-%20Lanzamiento%20Pelusko&body=Hola%2C%20quiero%20que%20me%20aviseis%20del%20lanzamiento%20de%20Pelusko%20con%20mi%20descuento%20del%2010%25.%0A%0AMi%20nombre%3A%20">Quiero mi 10 %</a>
+    </div>
+  </div>
+</section>
+
+<section id="mascota" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="section-title">La mascota del mes</h2>
+    <div class="pet">
+      <div class="frame"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="66" rx="34" ry="30" fill="#23305C"/><ellipse cx="30" cy="48" rx="12" ry="22" fill="#23305C" transform="rotate(-18 30 48)"/><ellipse cx="90" cy="48" rx="12" ry="22" fill="#23305C" transform="rotate(18 90 48)"/><circle cx="48" cy="60" r="6" fill="#fff"/><circle cx="72" cy="60" r="6" fill="#fff"/><ellipse cx="60" cy="76" rx="7" ry="5" fill="#EE6A4D"/><path d="M44 22l6 10 10-12 10 12 6-10 2 16H42z" fill="#EE6A4D"/></svg></div>
+      <div class="txt">
+        <p>Cada mes elegimos a un perro o un gato de nuestra comunidad y lo presentamos aquí y en nuestras redes. ¿Quieres que el próximo sea el tuyo?</p>
+        <ol>
+          <li>Hazle una foto bonita (si sale con Pelusko, ¡mejor!).</li>
+          <li>Envíanosla con su nombre y tu ciudad.</li>
+          <li>El elegido gana un producto Pelusko.</li>
+        </ol>
+        <a class="btn ghost" style="align-self:flex-start" href="mailto:info@peluskoshop.com?subject=La%20mascota%20del%20mes%20Pelusko&body=Hola%2C%20os%20envio%20la%20foto%20de%20mi%20mascota%20para%20La%20mascota%20del%20mes.%0A%0ANombre%20de%20la%20mascota%3A%20%0ACiudad%3A%20%0A%0AAutorizo%20a%20Pelusko%20a%20publicar%20esta%20foto%20en%20peluskoshop.com%20y%20en%20sus%20redes%20sociales.">Enviar la foto de mi mascota</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="section-title">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Sirve para pelo largo y pelo corto?</summary><p>Sí. El quitapelos reutilizable atrapa tanto el pelo largo como el corto, y la piedra quitapelos va especialmente bien con el pelo corto y fino que se clava en la tela.</p></details>
+      <details><summary>¿Se puede usar en el coche?</summary><p>Sí. Funciona en la tapicería de tela y en la moqueta del coche. En nuestro blog te contamos el método completo para dejar los asientos sin pelos.</p></details>
+      <details><summary>¿Cómo se limpia el quitapelos?</summary><p>Abres el depósito, tiras el pelo a la basura y lo cierras. No necesita pilas, agua ni hojas adhesivas de recambio.</p></details>
+      <details><summary>¿Funciona en todos los tejidos?</summary><p>Va muy bien en sofás, camas, mantas, alfombras y ropa de tela. No lo recomendamos en tejidos muy delicados como la seda, ni en superficies de piel o cuero.</p></details>
+      <details><summary>¿Cuándo sale a la venta?</summary><p>Estamos ultimando el lanzamiento. Apúntate a la lista de aviso y te escribimos el primer día con tu 10 % de descuento.</p></details>
+      <details><summary>¿Dónde podré comprarlo?</summary><p>Primero en Amazon y, muy pronto, también aquí en peluskoshop.com.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" style="padding-top:0">
+  <div class="wrap">
+    <div class="about">
+      <div class="txt">
+        <h2>Sobre Pelusko</h2>
+        <p>En Pelusko queremos que convivir con tu mascota sea fácil. Seleccionamos productos prácticos para mantener la casa limpia sin renunciar a los mimos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="section-title">Muy pronto en Amazon y en tus tiendas favoritas</h2>
+    <p style="margin:0;font-size:18px;color:var(--muted);max-width:640px">Estamos preparando el lanzamiento. Síguenos en redes para enterarte el primero.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pelusko · peluskoshop.com</span>
+    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
