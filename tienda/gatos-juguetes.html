@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://peluskoshop.com/tienda/gatos-juguetes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juguetes para gatos · Pelusko</title>
+<meta name="description" content="Cañas, ratones, pelotas, catnip y juguetes interactivos. Envío gratis. Tienda Pelusko.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<style>
+:root{--ink:#23305C;--cream:#FDFAF5;--coral:#EE6A4D;--mint:#EAF6F3;--sun:#FFF1D6;--blush:#FFE6DD;--muted:#4E5676}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#FFFDF9;line-height:1.55}
+h1,h2,h3,.brand{font-family:'Fredoka',system-ui,sans-serif;margin:0}
+a{color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid #EFEAE3}
+.nav{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:30px;font-weight:600;letter-spacing:-1px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);margin-left:8px}
+.cart:hover{background:var(--cream)}
+.cart .count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--coral);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.nav nav a{text-decoration:none;font-weight:700;padding:10px 0}
+.hero{background:#F5ECDF}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:64px;padding-bottom:64px}
+.hero-text{flex:1 1 460px;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.03;font-weight:700;letter-spacing:-1px}
+.hero p{font-size:20px;margin:0;max-width:520px;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent}
+.hero-art{flex:0 1 380px;aspect-ratio:1;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.hero-art svg{width:68%;height:auto}
+section{padding:64px 0}
+.section-title{font-size:clamp(30px,4vw,40px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:23px;font-weight:600}
+.card p{margin:0}
+.prod{border:2px solid #EFEAE3;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.prod .ph svg{width:46%;height:auto}
+.prod .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{font-size:22px;font-weight:600}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--sun);border-radius:999px;padding:4px 12px}
+.prod p{margin:0;color:var(--muted)}
+.prod .list{margin:0;padding-left:20px;font-weight:600}
+.prod .btn{margin-top:auto;align-self:flex-start;font-size:15px;padding:10px 20px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:var(--cream);border-radius:22px;padding:26px}
+.step::before{counter-increment:s;content:counter(s);font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.step p{margin:0;color:var(--muted)}
+.about{background:var(--ink);color:#fff;border-radius:28px;padding:44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.about h2{font-size:36px}
+.about p{margin:0;font-size:18px;max-width:640px;opacity:.92}
+.about .txt{flex:1 1 380px;display:flex;flex-direction:column;gap:12px}
+.promo{background:#FFEDE6;border:2px solid #F7C9BB;border-radius:28px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.promo h2{font-size:clamp(28px,4vw,38px)}
+.promo p{margin:6px 0 0;font-size:18px;max-width:560px;color:var(--muted)}
+.promo h2 .pct{color:var(--coral)}
+.promo .small{font-size:14px;margin-top:10px}
+.promo .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pet{display:flex;flex-wrap:wrap;gap:28px;align-items:center;border:2px solid #EFEAE3;border-radius:28px;padding:32px;background:#fff}
+.pet .frame{flex:0 0 200px;aspect-ratio:1;border-radius:24px;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.pet .frame svg{width:55%}
+.pet .txt{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+.pet .txt p{margin:0;color:var(--muted);font-size:17px}
+.pet ol{margin:0;padding-left:20px;font-weight:600}
+.faq{max-width:820px}
+.faq details{border-bottom:2px solid #EFEAE3;padding:18px 4px}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:'Fredoka',sans-serif;font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--muted);font-size:17px}
+footer{border-top:1px solid #EFEAE3;padding:32px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+.shop-hero{background:#F5ECDF}.shop-hero .wrap{padding-top:48px;padding-bottom:40px;display:flex;flex-direction:column;gap:12px}
+.shop-hero h1{font-size:clamp(36px,5vw,56px);font-weight:700}.shop-hero p{margin:0;font-size:19px;color:var(--muted);max-width:640px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.chips a{text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;background:#fff}
+.cat{scroll-margin-top:90px}.cat p.lead{margin:-12px 0 24px;color:var(--muted);font-size:17px}
+.prod .ph{aspect-ratio:1;background:#fff;border-bottom:2px solid #EFEAE3;position:relative;overflow:hidden}.prod .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
+.prod .ph.donut{position:relative;overflow:hidden}.ph.donut .crop{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 43.3% 23.7% at 50% 50%,#000 86%,transparent 100%);mask-image:radial-gradient(ellipse 43.3% 23.7% at 50% 50%,#000 86%,transparent 100%)}.prod .ph.donut img{position:absolute;width:264.1%;height:auto;max-width:none;left:-82.07%;top:-19.13%;right:auto;bottom:auto;padding:0;object-fit:fill;aspect-ratio:1}
+.fab{font-size:12px;line-height:1.4;color:var(--muted)}
+.brandline{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.price{font-family:'Fredoka',sans-serif;font-size:26px;font-weight:600}
+.prod select{font:inherit;font-weight:600;padding:10px 12px;border-radius:12px;border:2px solid #EFEAE3;background:#fff;color:var(--ink)}
+.buy{margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn.primary.disabled{opacity:.55;pointer-events:none}
+.soon{font-size:13px;color:var(--muted)}
+.info{background:var(--mint);border-radius:22px;padding:24px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.info b{display:block;font-family:'Fredoka',sans-serif;font-size:18px}
+
+.cattiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px;max-width:720px}
+.cattiles a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:700;background:#fff;border:2px solid #EFEAE3;border-radius:20px;padding:10px 8px 12px;transition:transform .15s}
+.cattiles a:hover{transform:translateY(-3px);border-color:var(--ink)}
+.cattiles img{width:100%;aspect-ratio:1;object-fit:contain}
+@media(max-width:560px){.cattiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seo-txt{margin-top:26px;padding:18px 22px;background:#fff;border:2px solid #EFEAE3;border-radius:18px}.seo-txt h3{margin:0 0 6px;font-size:18px}.seo-txt p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}</style>
+<style id="menu-lateral-css">
+.menu-btn,.menu-head,.menu-overlay{display:none}
+@media(max-width:820px){
+ .nav{flex-wrap:nowrap}
+ .nav .cart{margin-left:auto}
+ .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:0;border-radius:12px;background:transparent;cursor:pointer;order:3}
+ .menu-btn span{display:block;height:2.5px;border-radius:2px;background:#23305C}
+ .nav nav{position:fixed;top:0;right:0;bottom:0;width:min(82vw,320px);margin:0;padding:18px 22px 30px;background:#FBF7F2;box-shadow:-12px 0 40px rgba(35,48,92,.18);display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;z-index:1001;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto}
+ .nav nav a{padding:15px 4px;border-bottom:1px solid rgba(35,48,92,.1);font-size:1.08rem;color:#23305C}
+ .nav nav a:last-child{border-bottom:0}
+ .menu-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px;margin-bottom:6px;font-weight:800;font-size:1.15rem;color:#23305C}
+ .menu-close{width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1;color:#23305C;cursor:pointer}
+ .menu-overlay{display:block;position:fixed;inset:0;background:rgba(20,26,50,.45);opacity:0;pointer-events:none;transition:opacity .28s;z-index:1000}
+ body.menu-abierto{overflow:hidden}
+ body.menu-abierto header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;z-index:1000}
+ body.menu-abierto .nav nav{transform:none}
+ body.menu-abierto .menu-overlay{opacity:1;pointer-events:auto}
+}
+</style>
+<link rel="stylesheet" href="/css/pelusko.css?v=48"><style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.chip{border:2px solid #EFEAE3;background:#fff;border-radius:999px;padding:7px 14px;font:700 14px Nunito,sans-serif;color:var(--ink);cursor:pointer}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.crumbs{font-size:14px;margin:0 0 6px}.crumbs a{color:var(--muted)}.petblock{margin:26px 0 8px}.petblock h2{font-size:28px;margin:0 0 12px}.cattiles.big{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}@media(max-width:760px){.cattiles.big{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
+<body>
+
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Pelusko, inicio">
+      <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#EE6A4D"/></svg>
+      Pelusko
+    </a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><span></span><span></span><span></span></button>
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <nav aria-label="Principal" id="menu-lateral"><div class="menu-head"><span>Menú</span><button class="menu-close" type="button" aria-label="Cerrar menú">&times;</button></div>
+      <a href="/tienda/">Tienda</a>
+      <a href="/quitapelos/#como">Cómo funciona</a>
+      <a href="/#faq">Preguntas</a>
+      <a href="/quienes-somos/">Quiénes somos</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="cart" href="/tienda/" aria-label="Tienda">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6.2"/></svg>
+      
+    </a>
+  </div>
+</header>
+<main>
+<div class="shop-hero"><div class="wrap">
+<p class="crumbs"><a href="/tienda/">Tienda</a> › <a href="/tienda/#gatos">Gatos</a> › Juguetes</p>
+<h1>🐱 Juguetes para gatos</h1>
+<p>Cañas, ratones, pelotas, catnip y juguetes interactivos. Envío gratis a península y Baleares.</p>
+</div></div>
+<section class="cat" id="lista"><div class="wrap">
+
+<div class="grid"><article class="prod" id="j04" data-id="j04" data-fav="j04">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41727/image" alt="Pack cañas para gatos" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Pack cañas para gatos</h3>
+    <p>Caña de pulpo eco, caña con plumas y ratón eco: horas de caza en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">3 juguetes</span></div>
+    <div class="buy"><span class="price" data-price="j04">15,99 €</span><button type="button" class="btn primary add" data-add="j04">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="j05" data-id="j05" data-fav="j05">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27065/image" alt="Pack pelotas para gatos" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Pack pelotas para gatos</h3>
+    <p>2 bolas erizo, una bola dispensadora de snacks y un ratón eco para que juegue sola.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">4 juguetes</span></div>
+    <div class="buy"><span class="price" data-price="j05">15,99 €</span><button type="button" class="btn primary add" data-add="j05">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p19" data-id="p19" data-fav="p19">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27054/image" alt="Pack juguetes para gatos" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">Pack ahorro</span>
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Pack juguetes para gatos</h3>
+    <p>Tres juguetes para que no se aburra: ratón con lana, bola que suelta premios mientras rueda y caña con plumas para jugar juntos.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Ratón + bola de premios + caña</span></div>
+    <div class="buy"><span class="price" data-price="p19">15,99 €</span><button type="button" class="btn primary add" data-add="p19">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y46789" data-id="y46789" data-fav="y46789">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46789/image" alt="Túnel de juego lana para gatos gris 60 × 25 × 25 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Túnel de juego lana para gatos gris 60 × 25 × 25 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y46789">22,99 €</span><button type="button" class="btn primary add" data-add="y46789">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y41732" data-id="y41732" data-fav="y41732">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41732/image" alt="Juguete gato buho electronico surtido 6 × 10 × 13 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato buho electronico surtido 6 × 10 × 13 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y41732">18,99 €</span><button type="button" class="btn primary add" data-add="y41732">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y41728" data-id="y41728" data-fav="y41728">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41728/image" alt="Juguete gato eco caña hongo multicolor 9 × 16,5 × 40 cm · pack de 3" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato eco caña hongo multicolor 9 × 16,5 × 40 cm · pack de 3</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 3</span></div>
+    <div class="buy"><span class="price" data-price="y41728">17,99 €</span><button type="button" class="btn primary add" data-add="y41728">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y41726" data-id="y41726" data-fav="y41726">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41726/image" alt="Juguete gato eco caña calamar multicolor 6 × 17,5 × 40 cm · pack de 4" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato eco caña calamar multicolor 6 × 17,5 × 40 cm · pack de 4</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 4</span></div>
+    <div class="buy"><span class="price" data-price="y41726">19,99 €</span><button type="button" class="btn primary add" data-add="y41726">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y41725" data-id="y41725" data-fav="y41725">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41725/image" alt="Juguete gato eco pelota multicolor 4,5 × 4,5 × 20 cm · pack de 5" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato eco pelota multicolor 4,5 × 4,5 × 20 cm · pack de 5</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 5</span></div>
+    <div class="buy"><span class="price" data-price="y41725">17,99 €</span><button type="button" class="btn primary add" data-add="y41725">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y41724" data-id="y41724" data-fav="y41724">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41724/image" alt="Juguete gato eco medusas azul y gris 8,5 × 15,5 × 2,5 cm · pack de 5" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato eco medusas azul y gris 8,5 × 15,5 × 2,5 cm · pack de 5</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 5</span></div>
+    <div class="buy"><span class="price" data-price="y41724">17,99 €</span><button type="button" class="btn primary add" data-add="y41724">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y41723" data-id="y41723" data-fav="y41723">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41723/image" alt="Juguete gato eco pescado azul y gris 13,5 × 4,5 × 3 cm · pack de 5" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato eco pescado azul y gris 13,5 × 4,5 × 3 cm · pack de 5</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 5</span></div>
+    <div class="buy"><span class="price" data-price="y41723">18,99 €</span><button type="button" class="btn primary add" data-add="y41723">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y41722" data-id="y41722" data-fav="y41722">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41722/image" alt="Juguete gato eco cuadrado azul y gris 8 × 8 × 1 cm · pack de 5" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato eco cuadrado azul y gris 8 × 8 × 1 cm · pack de 5</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 5</span></div>
+    <div class="buy"><span class="price" data-price="y41722">18,99 €</span><button type="button" class="btn primary add" data-add="y41722">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y41720" data-id="y41720" data-fav="y41720">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41720/image" alt="Juguete gato eco ratón azul y gris 8,5 × 4,5 × 6 cm · pack de 5" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato eco ratón azul y gris 8,5 × 4,5 × 6 cm · pack de 5</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 5</span></div>
+    <div class="buy"><span class="price" data-price="y41720">18,99 €</span><button type="button" class="btn primary add" data-add="y41720">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y41721" data-id="y41721" data-fav="y41721">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/41721/image" alt="Juguete gato eco triangulo multicolor 3 × 18 × 20 cm · pack de 5" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato eco triangulo multicolor 3 × 18 × 20 cm · pack de 5</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 5</span></div>
+    <div class="buy"><span class="price" data-price="y41721">18,99 €</span><button type="button" class="btn primary add" data-add="y41721">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y32047" data-id="y32047" data-fav="y32047">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/32047/image" alt="Juguete gato pez interactivo 28 × 13 × 5 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato pez interactivo 28 × 13 × 5 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y32047">25,99 €</span><button type="button" class="btn primary add" data-add="y32047">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y32046" data-id="y32046" data-fav="y32046">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/32046/image" alt="Laser para gatos 7 en 1 plata 11,5 × 1,5 × 1,5 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Laser para gatos 7 en 1 plata 11,5 × 1,5 × 1,5 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y32046">17,99 €</span><button type="button" class="btn primary add" data-add="y32046">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y31096" data-id="y31096" data-fav="y31096">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/31096/image" alt="Hierba natural para gatos 70 g · pack de 4" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Hierba natural para gatos 70 g · pack de 4</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 4</span></div>
+    <div class="buy"><span class="price" data-price="y31096">18,99 €</span><button type="button" class="btn primary add" data-add="y31096">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27204" data-id="y27204" data-fav="y27204">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27204/image" alt="Túnel plano para gatos azul 50 × 38 × 0,5 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Túnel plano para gatos azul 50 × 38 × 0,5 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27204">18,99 €</span><button type="button" class="btn primary add" data-add="y27204">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27203" data-id="y27203" data-fav="y27203">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27203/image" alt="Túnel cilindrico para gatos naranja 50 × 25 × 25 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Túnel cilindrico para gatos naranja 50 × 25 × 25 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27203">18,99 €</span><button type="button" class="btn primary add" data-add="y27203">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27169" data-id="y27169" data-fav="y27169">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27169/image" alt="Puntero laser gatos 5 posiciones 13 × 2,5 × 1,5 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Puntero laser gatos 5 posiciones 13 × 2,5 × 1,5 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27169">12,99 €</span><button type="button" class="btn primary add" data-add="y27169">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27064" data-id="y27064" data-fav="y27064">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27064/image" alt="Juguete gato surtido ratones de colores 9,5 × 4 × 6 cm · pack de 3" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato surtido ratones de colores 9,5 × 4 × 6 cm · pack de 3</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 3</span></div>
+    <div class="buy"><span class="price" data-price="y27064">18,99 €</span><button type="button" class="btn primary add" data-add="y27064">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27063" data-id="y27063" data-fav="y27063">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27063/image" alt="Juguete gato surtido ratones 2 uds. 6 × 5 × 3 cm · pack de 4" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato surtido ratones 2 uds. 6 × 5 × 3 cm · pack de 4</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 4</span></div>
+    <div class="buy"><span class="price" data-price="y27063">18,99 €</span><button type="button" class="btn primary add" data-add="y27063">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27055" data-id="y27055" data-fav="y27055">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27055/image" alt="Juguete gato ratón con orejas peludas 13 × 11 cm · pack de 4" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato ratón con orejas peludas 13 × 11 cm · pack de 4</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 4</span></div>
+    <div class="buy"><span class="price" data-price="y27055">18,99 €</span><button type="button" class="btn primary add" data-add="y27055">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27046" data-id="y27046" data-fav="y27046">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27046/image" alt="Juguete gato insecto interactivo 17 × 4.5 × 4 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato insecto interactivo 17 × 4.5 × 4 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27046">12,99 €</span><button type="button" class="btn primary add" data-add="y27046">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27049" data-id="y27049" data-fav="y27049">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27049/image" alt="Juguete gato pájaro con plumas 2 uds. 13 × 10 × 3,5 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato pájaro con plumas 2 uds. 13 × 10 × 3,5 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27049">13,99 €</span><button type="button" class="btn primary add" data-add="y27049">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27043" data-id="y27043" data-fav="y27043">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27043/image" alt="Juguete gato caña yute y plumas 35 × 14 × 4.5 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato caña yute y plumas 35 × 14 × 4.5 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27043">13,99 €</span><button type="button" class="btn primary add" data-add="y27043">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27042" data-id="y27042" data-fav="y27042">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27042/image" alt="Juguete gato caña puffer fish 20 × 5 cm · pack de 3" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato caña puffer fish 20 × 5 cm · pack de 3</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 3</span></div>
+    <div class="buy"><span class="price" data-price="y27042">17,99 €</span><button type="button" class="btn primary add" data-add="y27042">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27041" data-id="y27041" data-fav="y27041">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27041/image" alt="Juguete gato caña pompom 25 × 5 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato caña pompom 25 × 5 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27041">12,99 €</span><button type="button" class="btn primary add" data-add="y27041">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27040" data-id="y27040" data-fav="y27040">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27040/image" alt="Juguete gato caña maki tail 85 cm · pack de 3" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato caña maki tail 85 cm · pack de 3</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 3</span></div>
+    <div class="buy"><span class="price" data-price="y27040">18,99 €</span><button type="button" class="btn primary add" data-add="y27040">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27039" data-id="y27039" data-fav="y27039">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27039/image" alt="Juguete gato caña love mix 53 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato caña love mix 53 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27039">12,99 €</span><button type="button" class="btn primary add" data-add="y27039">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27037" data-id="y27037" data-fav="y27037">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27037/image" alt="Juguete gato caña con plumas 62 × 3 × 1,5 cm · pack de 3" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato caña con plumas 62 × 3 × 1,5 cm · pack de 3</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 3</span></div>
+    <div class="buy"><span class="price" data-price="y27037">17,99 €</span><button type="button" class="btn primary add" data-add="y27037">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27036" data-id="y27036" data-fav="y27036">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27036/image" alt="Juguete gato caña bola con plumas mix 46 cm · pack de 3" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato caña bola con plumas mix 46 cm · pack de 3</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 3</span></div>
+    <div class="buy"><span class="price" data-price="y27036">18,99 €</span><button type="button" class="btn primary add" data-add="y27036">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27034" data-id="y27034" data-fav="y27034">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27034/image" alt="Juguete gato bolas con pluma 14 × 8 × 4 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato bolas con pluma 14 × 8 × 4 cm</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27034">12,99 €</span><button type="button" class="btn primary add" data-add="y27034">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27033" data-id="y27033" data-fav="y27033">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27033/image" alt="Juguete gato bola snack azul 5 × 5 × 5 cm · pack de 4" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Juguete gato bola snack azul 5 × 5 × 5 cm · pack de 4</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 4</span></div>
+    <div class="buy"><span class="price" data-price="y27033">19,99 €</span><button type="button" class="btn primary add" data-add="y27033">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y26994" data-id="y26994" data-fav="y26994">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/26994/image" alt="Cubo juguete gato ratón de peluche mix 5 × 3 cm · pack de 12" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Cubo juguete gato ratón de peluche mix 5 × 3 cm · pack de 12</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 12</span></div>
+    <div class="buy"><span class="price" data-price="y26994">17,99 €</span><button type="button" class="btn primary add" data-add="y26994">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y26993" data-id="y26993" data-fav="y26993">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/26993/image" alt="Cubo juguete gato bola peluche safari mix 5 cm · pack de 8" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Cubo juguete gato bola peluche safari mix 5 cm · pack de 8</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 8</span></div>
+    <div class="buy"><span class="price" data-price="y26993">18,99 €</span><button type="button" class="btn primary add" data-add="y26993">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y26992" data-id="y26992" data-fav="y26992">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/26992/image" alt="Cubo juguete gato bola de foam 3.5 cm · pack de 12" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Cubo juguete gato bola de foam 3.5 cm · pack de 12</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 12</span></div>
+    <div class="buy"><span class="price" data-price="y26992">18,99 €</span><button type="button" class="btn primary add" data-add="y26992">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y26991" data-id="y26991" data-fav="y26991">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/26991/image" alt="Cubo juguete gato bola con cascabel mix 4 cm · pack de 12" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Cubo juguete gato bola con cascabel mix 4 cm · pack de 12</h3>
+    <p>Para jugar, morder y divertirse.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Pack de 12</span></div>
+    <div class="buy"><span class="price" data-price="y26991">18,99 €</span><button type="button" class="btn primary add" data-add="y26991">Añadir al carrito</button></div>
+  </div>
+</article></div>
+<p class="lead" style="margin-top:22px">37 productos · <a href="/tienda/#gatos">Ver otras categorías de gatos</a></p>
+</div></section>
+<section><div class="wrap"><div class="info">
+<div><b>Envío gratis en 3–7 días hábiles</b>A España peninsular y Baleares, en todos los productos.</div>
+<div><b>Pago seguro</b>Tarjeta, Apple Pay o Google Pay con Stripe. Mete varias cosas en el carrito y paga todo junto.</div>
+<div><b>14 días para devolver</b>Si no te convence, te lo cambiamos o te devolvemos el dinero. <a href="/condiciones-de-venta">Condiciones de venta</a></div>
+<div><b>¿Dudas?</b><a href="mailto:info@peluskoshop.com">info@peluskoshop.com</a></div>
+</div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pelusko · peluskoshop.com</span>
+    <span><a href="/quienes-somos/">Quiénes somos</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/fabricantes">Fabricantes</a> · <a href="/condiciones-de-venta">Condiciones de venta</a> · <a href="/privacidad">Política de privacidad y cookies</a></span>
+  </div>
+</footer>
+
+<script>
+const PRODUCTOS = [{"id":"j04","vars":[{"t":"3 juguetes","precio":15.99,"sub":null}]},{"id":"j05","vars":[{"t":"4 juguetes","precio":15.99,"sub":null}]},{"id":"p19","vars":[{"t":"Ratón + bola de premios + caña","precio":15.99,"sub":null}]},{"id":"y46789","vars":[{"t":"Talla única","precio":22.99,"sub":null}]},{"id":"y41732","vars":[{"t":"Talla única","precio":18.99,"sub":null}]},{"id":"y41728","vars":[{"t":"Pack de 3","precio":17.99,"sub":null}]},{"id":"y41726","vars":[{"t":"Pack de 4","precio":19.99,"sub":null}]},{"id":"y41725","vars":[{"t":"Pack de 5","precio":17.99,"sub":null}]},{"id":"y41724","vars":[{"t":"Pack de 5","precio":17.99,"sub":null}]},{"id":"y41723","vars":[{"t":"Pack de 5","precio":18.99,"sub":null}]},{"id":"y41722","vars":[{"t":"Pack de 5","precio":18.99,"sub":null}]},{"id":"y41720","vars":[{"t":"Pack de 5","precio":18.99,"sub":null}]},{"id":"y41721","vars":[{"t":"Pack de 5","precio":18.99,"sub":null}]},{"id":"y32047","vars":[{"t":"Talla única","precio":25.99,"sub":null}]},{"id":"y32046","vars":[{"t":"Talla única","precio":17.99,"sub":null}]},{"id":"y31096","vars":[{"t":"Pack de 4","precio":18.99,"sub":null}]},{"id":"y27204","vars":[{"t":"Talla única","precio":18.99,"sub":null}]},{"id":"y27203","vars":[{"t":"Talla única","precio":18.99,"sub":null}]},{"id":"y27169","vars":[{"t":"Talla única","precio":12.99,"sub":null}]},{"id":"y27064","vars":[{"t":"Pack de 3","precio":18.99,"sub":null}]},{"id":"y27063","vars":[{"t":"Pack de 4","precio":18.99,"sub":null}]},{"id":"y27055","vars":[{"t":"Pack de 4","precio":18.99,"sub":null}]},{"id":"y27046","vars":[{"t":"Talla única","precio":12.99,"sub":null}]},{"id":"y27049","vars":[{"t":"Talla única","precio":13.99,"sub":null}]},{"id":"y27043","vars":[{"t":"Talla única","precio":13.99,"sub":null}]},{"id":"y27042","vars":[{"t":"Pack de 3","precio":17.99,"sub":null}]},{"id":"y27041","vars":[{"t":"Talla única","precio":12.99,"sub":null}]},{"id":"y27040","vars":[{"t":"Pack de 3","precio":18.99,"sub":null}]},{"id":"y27039","vars":[{"t":"Talla única","precio":12.99,"sub":null}]},{"id":"y27037","vars":[{"t":"Pack de 3","precio":17.99,"sub":null}]},{"id":"y27036","vars":[{"t":"Pack de 3","precio":18.99,"sub":null}]},{"id":"y27034","vars":[{"t":"Talla única","precio":12.99,"sub":null}]},{"id":"y27033","vars":[{"t":"Pack de 4","precio":19.99,"sub":null}]},{"id":"y26994","vars":[{"t":"Pack de 12","precio":17.99,"sub":null}]},{"id":"y26993","vars":[{"t":"Pack de 8","precio":18.99,"sub":null}]},{"id":"y26992","vars":[{"t":"Pack de 12","precio":18.99,"sub":null}]},{"id":"y26991","vars":[{"t":"Pack de 12","precio":18.99,"sub":null}]}];
+function eur(x){return x.toFixed(2).replace('.',',')+' €'}
+PRODUCTOS.forEach(p=>{
+  const sel=document.querySelector(`[data-sel="${p.id}"]`), opt=document.querySelector(`[data-opt="${p.id}"]`), pr=document.querySelector(`[data-price="${p.id}"]`), btn=document.querySelector(`[data-add="${p.id}"]`), modo=document.querySelector(`[data-modo="${p.id}"]`);
+  const vi=()=>sel?+sel.value:0, sub=()=>modo?+modo.querySelector('input:checked').value===1:false;
+  function upd(){const v=p.vars[vi()]; pr.textContent=eur(sub()&&v.sub?v.sub:v.precio);
+    if(modo){modo.querySelector(`[data-p1="${p.id}"]`).textContent=eur(v.precio);modo.querySelector(`[data-p2="${p.id}"]`).textContent=eur(v.sub)}}
+  if(sel) sel.addEventListener('change',upd); if(modo) modo.addEventListener('change',upd); upd();
+  btn.addEventListener('click',()=>{ if(window.PeluskoCart) PeluskoCart.add({id:p.id,v:vi(),o:opt?opt.value:'',s:sub(),q:1}); btn.textContent='¡Añadido! ✓'; setTimeout(()=>btn.textContent='Añadir al carrito',1500)});
+});
+</script>\n<script>(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-lateral'),o=document.querySelector('.menu-overlay');if(!b||!n)return;
+function set(a){document.body.classList.toggle('menu-abierto',a);b.setAttribute('aria-expanded',a);}
+b.addEventListener('click',function(){set(!document.body.classList.contains('menu-abierto'))});
+o.addEventListener('click',function(){set(false)});
+n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
+<script src="/js/config.js?v=48"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=48"></script><script src="/js/carrito.js?v=48"></script><script>document.querySelectorAll('select[data-opt]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],u=o&&o.getAttribute('data-img');if(!u)return;var a=s.closest('article'),i=a&&a.querySelector('.ph img');if(i)i.src=u;})});</script><script>document.querySelectorAll('.chips').forEach(function(c){c.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;c.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');document.querySelectorAll('article.prod').forEach(function(a){a.style.display=(!f||a.getAttribute('data-sub')===f)?'':'none'})})});</script></body>
+</html>

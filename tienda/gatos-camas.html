@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://peluskoshop.com/tienda/gatos-camas">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camas y casitas para gatos · Pelusko</title>
+<meta name="description" content="Casitas, iglús, cunas y camas para gatos. Envío gratis. Tienda Pelusko.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<style>
+:root{--ink:#23305C;--cream:#FDFAF5;--coral:#EE6A4D;--mint:#EAF6F3;--sun:#FFF1D6;--blush:#FFE6DD;--muted:#4E5676}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#FFFDF9;line-height:1.55}
+h1,h2,h3,.brand{font-family:'Fredoka',system-ui,sans-serif;margin:0}
+a{color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid #EFEAE3}
+.nav{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:30px;font-weight:600;letter-spacing:-1px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);margin-left:8px}
+.cart:hover{background:var(--cream)}
+.cart .count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--coral);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.nav nav a{text-decoration:none;font-weight:700;padding:10px 0}
+.hero{background:#F5ECDF}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:64px;padding-bottom:64px}
+.hero-text{flex:1 1 460px;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.03;font-weight:700;letter-spacing:-1px}
+.hero p{font-size:20px;margin:0;max-width:520px;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent}
+.hero-art{flex:0 1 380px;aspect-ratio:1;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.hero-art svg{width:68%;height:auto}
+section{padding:64px 0}
+.section-title{font-size:clamp(30px,4vw,40px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:23px;font-weight:600}
+.card p{margin:0}
+.prod{border:2px solid #EFEAE3;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.prod .ph svg{width:46%;height:auto}
+.prod .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{font-size:22px;font-weight:600}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--sun);border-radius:999px;padding:4px 12px}
+.prod p{margin:0;color:var(--muted)}
+.prod .list{margin:0;padding-left:20px;font-weight:600}
+.prod .btn{margin-top:auto;align-self:flex-start;font-size:15px;padding:10px 20px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:var(--cream);border-radius:22px;padding:26px}
+.step::before{counter-increment:s;content:counter(s);font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.step p{margin:0;color:var(--muted)}
+.about{background:var(--ink);color:#fff;border-radius:28px;padding:44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.about h2{font-size:36px}
+.about p{margin:0;font-size:18px;max-width:640px;opacity:.92}
+.about .txt{flex:1 1 380px;display:flex;flex-direction:column;gap:12px}
+.promo{background:#FFEDE6;border:2px solid #F7C9BB;border-radius:28px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.promo h2{font-size:clamp(28px,4vw,38px)}
+.promo p{margin:6px 0 0;font-size:18px;max-width:560px;color:var(--muted)}
+.promo h2 .pct{color:var(--coral)}
+.promo .small{font-size:14px;margin-top:10px}
+.promo .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pet{display:flex;flex-wrap:wrap;gap:28px;align-items:center;border:2px solid #EFEAE3;border-radius:28px;padding:32px;background:#fff}
+.pet .frame{flex:0 0 200px;aspect-ratio:1;border-radius:24px;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.pet .frame svg{width:55%}
+.pet .txt{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+.pet .txt p{margin:0;color:var(--muted);font-size:17px}
+.pet ol{margin:0;padding-left:20px;font-weight:600}
+.faq{max-width:820px}
+.faq details{border-bottom:2px solid #EFEAE3;padding:18px 4px}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:'Fredoka',sans-serif;font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--muted);font-size:17px}
+footer{border-top:1px solid #EFEAE3;padding:32px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+.shop-hero{background:#F5ECDF}.shop-hero .wrap{padding-top:48px;padding-bottom:40px;display:flex;flex-direction:column;gap:12px}
+.shop-hero h1{font-size:clamp(36px,5vw,56px);font-weight:700}.shop-hero p{margin:0;font-size:19px;color:var(--muted);max-width:640px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.chips a{text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;background:#fff}
+.cat{scroll-margin-top:90px}.cat p.lead{margin:-12px 0 24px;color:var(--muted);font-size:17px}
+.prod .ph{aspect-ratio:1;background:#fff;border-bottom:2px solid #EFEAE3;position:relative;overflow:hidden}.prod .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
+.prod .ph.donut{position:relative;overflow:hidden}.ph.donut .crop{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 43.3% 23.7% at 50% 50%,#000 86%,transparent 100%);mask-image:radial-gradient(ellipse 43.3% 23.7% at 50% 50%,#000 86%,transparent 100%)}.prod .ph.donut img{position:absolute;width:264.1%;height:auto;max-width:none;left:-82.07%;top:-19.13%;right:auto;bottom:auto;padding:0;object-fit:fill;aspect-ratio:1}
+.fab{font-size:12px;line-height:1.4;color:var(--muted)}
+.brandline{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.price{font-family:'Fredoka',sans-serif;font-size:26px;font-weight:600}
+.prod select{font:inherit;font-weight:600;padding:10px 12px;border-radius:12px;border:2px solid #EFEAE3;background:#fff;color:var(--ink)}
+.buy{margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn.primary.disabled{opacity:.55;pointer-events:none}
+.soon{font-size:13px;color:var(--muted)}
+.info{background:var(--mint);border-radius:22px;padding:24px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.info b{display:block;font-family:'Fredoka',sans-serif;font-size:18px}
+
+.cattiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px;max-width:720px}
+.cattiles a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:700;background:#fff;border:2px solid #EFEAE3;border-radius:20px;padding:10px 8px 12px;transition:transform .15s}
+.cattiles a:hover{transform:translateY(-3px);border-color:var(--ink)}
+.cattiles img{width:100%;aspect-ratio:1;object-fit:contain}
+@media(max-width:560px){.cattiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seo-txt{margin-top:26px;padding:18px 22px;background:#fff;border:2px solid #EFEAE3;border-radius:18px}.seo-txt h3{margin:0 0 6px;font-size:18px}.seo-txt p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}</style>
+<style id="menu-lateral-css">
+.menu-btn,.menu-head,.menu-overlay{display:none}
+@media(max-width:820px){
+ .nav{flex-wrap:nowrap}
+ .nav .cart{margin-left:auto}
+ .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:0;border-radius:12px;background:transparent;cursor:pointer;order:3}
+ .menu-btn span{display:block;height:2.5px;border-radius:2px;background:#23305C}
+ .nav nav{position:fixed;top:0;right:0;bottom:0;width:min(82vw,320px);margin:0;padding:18px 22px 30px;background:#FBF7F2;box-shadow:-12px 0 40px rgba(35,48,92,.18);display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;z-index:1001;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto}
+ .nav nav a{padding:15px 4px;border-bottom:1px solid rgba(35,48,92,.1);font-size:1.08rem;color:#23305C}
+ .nav nav a:last-child{border-bottom:0}
+ .menu-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px;margin-bottom:6px;font-weight:800;font-size:1.15rem;color:#23305C}
+ .menu-close{width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1;color:#23305C;cursor:pointer}
+ .menu-overlay{display:block;position:fixed;inset:0;background:rgba(20,26,50,.45);opacity:0;pointer-events:none;transition:opacity .28s;z-index:1000}
+ body.menu-abierto{overflow:hidden}
+ body.menu-abierto header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;z-index:1000}
+ body.menu-abierto .nav nav{transform:none}
+ body.menu-abierto .menu-overlay{opacity:1;pointer-events:auto}
+}
+</style>
+<link rel="stylesheet" href="/css/pelusko.css?v=48"><style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.chip{border:2px solid #EFEAE3;background:#fff;border-radius:999px;padding:7px 14px;font:700 14px Nunito,sans-serif;color:var(--ink);cursor:pointer}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.crumbs{font-size:14px;margin:0 0 6px}.crumbs a{color:var(--muted)}.petblock{margin:26px 0 8px}.petblock h2{font-size:28px;margin:0 0 12px}.cattiles.big{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}@media(max-width:760px){.cattiles.big{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
+<body>
+
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Pelusko, inicio">
+      <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#EE6A4D"/></svg>
+      Pelusko
+    </a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><span></span><span></span><span></span></button>
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <nav aria-label="Principal" id="menu-lateral"><div class="menu-head"><span>Menú</span><button class="menu-close" type="button" aria-label="Cerrar menú">&times;</button></div>
+      <a href="/tienda/">Tienda</a>
+      <a href="/quitapelos/#como">Cómo funciona</a>
+      <a href="/#faq">Preguntas</a>
+      <a href="/quienes-somos/">Quiénes somos</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="cart" href="/tienda/" aria-label="Tienda">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6.2"/></svg>
+      
+    </a>
+  </div>
+</header>
+<main>
+<div class="shop-hero"><div class="wrap">
+<p class="crumbs"><a href="/tienda/">Tienda</a> › <a href="/tienda/#gatos">Gatos</a> › Camas y casitas</p>
+<h1>🐱 Camas y casitas para gatos</h1>
+<p>Casitas, iglús, cunas y camas para gatos. Envío gratis a península y Baleares.</p>
+</div></div>
+<section class="cat" id="lista"><div class="wrap">
+
+<div class="grid"><article class="prod" id="b06" data-id="b06" data-fav="b06">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46304/image" alt="Cuna desenfundable de loneta turquesa" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">5 tallas</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna desenfundable de loneta turquesa</h3>
+    <p>Cuna de loneta con funda que se quita y se mete en la lavadora.</p>
+    <div class="opts"><select aria-label="Talla de Cuna desenfundable de loneta turquesa" data-sel="b06"><option value="0">50 × 38 cm · gato o perro mini</option><option value="1">62 × 50 cm · perro pequeño</option><option value="2">74 × 60 cm · pequeño-mediano</option><option value="3">84 × 69 cm · mediano</option><option value="4">100 × 80 cm · grande</option></select></div>
+    <div class="buy"><span class="price" data-price="b06">44,99 €</span><button type="button" class="btn primary add" data-add="b06">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="b07" data-id="b07" data-fav="b07">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46254/image" alt="Cuna Valle" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">2 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Valle</h3>
+    <p>Cuna redonda de 48 cm, ideal para gatos y perros mini.</p>
+    <div class="opts"><select aria-label="Color de Cuna Valle" data-opt="b07"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46254/image">Antoni gris</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46252/image">Antoni beige</option></select></div>
+    <div class="buy"><span class="price" data-price="b07">43,99 €</span><button type="button" class="btn primary add" data-add="b07">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="g01" data-id="g01" data-fav="g01">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/47017/image" alt="Casita cubo" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">4 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Casita cubo</h3>
+    <p>Casita cubo de 33 cm con cojín, para que tu gato tenga su escondite.</p>
+    <div class="opts"><select aria-label="Color de Casita cubo" data-opt="g01"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/47017/image">Renacer gris</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/47016/image">Cieza beige</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/47015/image">Piscis azul</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/47014/image">Puntito verde</option></select></div>
+    <div class="buy"><span class="price" data-price="g01">36,99 €</span><button type="button" class="btn primary add" data-add="g01">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="g03" data-id="g03" data-fav="g03">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/45191/image" alt="Casita cubo vichy de borreguillo" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">2 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Casita cubo vichy de borreguillo</h3>
+    <p>Casita cubo de 33 cm con cojín, para que tu gato tenga su escondite.</p>
+    <div class="opts"><select aria-label="Color de Casita cubo vichy de borreguillo" data-opt="g03"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/45191/image">Vichy grana borreguillo</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/41334/image">Vichy negro borreguillo</option></select></div>
+    <div class="buy"><span class="price" data-price="g03">43,99 €</span><button type="button" class="btn primary add" data-add="g03">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="g04" data-id="g04" data-fav="g04">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46256/image" alt="Casita cubo hadid" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Casita cubo hadid</h3>
+    <p>Casita cubo de 33 cm con cojín, para que tu gato tenga su escondite.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">33 × 33 cm · gato o perro mini</span></div>
+    <div class="buy"><span class="price" data-price="g04">42,99 €</span><button type="button" class="btn primary add" data-add="g04">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="g06" data-id="g06" data-fav="g06">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46316/image" alt="Cuna Misi de pana" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">3 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Misi de pana</h3>
+    <p>Cuna redonda de pana con bordes altos, ideal para gatos y perros pequeños.</p>
+    <div class="opts"><select aria-label="Talla de Cuna Misi de pana" data-sel="g06"><option value="0">47 × 47 cm · gato o perro mini</option><option value="1">55 × 55 cm · perro pequeño</option></select><select aria-label="Color de Cuna Misi de pana" data-opt="g06"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46316/image">Beige</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46315/image">Malva</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46314/image">Gris</option></select></div>
+    <div class="buy"><span class="price" data-price="g06">44,99 €</span><button type="button" class="btn primary add" data-add="g06">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p01" data-id="p01" data-fav="p01">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/47024/image" alt="Cuna Beti" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">4 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Beti</h3>
+    <p>Cuna estampada con bordes acolchados, ligera y económica.</p>
+    <div class="opts"><select aria-label="Talla de Cuna Beti" data-sel="p01"><option value="0">50 × 38 cm · gato o perro mini</option><option value="1">60 × 45 cm · perro pequeño</option><option value="2">70 × 50 cm · pequeño-mediano</option><option value="3">85 × 60 cm · mediano</option></select><select aria-label="Color de Cuna Beti" data-opt="p01"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/47025/image">Renacer gris</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/47024/image">Cieza beige</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/47023/image">Piscis azul</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/47022/image">Puntito verde</option></select></div>
+    <div class="buy"><span class="price" data-price="p01">23,99 €</span><button type="button" class="btn primary add" data-add="p01">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p03" data-id="p03" data-fav="p03">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46998/image" alt="Cuna Confort Grasse y Sault" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">2 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Confort Grasse y Sault</h3>
+    <p>Cuna con bordes altos y mullidos y un cojín interior muy cómodo.</p>
+    <div class="opts"><select aria-label="Talla de Cuna Confort Grasse y Sault" data-sel="p03"><option value="0">50 × 38 cm · gato o perro mini</option><option value="1">62 × 50 cm · perro pequeño</option><option value="2">74 × 60 cm · pequeño-mediano</option><option value="3">84 × 69 cm · mediano</option><option value="4">100 × 80 cm · grande</option></select><select aria-label="Color de Cuna Confort Grasse y Sault" data-opt="p03"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46999/image">Sault</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46998/image">Grasse</option></select></div>
+    <div class="buy"><span class="price" data-price="p03">39,99 €</span><button type="button" class="btn primary add" data-add="p03">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p05" data-id="p05" data-fav="p05">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46120/image" alt="Cama donut antiestrés" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">6 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cama donut antiestrés</h3>
+    <p>Cama redonda de pelo largo y suave con bordes mullidos. Ayuda a calmar a los peludos nerviosos.</p>
+    <div class="opts"><select aria-label="Talla de Cama donut antiestrés" data-sel="p05"><option value="0">52 × 52 cm · gato o perro mini</option><option value="1">65 × 65 cm · pequeño-mediano</option><option value="2">85 × 85 cm · mediano</option></select><select aria-label="Color de Cama donut antiestrés" data-opt="p05"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46120/image">Turquesa</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46119/image">Lila</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/41881/image">Antracita</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/41879/image">Marrón</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/41878/image">Rosa</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/41877/image">Beige</option></select></div>
+    <div class="buy"><span class="price" data-price="p05">29,99 €</span><button type="button" class="btn primary add" data-add="p05">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p20" data-id="p20" data-fav="p20">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46318/image" alt="Cama donut de pana" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">3 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cama donut de pana</h3>
+    <p>Cama redonda de pana ancha muy suave, con bordes altos y mullidos.</p>
+    <div class="opts"><select aria-label="Talla de Cama donut de pana" data-sel="p20"><option value="0">52 × 52 cm · gato o perro mini</option><option value="1">65 × 65 cm · pequeño-mediano</option><option value="2">85 × 85 cm · mediano</option></select><select aria-label="Color de Cama donut de pana" data-opt="p20"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46319/image">Beige</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46318/image">Malva</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46317/image">Gris</option></select></div>
+    <div class="buy"><span class="price" data-price="p20">31,99 €</span><button type="button" class="btn primary add" data-add="p20">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p22" data-id="p22" data-fav="p22">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46311/image" alt="Cuna Misi antiestrés" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">3 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Misi antiestrés</h3>
+    <p>Cuna redonda de pelo antiestrés con bordes altos, para gatos y perros pequeños.</p>
+    <div class="opts"><select aria-label="Talla de Cuna Misi antiestrés" data-sel="p22"><option value="0">47 × 47 cm · gato o perro mini</option><option value="1">55 × 55 cm · perro pequeño</option></select><select aria-label="Color de Cuna Misi antiestrés" data-opt="p22"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46311/image">Beige</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46310/image">Antracita</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46309/image">Gris</option></select></div>
+    <div class="buy"><span class="price" data-price="p22">37,99 €</span><button type="button" class="btn primary add" data-add="p22">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p23" data-id="p23" data-fav="p23">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/47035/image" alt="Cojín cueva antiestrés" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cojín cueva antiestrés</h3>
+    <p>Cojín cueva de pelo antiestrés: se mete dentro y se siente protegido. Para frioleros.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">50 × 50 cm · gato o perro mini</span></div>
+    <div class="buy"><span class="price" data-price="p23">29,99 €</span><button type="button" class="btn primary add" data-add="p23">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p24" data-id="p24" data-fav="p24">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46876/image" alt="Casita cubo Frida" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">2 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Casita cubo Frida</h3>
+    <p>Casita cubo de 33 cm con cojín, para que tu gato tenga su escondite.</p>
+    <div class="opts"><select aria-label="Color de Casita cubo Frida" data-opt="p24"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46877/image">Frida caqui turrón</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46876/image">Frida malva</option></select></div>
+    <div class="buy"><span class="price" data-price="p24">39,99 €</span><button type="button" class="btn primary add" data-add="p24">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p25" data-id="p25" data-fav="p25">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46249/image" alt="Iglú Louise" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Iglú Louise</h3>
+    <p>Iglú acolchado de 40 cm para gatos y perros mini.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">40 × 40 cm · gato o perro mini</span></div>
+    <div class="buy"><span class="price" data-price="p25">45,99 €</span><button type="button" class="btn primary add" data-add="p25">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="p27" data-id="p27" data-fav="p27">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46641/image" alt="Manta flannel beige" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">3 tallas</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Manta flannel beige</h3>
+    <p>Manta suave de flannel para proteger el sofá o la cama.</p>
+    <div class="opts"><select aria-label="Talla de Manta flannel beige" data-sel="p27"><option value="0">60 × 50 cm</option><option value="1">75 × 60 cm</option><option value="2">100 × 70 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="p27">14,99 €</span><button type="button" class="btn primary add" data-add="p27">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k07" data-id="k07" data-fav="k07">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46932/image" alt="Casita cubo pana green" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Casita cubo pana green</h3>
+    <p>Casita cubo de 33 cm con cojín, para que tu gato tenga su escondite.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">33 × 33 cm · gato o perro mini</span></div>
+    <div class="buy"><span class="price" data-price="k07">38,99 €</span><button type="button" class="btn primary add" data-add="k07">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k09" data-id="k09" data-fav="k09">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46930/image" alt="Cuna Gulliver XL desenfundable nórdico" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">5 tallas</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Gulliver XL desenfundable nórdico</h3>
+    <p>Cuna Gulliver con funda que se quita para lavar, en tallas hasta perros gigantes.</p>
+    <div class="opts"><select aria-label="Talla de Cuna Gulliver XL desenfundable nórdico" data-sel="k09"><option value="0">50 × 38 cm · gato o perro mini</option><option value="1">55 × 46 cm · perro pequeño</option><option value="2">65 × 50 cm · pequeño-mediano</option><option value="3">74 × 60 cm · pequeño-mediano</option><option value="4">85 × 66 cm · mediano</option></select></div>
+    <div class="buy"><span class="price" data-price="k09">53,99 €</span><button type="button" class="btn primary add" data-add="k09">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k13" data-id="k13" data-fav="k13">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46639/image" alt="Cojín cueva flannel beige" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cojín cueva flannel beige</h3>
+    <p>Cojín con solapa para meterse dentro como en una cueva, de tejido flannel suave.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">50 × 50 cm · gato o perro mini</span></div>
+    <div class="buy"><span class="price" data-price="k13">30,99 €</span><button type="button" class="btn primary add" data-add="k13">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k14" data-id="k14" data-fav="k14">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46305/image" alt="Cuna desenfundable de loneta marrón" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">5 tallas</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna desenfundable de loneta marrón</h3>
+    <p>Cuna de loneta con funda que se quita y se mete en la lavadora.</p>
+    <div class="opts"><select aria-label="Talla de Cuna desenfundable de loneta marrón" data-sel="k14"><option value="0">50 × 38 cm · gato o perro mini</option><option value="1">62 × 50 cm · perro pequeño</option><option value="2">74 × 60 cm · pequeño-mediano</option><option value="3">84 × 69 cm · mediano</option><option value="4">100 × 80 cm · grande</option></select></div>
+    <div class="buy"><span class="price" data-price="k14">44,99 €</span><button type="button" class="btn primary add" data-add="k14">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k16" data-id="k16" data-fav="k16">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46273/image" alt="Cuna desenfundable impermeable marrón" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">5 tallas</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna desenfundable impermeable marrón</h3>
+    <p>Cuna impermeable con funda que se quita y se lava.</p>
+    <div class="opts"><select aria-label="Talla de Cuna desenfundable impermeable marrón" data-sel="k16"><option value="0">50 × 38 cm · gato o perro mini</option><option value="1">62 × 50 cm · perro pequeño</option><option value="2">74 × 60 cm · pequeño-mediano</option><option value="3">84 × 69 cm · mediano</option><option value="4">100 × 80 cm · grande</option></select></div>
+    <div class="buy"><span class="price" data-price="k16">46,99 €</span><button type="button" class="btn primary add" data-add="k16">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k17" data-id="k17" data-fav="k17">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46270/image" alt="Cuna Cover Sorolla" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">4 tallas</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Cover Sorolla</h3>
+    <p>Cuna con capota que hace de refugio, para los que les gusta esconderse.</p>
+    <div class="opts"><select aria-label="Talla de Cuna Cover Sorolla" data-sel="k17"><option value="0">50 × 38 cm · gato o perro mini</option><option value="1">55 × 46 cm · perro pequeño</option><option value="2">63 × 51 cm · pequeño-mediano</option><option value="3">74 × 61 cm · pequeño-mediano</option></select></div>
+    <div class="buy"><span class="price" data-price="k17">62,99 €</span><button type="button" class="btn primary add" data-add="k17">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k20" data-id="k20" data-fav="k20">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46258/image" alt="Sofá manta Mondrian" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Sofá manta Mondrian</h3>
+    <p>Manta acolchada con bordes que hace de sofá para tu perro.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">87 × 68 cm · mediano</span></div>
+    <div class="buy"><span class="price" data-price="k20">61,99 €</span><button type="button" class="btn primary add" data-add="k20">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k23" data-id="k23" data-fav="k23">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46253/image" alt="Cuna Cosmo" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">2 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Cosmo</h3>
+    <p>Cuna con bordes acolchados, muy mullida.</p>
+    <div class="opts"><select aria-label="Talla de Cuna Cosmo" data-sel="k23"><option value="0">50 × 38 cm · gato o perro mini</option><option value="1">55 × 46 cm · perro pequeño</option><option value="2">65 × 50 cm · pequeño-mediano</option><option value="3">74 × 60 cm · pequeño-mediano</option><option value="4">86 × 66 cm · mediano</option></select><select aria-label="Color de Cuna Cosmo" data-opt="k23"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46253/image">Antoni gris</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46251/image">Antoni beige</option></select></div>
+    <div class="buy"><span class="price" data-price="k23">39,99 €</span><button type="button" class="btn primary add" data-add="k23">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k25" data-id="k25" data-fav="k25">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46125/image" alt="Cuna Beti antiestrés" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">5 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Beti antiestrés</h3>
+    <p>Cuna de pelo antiestrés con bordes bajos, muy suave.</p>
+    <div class="opts"><select aria-label="Talla de Cuna Beti antiestrés" data-sel="k25"><option value="0">52 × 38 cm · gato o perro mini</option><option value="1">62 × 46 cm · perro pequeño</option><option value="2">73 × 52 cm · pequeño-mediano</option><option value="3">87 × 62 cm · mediano</option></select><select aria-label="Color de Cuna Beti antiestrés" data-opt="k25"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46125/image">Antracita</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46124/image">Beige</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46123/image">Gris</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46122/image">Rosa</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/46121/image">Verde</option></select></div>
+    <div class="buy"><span class="price" data-price="k25">31,99 €</span><button type="button" class="btn primary add" data-add="k25">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k28" data-id="k28" data-fav="k28">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/45189/image" alt="Cuna Royal de borreguillo" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">2 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Royal de borreguillo</h3>
+    <p>Cuna redonda de 48 cm de borreguillo y cuadros vichy.</p>
+    <div class="opts"><select aria-label="Color de Cuna Royal de borreguillo" data-opt="k28"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/45189/image">Vichy grana borreguillo</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/41332/image">Vichy negro borreguillo</option></select></div>
+    <div class="buy"><span class="price" data-price="k28">49,99 €</span><button type="button" class="btn primary add" data-add="k28">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="k30" data-id="k30" data-fav="k30">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/45187/image" alt="Cuna Confort vichy de borreguillo" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="tag">2 colores</span>
+    <span class="brandline">Marca: Yagu</span>
+    <h3>Cuna Confort vichy de borreguillo</h3>
+    <p>Cuna de cuadros vichy con interior de borreguillo, muy calentita.</p>
+    <div class="opts"><select aria-label="Talla de Cuna Confort vichy de borreguillo" data-sel="k30"><option value="0">50 × 38 cm · gato o perro mini</option><option value="1">62 × 50 cm · perro pequeño</option><option value="2">74 × 60 cm · pequeño-mediano</option><option value="3">84 × 69 cm · mediano</option><option value="4">100 × 80 cm · grande</option></select><select aria-label="Color de Cuna Confort vichy de borreguillo" data-opt="k30"><option data-img="https://odoo.grupoyagu.com/web/image/product.template/45187/image">Grana borreguillo</option><option data-img="https://odoo.grupoyagu.com/web/image/product.template/41330/image">Negro borreguillo</option></select></div>
+    <div class="buy"><span class="price" data-price="k30">37,99 €</span><button type="button" class="btn primary add" data-add="k30">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y46790" data-id="y46790" data-fav="y46790">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46790/image" alt="Cojin plaid manou blanco hueso 50 × 50 × 10 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Cojin plaid manou blanco hueso 50 × 50 × 10 cm</h3>
+    <p>Para que descanse cómodo y calentito.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y46790">26,99 €</span><button type="button" class="btn primary add" data-add="y46790">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30061" data-id="y30061" data-fav="y30061">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30061/image" alt="Hamaca de felpa para radiador" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Hamaca de felpa para radiador</h3>
+    <p>Para que descanse cómodo y calentito.</p>
+    <div class="opts"><select aria-label="Opción de Hamaca de felpa para radiador" data-sel="y30061"><option value="0">Negra 45 × 31 × 26 cm</option><option value="1">Gris 45 × 31 × 26 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30061">27,99 €</span><button type="button" class="btn primary add" data-add="y30061">Añadir al carrito</button></div>
+  </div>
+</article></div>
+<p class="lead" style="margin-top:22px">28 productos · <a href="/tienda/#gatos">Ver otras categorías de gatos</a></p>
+</div></section>
+<section><div class="wrap"><div class="info">
+<div><b>Envío gratis en 3–7 días hábiles</b>A España peninsular y Baleares, en todos los productos.</div>
+<div><b>Pago seguro</b>Tarjeta, Apple Pay o Google Pay con Stripe. Mete varias cosas en el carrito y paga todo junto.</div>
+<div><b>14 días para devolver</b>Si no te convence, te lo cambiamos o te devolvemos el dinero. <a href="/condiciones-de-venta">Condiciones de venta</a></div>
+<div><b>¿Dudas?</b><a href="mailto:info@peluskoshop.com">info@peluskoshop.com</a></div>
+</div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pelusko · peluskoshop.com</span>
+    <span><a href="/quienes-somos/">Quiénes somos</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/fabricantes">Fabricantes</a> · <a href="/condiciones-de-venta">Condiciones de venta</a> · <a href="/privacidad">Política de privacidad y cookies</a></span>
+  </div>
+</footer>
+
+<script>
+const PRODUCTOS = [{"id":"b06","vars":[{"t":"50 × 38 cm · gato o perro mini","precio":44.99,"sub":null},{"t":"62 × 50 cm · perro pequeño","precio":50.99,"sub":null},{"t":"74 × 60 cm · pequeño-mediano","precio":65.99,"sub":null},{"t":"84 × 69 cm · mediano","precio":79.99,"sub":null},{"t":"100 × 80 cm · grande","precio":93.99,"sub":null}]},{"id":"b07","vars":[{"t":"48 × 48 cm · gato o perro mini","precio":43.99,"sub":null}]},{"id":"g01","vars":[{"t":"33 × 33 cm · gato o perro mini","precio":36.99,"sub":null}]},{"id":"g03","vars":[{"t":"33 × 33 cm · gato o perro mini","precio":43.99,"sub":null}]},{"id":"g04","vars":[{"t":"33 × 33 cm · gato o perro mini","precio":42.99,"sub":null}]},{"id":"g06","vars":[{"t":"47 × 47 cm · gato o perro mini","precio":44.99,"sub":null},{"t":"55 × 55 cm · perro pequeño","precio":47.99,"sub":null}]},{"id":"p01","vars":[{"t":"50 × 38 cm · gato o perro mini","precio":23.99,"sub":null},{"t":"60 × 45 cm · perro pequeño","precio":25.99,"sub":null},{"t":"70 × 50 cm · pequeño-mediano","precio":30.99,"sub":null},{"t":"85 × 60 cm · mediano","precio":41.99,"sub":null}]},{"id":"p03","vars":[{"t":"50 × 38 cm · gato o perro mini","precio":39.99,"sub":null},{"t":"62 × 50 cm · perro pequeño","precio":50.99,"sub":null},{"t":"74 × 60 cm · pequeño-mediano","precio":63.99,"sub":null},{"t":"84 × 69 cm · mediano","precio":83.99,"sub":null},{"t":"100 × 80 cm · grande","precio":104.99,"sub":null}]},{"id":"p05","vars":[{"t":"52 × 52 cm · gato o perro mini","precio":29.99,"sub":null},{"t":"65 × 65 cm · pequeño-mediano","precio":39.99,"sub":null},{"t":"85 × 85 cm · mediano","precio":60.99,"sub":null}]},{"id":"p20","vars":[{"t":"52 × 52 cm · gato o perro mini","precio":31.99,"sub":null},{"t":"65 × 65 cm · pequeño-mediano","precio":43.99,"sub":null},{"t":"85 × 85 cm · mediano","precio":65.99,"sub":null}]},{"id":"p22","vars":[{"t":"47 × 47 cm · gato o perro mini","precio":37.99,"sub":null},{"t":"55 × 55 cm · perro pequeño","precio":39.99,"sub":null}]},{"id":"p23","vars":[{"t":"50 × 50 cm · gato o perro mini","precio":29.99,"sub":null}]},{"id":"p24","vars":[{"t":"33 × 33 cm · gato o perro mini","precio":39.99,"sub":null}]},{"id":"p25","vars":[{"t":"40 × 40 cm · gato o perro mini","precio":45.99,"sub":null}]},{"id":"p27","vars":[{"t":"60 × 50 cm","precio":14.99,"sub":null},{"t":"75 × 60 cm","precio":15.99,"sub":null},{"t":"100 × 70 cm","precio":17.99,"sub":null}]},{"id":"k07","vars":[{"t":"33 × 33 cm · gato o perro mini","precio":38.99,"sub":null}]},{"id":"k09","vars":[{"t":"50 × 38 cm · gato o perro mini","precio":53.99,"sub":null},{"t":"55 × 46 cm · perro pequeño","precio":59.99,"sub":null},{"t":"65 × 50 cm · pequeño-mediano","precio":67.99,"sub":null},{"t":"74 × 60 cm · pequeño-mediano","precio":79.99,"sub":null},{"t":"85 × 66 cm · mediano","precio":98.99,"sub":null}]},{"id":"k13","vars":[{"t":"50 × 50 cm · gato o perro mini","precio":30.99,"sub":null}]},{"id":"k14","vars":[{"t":"50 × 38 cm · gato o perro mini","precio":44.99,"sub":null},{"t":"62 × 50 cm · perro pequeño","precio":53.99,"sub":null},{"t":"74 × 60 cm · pequeño-mediano","precio":65.99,"sub":null},{"t":"84 × 69 cm · mediano","precio":79.99,"sub":null},{"t":"100 × 80 cm · grande","precio":93.99,"sub":null}]},{"id":"k16","vars":[{"t":"50 × 38 cm · gato o perro mini","precio":46.99,"sub":null},{"t":"62 × 50 cm · perro pequeño","precio":53.99,"sub":null},{"t":"74 × 60 cm · pequeño-mediano","precio":66.99,"sub":null},{"t":"84 × 69 cm · mediano","precio":81.99,"sub":null},{"t":"100 × 80 cm · grande","precio":95.99,"sub":null}]},{"id":"k17","vars":[{"t":"50 × 38 cm · gato o perro mini","precio":62.99,"sub":null},{"t":"55 × 46 cm · perro pequeño","precio":69.99,"sub":null},{"t":"63 × 51 cm · pequeño-mediano","precio":81.99,"sub":null},{"t":"74 × 61 cm · pequeño-mediano","precio":100.99,"sub":null}]},{"id":"k20","vars":[{"t":"87 × 68 cm · mediano","precio":61.99,"sub":null}]},{"id":"k23","vars":[{"t":"50 × 38 cm · gato o perro mini","precio":39.99,"sub":null},{"t":"55 × 46 cm · perro pequeño","precio":47.99,"sub":null},{"t":"65 × 50 cm · pequeño-mediano","precio":54.99,"sub":null},{"t":"74 × 60 cm · pequeño-mediano","precio":65.99,"sub":null},{"t":"86 × 66 cm · mediano","precio":82.99,"sub":null}]},{"id":"k25","vars":[{"t":"52 × 38 cm · gato o perro mini","precio":31.99,"sub":null},{"t":"62 × 46 cm · perro pequeño","precio":36.99,"sub":null},{"t":"73 × 52 cm · pequeño-mediano","precio":43.99,"sub":null},{"t":"87 × 62 cm · mediano","precio":60.99,"sub":null}]},{"id":"k28","vars":[{"t":"48 × 48 cm · gato o perro mini","precio":49.99,"sub":null}]},{"id":"k30","vars":[{"t":"50 × 38 cm · gato o perro mini","precio":37.99,"sub":null},{"t":"62 × 50 cm · perro pequeño","precio":47.99,"sub":null},{"t":"74 × 60 cm · pequeño-mediano","precio":59.99,"sub":null},{"t":"84 × 69 cm · mediano","precio":78.99,"sub":null},{"t":"100 × 80 cm · grande","precio":101.99,"sub":null}]},{"id":"y46790","vars":[{"t":"Talla única","precio":26.99,"sub":null}]},{"id":"y30061","vars":[{"t":"Negra 45 × 31 × 26 cm","precio":27.99,"sub":null},{"t":"Gris 45 × 31 × 26 cm","precio":26.99,"sub":null}]}];
+function eur(x){return x.toFixed(2).replace('.',',')+' €'}
+PRODUCTOS.forEach(p=>{
+  const sel=document.querySelector(`[data-sel="${p.id}"]`), opt=document.querySelector(`[data-opt="${p.id}"]`), pr=document.querySelector(`[data-price="${p.id}"]`), btn=document.querySelector(`[data-add="${p.id}"]`), modo=document.querySelector(`[data-modo="${p.id}"]`);
+  const vi=()=>sel?+sel.value:0, sub=()=>modo?+modo.querySelector('input:checked').value===1:false;
+  function upd(){const v=p.vars[vi()]; pr.textContent=eur(sub()&&v.sub?v.sub:v.precio);
+    if(modo){modo.querySelector(`[data-p1="${p.id}"]`).textContent=eur(v.precio);modo.querySelector(`[data-p2="${p.id}"]`).textContent=eur(v.sub)}}
+  if(sel) sel.addEventListener('change',upd); if(modo) modo.addEventListener('change',upd); upd();
+  btn.addEventListener('click',()=>{ if(window.PeluskoCart) PeluskoCart.add({id:p.id,v:vi(),o:opt?opt.value:'',s:sub(),q:1}); btn.textContent='¡Añadido! ✓'; setTimeout(()=>btn.textContent='Añadir al carrito',1500)});
+});
+</script>\n<script>(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-lateral'),o=document.querySelector('.menu-overlay');if(!b||!n)return;
+function set(a){document.body.classList.toggle('menu-abierto',a);b.setAttribute('aria-expanded',a);}
+b.addEventListener('click',function(){set(!document.body.classList.contains('menu-abierto'))});
+o.addEventListener('click',function(){set(false)});
+n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
+<script src="/js/config.js?v=48"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=48"></script><script src="/js/carrito.js?v=48"></script><script>document.querySelectorAll('select[data-opt]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],u=o&&o.getAttribute('data-img');if(!u)return;var a=s.closest('article'),i=a&&a.querySelector('.ph img');if(i)i.src=u;})});</script><script>document.querySelectorAll('.chips').forEach(function(c){c.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;c.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');document.querySelectorAll('article.prod').forEach(function(a){a.style.display=(!f||a.getAttribute('data-sub')===f)?'':'none'})})});</script></body>
+</html>

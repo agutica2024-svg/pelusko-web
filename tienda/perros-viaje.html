@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://peluskoshop.com/tienda/perros-viaje">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viaje y casa para perros · Pelusko</title>
+<meta name="description" content="Transportines, accesorios para el coche, parques, piscinas y educación. Envío gratis. Tienda Pelusko.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<style>
+:root{--ink:#23305C;--cream:#FDFAF5;--coral:#EE6A4D;--mint:#EAF6F3;--sun:#FFF1D6;--blush:#FFE6DD;--muted:#4E5676}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#FFFDF9;line-height:1.55}
+h1,h2,h3,.brand{font-family:'Fredoka',system-ui,sans-serif;margin:0}
+a{color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid #EFEAE3}
+.nav{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:30px;font-weight:600;letter-spacing:-1px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);margin-left:8px}
+.cart:hover{background:var(--cream)}
+.cart .count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--coral);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.nav nav a{text-decoration:none;font-weight:700;padding:10px 0}
+.hero{background:#F5ECDF}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:64px;padding-bottom:64px}
+.hero-text{flex:1 1 460px;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.03;font-weight:700;letter-spacing:-1px}
+.hero p{font-size:20px;margin:0;max-width:520px;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent}
+.hero-art{flex:0 1 380px;aspect-ratio:1;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.hero-art svg{width:68%;height:auto}
+section{padding:64px 0}
+.section-title{font-size:clamp(30px,4vw,40px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:23px;font-weight:600}
+.card p{margin:0}
+.prod{border:2px solid #EFEAE3;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.prod .ph svg{width:46%;height:auto}
+.prod .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{font-size:22px;font-weight:600}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--sun);border-radius:999px;padding:4px 12px}
+.prod p{margin:0;color:var(--muted)}
+.prod .list{margin:0;padding-left:20px;font-weight:600}
+.prod .btn{margin-top:auto;align-self:flex-start;font-size:15px;padding:10px 20px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:var(--cream);border-radius:22px;padding:26px}
+.step::before{counter-increment:s;content:counter(s);font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.step p{margin:0;color:var(--muted)}
+.about{background:var(--ink);color:#fff;border-radius:28px;padding:44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.about h2{font-size:36px}
+.about p{margin:0;font-size:18px;max-width:640px;opacity:.92}
+.about .txt{flex:1 1 380px;display:flex;flex-direction:column;gap:12px}
+.promo{background:#FFEDE6;border:2px solid #F7C9BB;border-radius:28px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.promo h2{font-size:clamp(28px,4vw,38px)}
+.promo p{margin:6px 0 0;font-size:18px;max-width:560px;color:var(--muted)}
+.promo h2 .pct{color:var(--coral)}
+.promo .small{font-size:14px;margin-top:10px}
+.promo .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pet{display:flex;flex-wrap:wrap;gap:28px;align-items:center;border:2px solid #EFEAE3;border-radius:28px;padding:32px;background:#fff}
+.pet .frame{flex:0 0 200px;aspect-ratio:1;border-radius:24px;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.pet .frame svg{width:55%}
+.pet .txt{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+.pet .txt p{margin:0;color:var(--muted);font-size:17px}
+.pet ol{margin:0;padding-left:20px;font-weight:600}
+.faq{max-width:820px}
+.faq details{border-bottom:2px solid #EFEAE3;padding:18px 4px}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:'Fredoka',sans-serif;font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--muted);font-size:17px}
+footer{border-top:1px solid #EFEAE3;padding:32px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+.shop-hero{background:#F5ECDF}.shop-hero .wrap{padding-top:48px;padding-bottom:40px;display:flex;flex-direction:column;gap:12px}
+.shop-hero h1{font-size:clamp(36px,5vw,56px);font-weight:700}.shop-hero p{margin:0;font-size:19px;color:var(--muted);max-width:640px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.chips a{text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;background:#fff}
+.cat{scroll-margin-top:90px}.cat p.lead{margin:-12px 0 24px;color:var(--muted);font-size:17px}
+.prod .ph{aspect-ratio:1;background:#fff;border-bottom:2px solid #EFEAE3;position:relative;overflow:hidden}.prod .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
+.prod .ph.donut{position:relative;overflow:hidden}.ph.donut .crop{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 43.3% 23.7% at 50% 50%,#000 86%,transparent 100%);mask-image:radial-gradient(ellipse 43.3% 23.7% at 50% 50%,#000 86%,transparent 100%)}.prod .ph.donut img{position:absolute;width:264.1%;height:auto;max-width:none;left:-82.07%;top:-19.13%;right:auto;bottom:auto;padding:0;object-fit:fill;aspect-ratio:1}
+.fab{font-size:12px;line-height:1.4;color:var(--muted)}
+.brandline{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.price{font-family:'Fredoka',sans-serif;font-size:26px;font-weight:600}
+.prod select{font:inherit;font-weight:600;padding:10px 12px;border-radius:12px;border:2px solid #EFEAE3;background:#fff;color:var(--ink)}
+.buy{margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn.primary.disabled{opacity:.55;pointer-events:none}
+.soon{font-size:13px;color:var(--muted)}
+.info{background:var(--mint);border-radius:22px;padding:24px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.info b{display:block;font-family:'Fredoka',sans-serif;font-size:18px}
+
+.cattiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px;max-width:720px}
+.cattiles a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:700;background:#fff;border:2px solid #EFEAE3;border-radius:20px;padding:10px 8px 12px;transition:transform .15s}
+.cattiles a:hover{transform:translateY(-3px);border-color:var(--ink)}
+.cattiles img{width:100%;aspect-ratio:1;object-fit:contain}
+@media(max-width:560px){.cattiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seo-txt{margin-top:26px;padding:18px 22px;background:#fff;border:2px solid #EFEAE3;border-radius:18px}.seo-txt h3{margin:0 0 6px;font-size:18px}.seo-txt p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}</style>
+<style id="menu-lateral-css">
+.menu-btn,.menu-head,.menu-overlay{display:none}
+@media(max-width:820px){
+ .nav{flex-wrap:nowrap}
+ .nav .cart{margin-left:auto}
+ .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:0;border-radius:12px;background:transparent;cursor:pointer;order:3}
+ .menu-btn span{display:block;height:2.5px;border-radius:2px;background:#23305C}
+ .nav nav{position:fixed;top:0;right:0;bottom:0;width:min(82vw,320px);margin:0;padding:18px 22px 30px;background:#FBF7F2;box-shadow:-12px 0 40px rgba(35,48,92,.18);display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;z-index:1001;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto}
+ .nav nav a{padding:15px 4px;border-bottom:1px solid rgba(35,48,92,.1);font-size:1.08rem;color:#23305C}
+ .nav nav a:last-child{border-bottom:0}
+ .menu-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px;margin-bottom:6px;font-weight:800;font-size:1.15rem;color:#23305C}
+ .menu-close{width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1;color:#23305C;cursor:pointer}
+ .menu-overlay{display:block;position:fixed;inset:0;background:rgba(20,26,50,.45);opacity:0;pointer-events:none;transition:opacity .28s;z-index:1000}
+ body.menu-abierto{overflow:hidden}
+ body.menu-abierto header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;z-index:1000}
+ body.menu-abierto .nav nav{transform:none}
+ body.menu-abierto .menu-overlay{opacity:1;pointer-events:auto}
+}
+</style>
+<link rel="stylesheet" href="/css/pelusko.css?v=48"><style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.chip{border:2px solid #EFEAE3;background:#fff;border-radius:999px;padding:7px 14px;font:700 14px Nunito,sans-serif;color:var(--ink);cursor:pointer}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.crumbs{font-size:14px;margin:0 0 6px}.crumbs a{color:var(--muted)}.petblock{margin:26px 0 8px}.petblock h2{font-size:28px;margin:0 0 12px}.cattiles.big{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}@media(max-width:760px){.cattiles.big{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
+<body>
+
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Pelusko, inicio">
+      <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><g fill="#23305C"><circle cx="60" cy="62" r="42"/><circle cx="100" cy="62" r="13"/><circle cx="94.6" cy="82" r="13"/><circle cx="80" cy="96.6" r="13"/><circle cx="60" cy="102" r="13"/><circle cx="40" cy="96.6" r="13"/><circle cx="25.4" cy="82" r="13"/><circle cx="20" cy="62" r="13"/><circle cx="25.4" cy="42" r="13"/><circle cx="40" cy="27.4" r="13"/><circle cx="60" cy="22" r="13"/><circle cx="80" cy="27.4" r="13"/><circle cx="94.6" cy="42" r="13"/></g><circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/><circle cx="48" cy="61" r="5.5" fill="#23305C"/><circle cx="78" cy="61" r="5.5" fill="#23305C"/><ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#EE6A4D"/></svg>
+      Pelusko
+    </a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><span></span><span></span><span></span></button>
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <nav aria-label="Principal" id="menu-lateral"><div class="menu-head"><span>Menú</span><button class="menu-close" type="button" aria-label="Cerrar menú">&times;</button></div>
+      <a href="/tienda/">Tienda</a>
+      <a href="/quitapelos/#como">Cómo funciona</a>
+      <a href="/#faq">Preguntas</a>
+      <a href="/quienes-somos/">Quiénes somos</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="cart" href="/tienda/" aria-label="Tienda">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6.2"/></svg>
+      
+    </a>
+  </div>
+</header>
+<main>
+<div class="shop-hero"><div class="wrap">
+<p class="crumbs"><a href="/tienda/">Tienda</a> › <a href="/tienda/#perros">Perros</a> › Viaje y casa</p>
+<h1>🐶 Viaje y casa para perros</h1>
+<p>Transportines, accesorios para el coche, parques, piscinas y educación. Envío gratis a península y Baleares.</p>
+</div></div>
+<section class="cat" id="lista"><div class="wrap">
+
+<div class="grid"><article class="prod" id="y46860" data-id="y46860" data-fav="y46860">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/46860/image" alt="Funda maletero coche 132 × 99 × 43 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Funda maletero coche 132 × 99 × 43 cm</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y46860">33,99 €</span><button type="button" class="btn primary add" data-add="y46860">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y31718" data-id="y31718" data-fav="y31718">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/31718/image" alt="Transportín puerta metal roadrunner 1 (48,6 × 32,3 × 30,3 cm) recycled" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Moderna</span>
+    <h3>Transportín puerta metal roadrunner 1 (48,6 × 32,3 × 30,3 cm) recycled</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Transportín puerta metal roadrunner 1 (48,6 × 32,3 × 30,3 cm) recycled" data-sel="y31718"><option value="0">Acuarela</option><option value="1">Azul marino</option><option value="2">Gris cálido</option></select></div>
+    <div class="buy"><span class="price" data-price="y31718">27,99 €</span><button type="button" class="btn primary add" data-add="y31718">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y31717" data-id="y31717" data-fav="y31717">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/31717/image" alt="Transportín puerta metal roadrunner 2 (56,4 × 37,4 × 35 cm) recycled" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Moderna</span>
+    <h3>Transportín puerta metal roadrunner 2 (56,4 × 37,4 × 35 cm) recycled</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Transportín puerta metal roadrunner 2 (56,4 × 37,4 × 35 cm) recycled" data-sel="y31717"><option value="0">Acuarela</option><option value="1">Azul marino</option><option value="2">Gris cálido</option></select></div>
+    <div class="buy"><span class="price" data-price="y31717">32,99 €</span><button type="button" class="btn primary add" data-add="y31717">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y31716" data-id="y31716" data-fav="y31716">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/31716/image" alt="Transportín puerta iata roadrunner 2 (56,4 × 37,4 × 35 cm) recycled" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Moderna</span>
+    <h3>Transportín puerta iata roadrunner 2 (56,4 × 37,4 × 35 cm) recycled</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Transportín puerta iata roadrunner 2 (56,4 × 37,4 × 35 cm) recycled" data-sel="y31716"><option value="0">Acuarela</option><option value="1">Azul marino</option><option value="2">Gris cálido</option></select></div>
+    <div class="buy"><span class="price" data-price="y31716">36,99 €</span><button type="button" class="btn primary add" data-add="y31716">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y31715" data-id="y31715" data-fav="y31715">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/31715/image" alt="Transportín puerta iata roadrunner 1 (48,6 × 32,3 × 30,3 cm) recycled" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Moderna</span>
+    <h3>Transportín puerta iata roadrunner 1 (48,6 × 32,3 × 30,3 cm) recycled</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Transportín puerta iata roadrunner 1 (48,6 × 32,3 × 30,3 cm) recycled" data-sel="y31715"><option value="0">Acuarela</option><option value="1">Azul marino</option><option value="2">Gris cálido</option></select></div>
+    <div class="buy"><span class="price" data-price="y31715">31,99 €</span><button type="button" class="btn primary add" data-add="y31715">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30344" data-id="y30344" data-fav="y30344">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30344/image" alt="Transportín puerta plast.roadrunner 1 recycled" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Moderna</span>
+    <h3>Transportín puerta plast.roadrunner 1 recycled</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Gris (31 × 51 × 34)</span></div>
+    <div class="buy"><span class="price" data-price="y30344">23,99 €</span><button type="button" class="btn primary add" data-add="y30344">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30103" data-id="y30103" data-fav="y30103">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30103/image" alt="Transportín plegable tela" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Transportín plegable tela</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Transportín plegable tela" data-sel="y30103"><option value="0">Tl · 81 × 59 × 59 cm</option><option value="1">Tm · 71 × 51 × 51 cm</option><option value="2">Ts · 61 × 41 × 41 cm</option><option value="3">Txl · 91 × 63 × 63 cm</option><option value="4">Txs · 51 × 33 × 33 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30103">103,99 €</span><button type="button" class="btn primary add" data-add="y30103">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30081" data-id="y30081" data-fav="y30081">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30081/image" alt="Piscina para perros azul" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Piscina para perros azul</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Piscina para perros azul" data-sel="y30081"><option value="0">120 × 30 cm</option><option value="1">80 × 30 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30081">65,99 €</span><button type="button" class="btn primary add" data-add="y30081">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30066" data-id="y30066" data-fav="y30066">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30066/image" alt="Jaula metal negra extrafuerte 2 puertas" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Jaula metal negra extrafuerte 2 puertas</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Jaula metal negra extrafuerte 2 puertas" data-sel="y30066"><option value="0">Tl · 92 × 57 × 64 cm</option><option value="1">Tm · 76 × 48 × 54 cm</option><option value="2">Ts · 62 × 44 × 50 cm</option><option value="3">Txl · 107 × 71 × 77 cm</option><option value="4">Txxl · 123 × 77 × 83 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30066">123,99 €</span><button type="button" class="btn primary add" data-add="y30066">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30065" data-id="y30065" data-fav="y30065">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30065/image" alt="Jaula metal negra 2 puertas" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Jaula metal negra 2 puertas</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Jaula metal negra 2 puertas" data-sel="y30065"><option value="0">Tl · 92 × 57 × 64 cm</option><option value="1">Tm · 76 × 48 × 54 cm</option><option value="2">Ts · 62 × 44 × 50 cm</option><option value="3">Txl · 107 × 71 × 77 cm</option><option value="4">Txxl · 123 × 77 × 83 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30065">97,99 €</span><button type="button" class="btn primary add" data-add="y30065">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30064" data-id="y30064" data-fav="y30064">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30064/image" alt="Jaula metal cromo extrafuerte 2 puertas" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Jaula metal cromo extrafuerte 2 puertas</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Jaula metal cromo extrafuerte 2 puertas" data-sel="y30064"><option value="0">Tl · 92 × 57 × 64 cm</option><option value="1">Tm · 76 × 48 × 54 cm</option><option value="2">Ts · 62 × 44 × 50 cm</option><option value="3">Txl · 107 × 71 × 77 cm</option><option value="4">Txxl · 123 × 77 × 83 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30064">129,99 €</span><button type="button" class="btn primary add" data-add="y30064">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30051" data-id="y30051" data-fav="y30051">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30051/image" alt="Empapadores de orina hierba fresca 30 uds." loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Empapadores de orina hierba fresca 30 uds.</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Empapadores de orina hierba fresca 30 uds." data-sel="y30051"><option value="0">Tl · 45 × 60 cm</option><option value="1">Tm · 30 × 45 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30051">25,99 €</span><button type="button" class="btn primary add" data-add="y30051">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30050" data-id="y30050" data-fav="y30050">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30050/image" alt="Empapadores de orina carbon 30 uds." loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Empapadores de orina carbon 30 uds.</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Empapadores de orina carbon 30 uds." data-sel="y30050"><option value="0">Tl · 45 × 60 cm</option><option value="1">Tm · 30 × 45 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30050">25,99 €</span><button type="button" class="btn primary add" data-add="y30050">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30049" data-id="y30049" data-fav="y30049">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30049/image" alt="Empapadores de orina 7 uds." loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Empapadores de orina 7 uds.</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Empapadores de orina 7 uds." data-sel="y30049"><option value="0">Txl · 60 × 60 cm</option><option value="1">Txxl · 60 × 90 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30049">12,99 €</span><button type="button" class="btn primary add" data-add="y30049">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30036" data-id="y30036" data-fav="y30036">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30036/image" alt="Comedero viaje de silicona" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Comedero viaje de silicona</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Comedero viaje de silicona" data-sel="y30036"><option value="0">14 cm 500 ml</option><option value="1">18 cm 1000 ml</option><option value="2">22 cm 2000 ml</option></select></div>
+    <div class="buy"><span class="price" data-price="y30036">13,99 €</span><button type="button" class="btn primary add" data-add="y30036">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30027" data-id="y30027" data-fav="y30027">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30027/image" alt="Cinturón seguridad para coche" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Cinturón seguridad para coche</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Cinturón seguridad para coche" data-sel="y30027"><option value="0">2 cm</option><option value="1">2.5 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30027">13,99 €</span><button type="button" class="btn primary add" data-add="y30027">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30024" data-id="y30024" data-fav="y30024">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30024/image" alt="Casa madera perros boris" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Casa madera perros boris</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Casa madera perros boris" data-sel="y30024"><option value="0">T1 · 78 × 56 × 71 cm</option><option value="1">T2 · 100 × 65 × 82 cm</option><option value="2">T3 · 113 × 75 × 89 cm</option><option value="3">T4 · 142 × 93 × 97 cm</option><option value="4">T5 · 163 × 106 × 116 cm (2 partes)</option></select></div>
+    <div class="buy"><span class="price" data-price="y30024">220,99 €</span><button type="button" class="btn primary add" data-add="y30024">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y30016" data-id="y30016" data-fav="y30016">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/30016/image" alt="Bebedero viaje push" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Bebedero viaje push</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Bebedero viaje push" data-sel="y30016"><option value="0">Azul 450 ml 8.5 × 6.5 × 6.5 cm</option><option value="1">Rosa 450 ml 8.5 × 6.5 × 6.5 cm</option><option value="2">Verde 450 ml 8.5 × 6.5 × 6.5 cm</option></select></div>
+    <div class="buy"><span class="price" data-price="y30016">28,99 €</span><button type="button" class="btn primary add" data-add="y30016">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y29991" data-id="y29991" data-fav="y29991">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/29991/image" alt="Arnés seguridad para coche" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Arnés seguridad para coche</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><select aria-label="Opción de Arnés seguridad para coche" data-sel="y29991"><option value="0">Tl · 70 - 95 cm + cinturón</option><option value="1">Tm · 50 - 75 cm + cinturón</option><option value="2">Ts · 45 - 70 cm + cinturón</option><option value="3">Txl · 85 - 110 cm + cinturón</option></select></div>
+    <div class="buy"><span class="price" data-price="y29991">16,99 €</span><button type="button" class="btn primary add" data-add="y29991">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27194" data-id="y27194" data-fav="y27194">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27194/image" alt="Separador transportín de maletero baron 60 × 65 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Separador transportín de maletero baron 60 × 65 cm</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27194">37,99 €</span><button type="button" class="btn primary add" data-add="y27194">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27193" data-id="y27193" data-fav="y27193">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27193/image" alt="Separador coche 2 barras 85-140/75-110 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Separador coche 2 barras 85-140/75-110 cm</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27193">53,99 €</span><button type="button" class="btn primary add" data-add="y27193">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27178" data-id="y27178" data-fav="y27178">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27178/image" alt="Red para coche 86 × 64 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Red para coche 86 × 64 cm</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27178">16,99 €</span><button type="button" class="btn primary add" data-add="y27178">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27159" data-id="y27159" data-fav="y27159">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27159/image" alt="Parque metálico perros 8 paneles 60 × 60" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Parque metálico perros 8 paneles 60 × 60</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27159">94,99 €</span><button type="button" class="btn primary add" data-add="y27159">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y26955" data-id="y26955" data-fav="y26955">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/26955/image" alt="Bolsa premios entrenamiento 11 × 11 × 14 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Bolsa premios entrenamiento 11 × 11 × 14 cm</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y26955">13,99 €</span><button type="button" class="btn primary add" data-add="y26955">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y26978" data-id="y26978" data-fav="y26978">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/26978/image" alt="Cesta metálica negra 55 × 41 × 80 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Cesta metálica negra 55 × 41 × 80 cm</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y26978">54,99 €</span><button type="button" class="btn primary add" data-add="y26978">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y27022" data-id="y27022" data-fav="y27022">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/27022/image" alt="Funda asientos coche 155 × 134 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Funda asientos coche 155 × 134 cm</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y27022">36,99 €</span><button type="button" class="btn primary add" data-add="y27022">Añadir al carrito</button></div>
+  </div>
+</article><article class="prod" id="y26939" data-id="y26939" data-fav="y26939">
+  <div class="ph"><img src="https://odoo.grupoyagu.com/web/image/product.template/26939/image" alt="Barrera seguridad asientos 70 × 60 cm" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Foto próximamente'}))"></div>
+  <div class="body">
+    <span class="brandline">Marca: Duvo+</span>
+    <h3>Barrera seguridad asientos 70 × 60 cm</h3>
+    <p>Para viajar y tener todo en orden en casa.</p>
+    <div class="opts"><span class="tag" style="background:var(--cream)">Talla única</span></div>
+    <div class="buy"><span class="price" data-price="y26939">22,99 €</span><button type="button" class="btn primary add" data-add="y26939">Añadir al carrito</button></div>
+  </div>
+</article></div>
+<p class="lead" style="margin-top:22px">27 productos · <a href="/tienda/#perros">Ver otras categorías de perros</a></p>
+</div></section>
+<section><div class="wrap"><div class="info">
+<div><b>Envío gratis en 3–7 días hábiles</b>A España peninsular y Baleares, en todos los productos.</div>
+<div><b>Pago seguro</b>Tarjeta, Apple Pay o Google Pay con Stripe. Mete varias cosas en el carrito y paga todo junto.</div>
+<div><b>14 días para devolver</b>Si no te convence, te lo cambiamos o te devolvemos el dinero. <a href="/condiciones-de-venta">Condiciones de venta</a></div>
+<div><b>¿Dudas?</b><a href="mailto:info@peluskoshop.com">info@peluskoshop.com</a></div>
+</div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pelusko · peluskoshop.com</span>
+    <span><a href="/quienes-somos/">Quiénes somos</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/fabricantes">Fabricantes</a> · <a href="/condiciones-de-venta">Condiciones de venta</a> · <a href="/privacidad">Política de privacidad y cookies</a></span>
+  </div>
+</footer>
+
+<script>
+const PRODUCTOS = [{"id":"y46860","vars":[{"t":"Talla única","precio":33.99,"sub":null}]},{"id":"y31718","vars":[{"t":"Acuarela","precio":27.99,"sub":null},{"t":"Azul marino","precio":27.99,"sub":null},{"t":"Gris cálido","precio":28.99,"sub":null}]},{"id":"y31717","vars":[{"t":"Acuarela","precio":32.99,"sub":null},{"t":"Azul marino","precio":32.99,"sub":null},{"t":"Gris cálido","precio":31.99,"sub":null}]},{"id":"y31716","vars":[{"t":"Acuarela","precio":36.99,"sub":null},{"t":"Azul marino","precio":36.99,"sub":null},{"t":"Gris cálido","precio":35.99,"sub":null}]},{"id":"y31715","vars":[{"t":"Acuarela","precio":31.99,"sub":null},{"t":"Azul marino","precio":31.99,"sub":null},{"t":"Gris cálido","precio":31.99,"sub":null}]},{"id":"y30344","vars":[{"t":"Gris (31 × 51 × 34)","precio":23.99,"sub":null}]},{"id":"y30103","vars":[{"t":"Tl · 81 × 59 × 59 cm","precio":103.99,"sub":null},{"t":"Tm · 71 × 51 × 51 cm","precio":74.99,"sub":null},{"t":"Ts · 61 × 41 × 41 cm","precio":70.99,"sub":null},{"t":"Txl · 91 × 63 × 63 cm","precio":132.99,"sub":null},{"t":"Txs · 51 × 33 × 33 cm","precio":53.99,"sub":null}]},{"id":"y30081","vars":[{"t":"120 × 30 cm","precio":65.99,"sub":null},{"t":"80 × 30 cm","precio":35.99,"sub":null}]},{"id":"y30066","vars":[{"t":"Tl · 92 × 57 × 64 cm","precio":123.99,"sub":null},{"t":"Tm · 76 × 48 × 54 cm","precio":93.99,"sub":null},{"t":"Ts · 62 × 44 × 50 cm","precio":77.99,"sub":null},{"t":"Txl · 107 × 71 × 77 cm","precio":149.99,"sub":null},{"t":"Txxl · 123 × 77 × 83 cm","precio":184.99,"sub":null}]},{"id":"y30065","vars":[{"t":"Tl · 92 × 57 × 64 cm","precio":97.99,"sub":null},{"t":"Tm · 76 × 48 × 54 cm","precio":72.99,"sub":null},{"t":"Ts · 62 × 44 × 50 cm","precio":60.99,"sub":null},{"t":"Txl · 107 × 71 × 77 cm","precio":132.99,"sub":null},{"t":"Txxl · 123 × 77 × 83 cm","precio":158.99,"sub":null}]},{"id":"y30064","vars":[{"t":"Tl · 92 × 57 × 64 cm","precio":129.99,"sub":null},{"t":"Tm · 76 × 48 × 54 cm","precio":98.99,"sub":null},{"t":"Ts · 62 × 44 × 50 cm","precio":80.99,"sub":null},{"t":"Txl · 107 × 71 × 77 cm","precio":166.99,"sub":null},{"t":"Txxl · 123 × 77 × 83 cm","precio":195.99,"sub":null}]},{"id":"y30051","vars":[{"t":"Tl · 45 × 60 cm","precio":25.99,"sub":null},{"t":"Tm · 30 × 45 cm","precio":17.99,"sub":null}]},{"id":"y30050","vars":[{"t":"Tl · 45 × 60 cm","precio":25.99,"sub":null},{"t":"Tm · 30 × 45 cm","precio":20.99,"sub":null}]},{"id":"y30049","vars":[{"t":"Txl · 60 × 60 cm","precio":12.99,"sub":null},{"t":"Txxl · 60 × 90 cm","precio":12.99,"sub":null}]},{"id":"y30036","vars":[{"t":"14 cm 500 ml","precio":13.99,"sub":null},{"t":"18 cm 1000 ml","precio":14.99,"sub":null},{"t":"22 cm 2000 ml","precio":17.99,"sub":null}]},{"id":"y30027","vars":[{"t":"2 cm","precio":13.99,"sub":null},{"t":"2.5 cm","precio":13.99,"sub":null}]},{"id":"y30024","vars":[{"t":"T1 · 78 × 56 × 71 cm","precio":220.99,"sub":null},{"t":"T2 · 100 × 65 × 82 cm","precio":257.99,"sub":null},{"t":"T3 · 113 × 75 × 89 cm","precio":304.99,"sub":null},{"t":"T4 · 142 × 93 × 97 cm","precio":555.99,"sub":null},{"t":"T5 · 163 × 106 × 116 cm (2 partes)","precio":669.99,"sub":null}]},{"id":"y30016","vars":[{"t":"Azul 450 ml 8.5 × 6.5 × 6.5 cm","precio":28.99,"sub":null},{"t":"Rosa 450 ml 8.5 × 6.5 × 6.5 cm","precio":28.99,"sub":null},{"t":"Verde 450 ml 8.5 × 6.5 × 6.5 cm","precio":28.99,"sub":null}]},{"id":"y29991","vars":[{"t":"Tl · 70 - 95 cm + cinturón","precio":16.99,"sub":null},{"t":"Tm · 50 - 75 cm + cinturón","precio":16.99,"sub":null},{"t":"Ts · 45 - 70 cm + cinturón","precio":15.99,"sub":null},{"t":"Txl · 85 - 110 cm + cinturón","precio":16.99,"sub":null}]},{"id":"y27194","vars":[{"t":"Talla única","precio":37.99,"sub":null}]},{"id":"y27193","vars":[{"t":"Talla única","precio":53.99,"sub":null}]},{"id":"y27178","vars":[{"t":"Talla única","precio":16.99,"sub":null}]},{"id":"y27159","vars":[{"t":"Talla única","precio":94.99,"sub":null}]},{"id":"y26955","vars":[{"t":"Talla única","precio":13.99,"sub":null}]},{"id":"y26978","vars":[{"t":"Talla única","precio":54.99,"sub":null}]},{"id":"y27022","vars":[{"t":"Talla única","precio":36.99,"sub":null}]},{"id":"y26939","vars":[{"t":"Talla única","precio":22.99,"sub":null}]}];
+function eur(x){return x.toFixed(2).replace('.',',')+' €'}
+PRODUCTOS.forEach(p=>{
+  const sel=document.querySelector(`[data-sel="${p.id}"]`), opt=document.querySelector(`[data-opt="${p.id}"]`), pr=document.querySelector(`[data-price="${p.id}"]`), btn=document.querySelector(`[data-add="${p.id}"]`), modo=document.querySelector(`[data-modo="${p.id}"]`);
+  const vi=()=>sel?+sel.value:0, sub=()=>modo?+modo.querySelector('input:checked').value===1:false;
+  function upd(){const v=p.vars[vi()]; pr.textContent=eur(sub()&&v.sub?v.sub:v.precio);
+    if(modo){modo.querySelector(`[data-p1="${p.id}"]`).textContent=eur(v.precio);modo.querySelector(`[data-p2="${p.id}"]`).textContent=eur(v.sub)}}
+  if(sel) sel.addEventListener('change',upd); if(modo) modo.addEventListener('change',upd); upd();
+  btn.addEventListener('click',()=>{ if(window.PeluskoCart) PeluskoCart.add({id:p.id,v:vi(),o:opt?opt.value:'',s:sub(),q:1}); btn.textContent='¡Añadido! ✓'; setTimeout(()=>btn.textContent='Añadir al carrito',1500)});
+});
+</script>\n<script>(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-lateral'),o=document.querySelector('.menu-overlay');if(!b||!n)return;
+function set(a){document.body.classList.toggle('menu-abierto',a);b.setAttribute('aria-expanded',a);}
+b.addEventListener('click',function(){set(!document.body.classList.contains('menu-abierto'))});
+o.addEventListener('click',function(){set(false)});
+n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
+<script src="/js/config.js?v=48"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=48"></script><script src="/js/carrito.js?v=48"></script><script>document.querySelectorAll('select[data-opt]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],u=o&&o.getAttribute('data-img');if(!u)return;var a=s.closest('article'),i=a&&a.querySelector('.ph img');if(i)i.src=u;})});</script><script>document.querySelectorAll('.chips').forEach(function(c){c.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;c.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');document.querySelectorAll('article.prod').forEach(function(a){a.style.display=(!f||a.getAttribute('data-sub')===f)?'':'none'})})});</script></body>
+</html>
