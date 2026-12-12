@@ -6,7 +6,7 @@ function eur(n){return Number(n||0).toFixed(2).replace('.',',')+' €'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function get(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}paint()}
-function cat(){if(CAT)return Promise.resolve(CAT);return fetch('/productos.json?v=47').then(function(r){return r.json()}).then(function(d){CAT={};d.forEach(function(p){CAT[p.id]=p});return CAT})}
+function cat(){if(CAT)return Promise.resolve(CAT);return fetch('/productos.json?v=48').then(function(r){return r.json()}).then(function(d){CAT={};d.forEach(function(p){CAT[p.id]=p});return CAT})}
 function line(it){var p=CAT&&CAT[it.id];if(!p)return null;var v=p.vars[it.v];if(!v||!v.precio)return null;var pr=it.s&&v.sub?v.sub:v.precio;return{p:p,v:v,pr:pr}}
 
 function add(it){
