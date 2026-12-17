@@ -134,6 +134,7 @@ footer a{color:var(--muted)}
 <ul>
 <li><strong>Netlify, Inc.</strong> (alojamiento web), que puede tratar datos técnicos como la dirección IP fuera del Espacio Económico Europeo, con las garantías del Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo.</li>
 <li><strong>Google</strong> (Google Fonts), que recibe tu dirección IP al cargar las tipografías del sitio.</li>
+<li><strong>Google</strong> (Google Analytics), solo si aceptas las cookies de análisis, para las estadísticas de visitas.</li>
 <li>El proveedor de correo electrónico con el que gestionamos info@peluskoshop.com.</li>
 <li><strong>Stripe</strong> (Stripe Payments Europe, Ltd., Irlanda), que gestiona el pago de forma segura en su propia página. Stripe trata tus datos también según su propia política de privacidad (stripe.com/es/privacy).</li>
 <li><strong>Correos</strong> u otra empresa de transporte, que recibe tu nombre, dirección y teléfono para entregarte el pedido.</li>
@@ -143,8 +144,12 @@ footer a{color:var(--muted)}
 <p>Si compras un producto Pelusko en otra plataforma, esa plataforma trata tus datos según su propia política de privacidad.</p>
 <h2>6. Tus derechos</h2>
 <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a href="mailto:info@peluskoshop.com">info@peluskoshop.com</a>. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
-<h2>7. Cookies</h2>
-<p>Este sitio no usa cookies propias ni cookies de análisis o publicidad, por lo que no te pedimos consentimiento. Cuando pagas, pasas a la página segura de Stripe, que usa sus propias cookies técnicas, necesarias para procesar el pago y prevenir el fraude. Si en el futuro añadimos alguna que lo requiera, te lo pediremos antes y actualizaremos esta política.</p>
+<h2 id="cookies">7. Cookies</h2>
+<p>Usamos <strong>Google Analytics</strong> (de Google Ireland Ltd.) para saber cuántas personas visitan la web, de dónde llegan, qué productos miran y qué añaden al carrito, y así mejorar la tienda. Solo se activa si pulsas <strong>«Aceptar»</strong> en el aviso de cookies; si lo rechazas, no se instala ninguna cookie de análisis. Puedes cambiar tu elección cuando quieras en el enlace <strong>«Configurar cookies»</strong> del pie de página.</p>
+<ul>
+<li><strong>_ga</strong> y <strong>_ga_*</strong> (Google Analytics): distinguen visitas y sesiones de forma estadística. Duran hasta 2 años. Google puede tratar estos datos fuera del Espacio Económico Europeo con las garantías del Marco de Privacidad de Datos UE-EE. UU.</li>
+</ul>
+<p>Además guardamos en tu navegador (almacenamiento local, no cookies) tu carrito, tus favoritos y tu elección sobre las cookies, para que no se pierdan al cambiar de página. Cuando pagas, pasas a la página segura de Stripe, que usa sus propias cookies técnicas, necesarias para procesar el pago y prevenir el fraude.</p>
 </main>
 
 <footer>
@@ -160,5 +165,5 @@ b.addEventListener('click',function(){set(!document.body.classList.contains('men
 o.addEventListener('click',function(){set(false)});
 n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
-<script src="/js/config.js?v=35"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=47"></script><script src="/js/carrito.js?v=47"></script></body>
+<script src="/js/config.js?v=35"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=47"></script><script src="/js/analytics.js?v=51"></script><script src="/js/carrito.js?v=51"></script></body>
 </html>
