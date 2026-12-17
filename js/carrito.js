@@ -7,12 +7,17 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function get(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}paint()}
 function cat(){if(CAT)return Promise.resolve(CAT);return fetch('/productos.json?v=48').then(function(r){return r.json()}).then(function(d){CAT={};d.forEach(function(p){CAT[p.id]=p});return CAT})}
+function gaItem(it){var p=CAT&&CAT[it.id];var v=p&&p.vars[it.v];var pr=v?(it.s&&v.sub?v.sub:v.precio):0;
+  return{item_id:it.id,item_name:p?p.nombre:it.id,item_brand:p?p.marca:'',item_category:p?p.cat:'',item_variant:[v&&v.t,it.o].filter(Boolean).join(' · '),price:Number(pr)||0,quantity:it.q||1}}
+function ga(ev,items){if(!window.pkGA)return;cat().then(function(){var its=items.map(gaItem);
+  window.pkGA(ev,{currency:'EUR',value:Math.round(its.reduce(function(s,x){return s+x.price*x.quantity},0)*100)/100,items:its})})}
 function line(it){var p=CAT&&CAT[it.id];if(!p)return null;var v=p.vars[it.v];if(!v||!v.precio)return null;var pr=it.s&&v.sub?v.sub:v.precio;return{p:p,v:v,pr:pr}}
 
 function add(it){
   var a=get(),k=a.findIndex(function(x){return x.id===it.id&&x.v===it.v&&(x.o||'')===(it.o||'')&&!!x.s===!!it.s});
   if(k>-1)a[k].q=Math.min(20,a[k].q+(it.q||1));else a.push({id:it.id,v:it.v,o:it.o||'',s:!!it.s,q:it.q||1});
   save(a); open();
+  ga('add_to_cart',[{id:it.id,v:it.v,o:it.o||'',s:!!it.s,q:it.q||1}]);
 }
 window.PeluskoCart={add:add,open:open};
 
@@ -29,12 +34,14 @@ function setup(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   d.querySelector('.pay').onclick=pay;
   d.querySelector('.list').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var a=get(),i=+b.dataset.i;
+    var it=a[i],antes=it.q;
     if(b.dataset.a==='mas')a[i].q=Math.min(20,a[i].q+1);else if(b.dataset.a==='menos')a[i].q--;else a[i].q=0;
+    if(a[i].q>antes)ga('add_to_cart',[{id:it.id,v:it.v,o:it.o,s:it.s,q:1}]);else if(a[i].q<antes)ga('remove_from_cart',[{id:it.id,v:it.v,o:it.o,s:it.s,q:antes-a[i].q}]);
     save(a.filter(function(x){return x.q>0}))});
   if(location.hash==='#carrito')open();
   paint();
 }
-function open(){var d=document.getElementById('pk-cart');if(!d)return;d.hidden=false;document.body.classList.add('cart-abierto');cat().then(paint)}
+function open(){var d=document.getElementById('pk-cart');if(!d)return;var ya=!d.hidden;d.hidden=false;document.body.classList.add('cart-abierto');cat().then(paint);if(!ya&&get().length)ga('view_cart',get())}
 function close(){var d=document.getElementById('pk-cart');if(d)d.hidden=true;document.body.classList.remove('cart-abierto')}
 function paint(){
   var a=get(),n=a.reduce(function(s,x){return s+x.q},0),c=document.querySelector('.nav .cart .count');
@@ -54,11 +61,18 @@ function pay(){
   var d=document.getElementById('pk-cart'),b=d.querySelector('.pay'),m=d.querySelector('.msg');
   var items=get().map(function(x){return{id:x.id,v:x.v,o:x.o,s:x.s,q:x.q}});if(!items.length)return;
   b.disabled=true;b.textContent='Abriendo el pago…';m.textContent='';
+  ga('begin_checkout',get());
+  cat().then(function(){var its=get().map(gaItem);try{localStorage.setItem('pelusko_ga_co',JSON.stringify({t:Date.now(),items:its,value:Math.round(its.reduce(function(s,x){return s+x.price*x.quantity},0)*100)/100}))}catch(e){}});
   var email=(window.Pelusko&&window.Pelusko.user&&window.Pelusko.user.email)||'';
   fetch(CFG.supabaseUrl+'/functions/v1/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items,email:email})})
     .then(function(r){return r.json()}).then(function(j){if(j.url){location.href=j.url}else throw new Error(j.error||'error')})
     .catch(function(e){b.disabled=false;b.textContent='Pagar';m.textContent=(e&&e.message&&e.message!=='error'?e.message+'. ':'')+'No se ha podido abrir el pago. Inténtalo de nuevo o escríbenos a info@peluskoshop.com.'});
 }
+/* Compra terminada: en /gracias/ enviamos la compra a Analytics una sola vez */
+(function(){if(!/^\/gracias/.test(location.pathname)||!window.pkGA)return;
+  try{var co=JSON.parse(localStorage.getItem('pelusko_ga_co')||'null');localStorage.removeItem('pelusko_ga_co');
+    if(co&&co.items&&co.items.length&&Date.now()-co.t<864e5){var id=new URLSearchParams(location.search).get('pedido')||('pk-'+co.t);
+      window.pkGA('purchase',{transaction_id:id,currency:'EUR',value:co.value,shipping:0,items:co.items})}}catch(e){}})();
 window.addEventListener('storage',function(e){if(e.key===KEY)paint()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
