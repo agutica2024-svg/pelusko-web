@@ -115,3 +115,21 @@ function go(){var a=document.getElementById(m[1]);if(!a)return;var s=a.querySele
 if(s&&s.options[+m[2]-1]){s.selectedIndex=+m[2]-1;s.dispatchEvent(new Event('change',{bubbles:true}))}
 a.scrollIntoView({block:'center'});a.style.outline='3px solid #EE6B4D';a.style.outlineOffset='4px';setTimeout(function(){a.style.outline=''},3000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,50)});else setTimeout(go,50)})();
+
+/* App instalable: service worker + botón «Instalar Pelusko» */
+(function(){
+if(!('serviceWorker' in navigator))return;
+window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+var std=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(std)return;
+var KEY='pelusko_app_oculta';try{if(localStorage.getItem(KEY)&&Date.now()-(+localStorage.getItem(KEY))<7*864e5)return}catch(e){}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),mov=/android|iphone|ipad|ipod/i.test(navigator.userAgent),ev=null;
+function bar(txt,btn,fn){if(document.getElementById('pk-app'))return;var d=document.createElement('div');d.id='pk-app';
+d.innerHTML='<img src="/icon-192.png" alt=""><div><b>App de Pelusko</b><span>'+txt+'</span></div>'+(btn?'<button type="button" class="ok">'+btn+'</button>':'')+'<button type="button" class="x" aria-label="Cerrar">×</button>';
+var s=document.createElement('style');s.textContent='#pk-app{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;display:flex;align-items:center;gap:10px;background:#fff;color:#1F2A5C;border-radius:18px;padding:10px 12px;box-shadow:0 8px 30px rgba(31,42,92,.25);font-size:14px;max-width:520px;margin:0 auto}#pk-app img{width:42px;height:42px;border-radius:10px}#pk-app div{flex:1;display:flex;flex-direction:column;line-height:1.25}#pk-app span{font-size:12.5px;color:#5A6380}#pk-app .ok{background:#EE6B4D;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer}#pk-app .x{background:none;border:0;font-size:22px;color:#8C93AD;cursor:pointer;padding:0 4px}';
+document.head.appendChild(s);document.body.appendChild(d);
+d.querySelector('.x').onclick=function(){d.remove();try{localStorage.setItem(KEY,Date.now())}catch(e){}};
+if(btn)d.querySelector('.ok').onclick=fn}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;
+  setTimeout(function(){bar('Instálala gratis en tu móvil','Instalar',function(){ev.prompt();ev.userChoice.finally(function(){var d=document.getElementById('pk-app');if(d)d.remove()})})},4000)});
+if(ios&&mov)setTimeout(function(){bar('Pulsa <b>Compartir</b> ⬆️ y luego <b>«Añadir a pantalla de inicio»</b>')},5000);
+})();
