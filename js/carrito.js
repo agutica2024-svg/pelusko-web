@@ -8,7 +8,8 @@ function get(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){r
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}paint()}
 function cat(){if(CAT)return Promise.resolve(CAT);return fetch('/productos.json?v=48').then(function(r){return r.json()}).then(function(d){CAT={};d.forEach(function(p){CAT[p.id]=p});return CAT})}
 function gaItem(it){var p=CAT&&CAT[it.id];var v=p&&p.vars[it.v];var pr=v?(it.s&&v.sub?v.sub:v.precio):0;
-  return{item_id:it.id,item_name:p?p.nombre:it.id,item_brand:p?p.marca:'',item_category:p?p.cat:'',item_variant:[v&&v.t,it.o].filter(Boolean).join(' · '),price:Number(pr)||0,quantity:it.q||1}}
+  var mid=p&&p.vars&&p.vars.length>1?it.id+'-'+((it.v|0)+1):it.id;
+  return{meta_id:mid,item_id:it.id,item_name:p?p.nombre:it.id,item_brand:p?p.marca:'',item_category:p?p.cat:'',item_variant:[v&&v.t,it.o].filter(Boolean).join(' · '),price:Number(pr)||0,quantity:it.q||1}}
 function ga(ev,items){if(!window.pkGA)return;cat().then(function(){var its=items.map(gaItem);
   window.pkGA(ev,{currency:'EUR',value:Math.round(its.reduce(function(s,x){return s+x.price*x.quantity},0)*100)/100,items:its})})}
 function line(it){var p=CAT&&CAT[it.id];if(!p)return null;var v=p.vars[it.v];if(!v||!v.precio)return null;var pr=it.s&&v.sub?v.sub:v.precio;return{p:p,v:v,pr:pr}}
