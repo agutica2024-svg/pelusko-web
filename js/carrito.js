@@ -46,12 +46,12 @@ function close(){var d=document.getElementById('pk-cart');if(d)d.hidden=true;doc
 function paint(){
   var a=get(),n=a.reduce(function(s,x){return s+x.q},0),c=document.querySelector('.nav .cart .count');
   if(c){c.textContent=n;c.hidden=!n}
-  var d=document.getElementById('pk-cart');if(!d||d.hidden||!CAT)return;
+  var d=document.getElementById('pk-cart');if(!d||d.hidden||(!CAT&&a.length))return;
   var tot=0,list=d.querySelector('.list');
   list.innerHTML=a.length?a.map(function(it,i){var l=line(it);if(!l)return'';tot+=l.pr*it.q;
     return '<div class="it"><img src="'+esc(l.p.img)+'" alt=""><div><strong>'+esc(l.p.nombre)+'</strong><small>'+esc([l.v.t,it.o].filter(Boolean).join(' · '))+(it.s?'<br><b class="sub">🔁 Cada mes</b>':'')+'</small>'+
       '<div class="q"><button type="button" data-i="'+i+'" data-a="menos" aria-label="Quitar uno">−</button><span>'+it.q+'</span><button type="button" data-i="'+i+'" data-a="mas" aria-label="Añadir uno">+</button><button type="button" class="del" data-i="'+i+'" data-a="del">Quitar</button></div></div><b>'+eur(l.pr*it.q)+'</b></div>'}).join('')
-    :'<p class="empty">Tu carrito está vacío.</p><a class="btn" href="/tienda/">Ir a la tienda</a>';
+    :'<div class="pk-empty"><div style="font-size:54px;line-height:1">🛒</div><p class="empty"><strong>Tu carrito está vacío</strong><br>Todavía no has añadido nada. ¡Echa un vistazo a camas, juguetes y más para tu peludo!</p><a class="btn primary" href="/tienda/">Ir a la tienda</a></div>';
   d.querySelector('.tot strong').textContent=eur(tot);
   d.querySelector('.pay').disabled=!a.length;
   var subs=a.some(function(x){return x.s});
