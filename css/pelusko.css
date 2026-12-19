@@ -107,3 +107,4 @@ body.cart-abierto{overflow:hidden}
 
 [hidden]{display:none!important}
 .pk-empty{text-align:center;padding:30px 10px}.pk-empty .empty{padding:12px 0 18px}.pk-empty .empty strong{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+html,body{overflow-x:clip}
