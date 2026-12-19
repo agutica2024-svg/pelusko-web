@@ -108,3 +108,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+/* Enlaces de Google Shopping: /tienda/x#ID-N abre el producto con la talla N ya elegida */
+(function(){var m=location.hash.match(/^#([a-z0-9]+)-(\d+)$/i);if(!m)return;
+function go(){var a=document.getElementById(m[1]);if(!a)return;var s=a.querySelector('select[data-sel]');
+if(s&&s.options[+m[2]-1]){s.selectedIndex=+m[2]-1;s.dispatchEvent(new Event('change',{bubbles:true}))}
+a.scrollIntoView({block:'center'});a.style.outline='3px solid #EE6B4D';a.style.outlineOffset='4px';setTimeout(function(){a.style.outline=''},3000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,50)});else setTimeout(go,50)})();
