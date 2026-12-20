@@ -91,9 +91,56 @@ async function subscribe(nombre,email,pets){
 }
 window.Pelusko.subscribe=subscribe;
 
+
+/* ---- buscador de productos ---- */
+function searchBox(){
+  var help=document.querySelector('.nav .pk-helpwrap'); if(!help||document.querySelector('.nav .pk-searchbtn'))return;
+  var b=document.createElement('button'); b.type='button'; b.className='acct pk-searchbtn'; b.setAttribute('aria-label','Buscar productos');
+  b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+  help.parentNode.insertBefore(b,help);
+  var st=document.createElement('style');
+  st.textContent='.pk-search{position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,52,.55);display:flex;justify-content:center;align-items:flex-start;padding:70px 16px 16px}.pk-search[hidden]{display:none}'+
+  '.pk-search .box{background:#fff;width:100%;max-width:640px;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 100px)}'+
+  '.pk-search .bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee}.pk-search .bar svg{flex:0 0 auto;color:#23305C}'+
+  '.pk-search input::-webkit-search-cancel-button{display:none}.pk-search input{flex:1;border:0;outline:0;font-size:18px;font-family:inherit;color:#23305C;background:transparent;min-width:0}'+
+  '.pk-search .x{border:0;background:#f3f1ec;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:30px;cursor:pointer;color:#23305C}'+
+  '.pk-search .res{overflow-y:auto;padding:6px}.pk-search .res a{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:14px;text-decoration:none;color:#23305C}'+
+  '.pk-search .res a:hover,.pk-search .res a.on{background:#f7f3ec}.pk-search .res img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid #eee;flex:0 0 auto}'+
+  '.pk-search .res b{display:block;font-size:15px;line-height:1.3}.pk-search .res small{color:#7a7f95;font-size:13px}.pk-search .res .pr{margin-left:auto;font-weight:800;color:#C8323C;white-space:nowrap;padding-left:8px}'+
+  '.pk-search .hint{padding:16px 18px;color:#7a7f95;font-size:15px}.pk-search .hint .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pk-search .hint button{border:1.5px solid #23305C;background:#fff;color:#23305C;border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}'+
+  '@media(max-width:820px){.nav .pk-searchbtn{margin-left:auto}.nav .pk-helpwrap{margin-left:0}.pk-search{padding-top:12px}}';
+  document.head.appendChild(st);
+  var o=document.createElement('div'); o.className='pk-search'; o.hidden=true; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Buscar productos');
+  o.innerHTML='<div class="box"><div class="bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Busca camas, arneses, pienso, rascadores…" autocomplete="off" aria-label="Buscar"><button type="button" class="x" aria-label="Cerrar">&times;</button></div><div class="res" aria-live="polite"></div></div>';
+  document.body.appendChild(o);
+  var inp=o.querySelector('input'), res=o.querySelector('.res'), data=null, sel=-1;
+  function norm(t){return (t||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  function eur(n){return n==null?'':n.toFixed(2).replace('.',',')+' €'}
+  function load(){if(data)return Promise.resolve(data);return fetch('/productos.json').then(function(r){return r.json()}).then(function(d){d=Array.isArray(d)?d:(d.productos||[]);data=d.map(function(p){var v=(p.opcion&&p.opcion.valores||[]).join(' ');p._s=norm([p.nombre,p.marca,p.cat,p.desc,p.tag,v].join(' '));p._n=norm(p.nombre);return p});return data})}
+  var TAGS=['Cama','Arnés','Pienso','Rascador','Jersey','Alfombra de lamer','Comedero','Juguete gato'];
+  function hint(){res.innerHTML='<div class="hint">Escribe lo que buscas y te lo enseñamos al momento 🐾<div class="tags">'+TAGS.map(function(t){return '<button type="button">'+t+'</button>'}).join('')+'</div></div>';res.querySelectorAll('.hint button').forEach(function(bt){bt.onclick=function(){inp.value=bt.textContent;run();inp.focus()}})}
+  function run(){var q=norm(inp.value.trim());sel=-1;if(q.length<2){hint();return}
+    load().then(function(d){var ws=q.split(/\s+/);var out=[];
+      d.forEach(function(p){if(ws.every(function(w){return p._s.indexOf(w)>-1})){var sc=(p._n.indexOf(q)===0?3:0)+(p._n.indexOf(q)>-1?2:0)+ws.filter(function(w){return p._n.indexOf(w)>-1}).length;out.push([sc,p])}});
+      out.sort(function(a,b){return b[0]-a[0]});
+      if(!out.length){res.innerHTML='<div class="hint">No hemos encontrado «'+inp.value.replace(/[<>&]/g,'')+'». Prueba con otra palabra o escríbenos a <a href="mailto:info@peluskoshop.com">info@peluskoshop.com</a> y te ayudamos.</div>';return}
+      res.innerHTML=out.slice(0,12).map(function(x){var p=x[1];var cat=(p.cat||'').split('/').pop();return '<a href="'+p.url+'"><img src="'+p.img+'" alt="" loading="lazy"><span><b>'+p.nombre+'</b><small>'+(cat?cat.charAt(0).toUpperCase()+cat.slice(1):'')+'</small></span><span class="pr">'+(p.vars&&p.vars.length>1?'desde ':'')+eur(p.precio)+'</span></a>'}).join('')+(out.length>12?'<div class="hint">Y '+(out.length-12)+' más… sigue escribiendo para afinar.</div>':'');
+      res.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close)});
+    }).catch(function(){res.innerHTML='<div class="hint">No se ha podido cargar el buscador. Prueba en <a href="/tienda/">la tienda</a>.</div>'})}
+  function open(){o.hidden=false;document.body.style.overflow='hidden';if(!inp.value)hint();setTimeout(function(){inp.focus()},30);load()}
+  function close(){o.hidden=true;document.body.style.overflow=''}
+  b.addEventListener('click',open); o.querySelector('.x').addEventListener('click',close);
+  o.addEventListener('click',function(e){if(e.target===o)close()});
+  var t; inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(run,120)});
+  inp.addEventListener('keydown',function(e){var as=res.querySelectorAll('a');if(e.key==='Escape')close();
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach(function(a,i){a.classList.toggle('on',i===sel)});as[sel].scrollIntoView({block:'nearest'})}
+    else if(e.key==='Enter'&&as.length){e.preventDefault();location.href=(as[sel>=0?sel:0]).href}});
+  document.addEventListener('keydown',function(e){if((e.key==='/'&&!/input|textarea/i.test((e.target.tagName||'')))){e.preventDefault();open()}});
+}
+
 /* ---- arranque ---- */
 function start(){
-  headerIcon(); hearts(); newsletter();
+  headerIcon(); searchBox(); hearts(); newsletter();
   if(!CFG.supabaseUrl||!window.supabase){user=null;done();return}
   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,detectSessionInUrl:true}});
   sb.auth.getSession().then(function(r){user=r.data.session?r.data.session.user:null; mark(); if(user)syncFavs(); done()});
