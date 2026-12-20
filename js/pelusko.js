@@ -46,9 +46,19 @@ function hearts(){
   paintHearts();
 }
 function paintHearts(){var f=favs();document.querySelectorAll('.heart').forEach(function(b){var on=f.indexOf(b.getAttribute('data-id'))>-1;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Quitar de favoritos':'Añadir a favoritos')});updateFavCount()}
+/* Aviso a Analytics cuando alguien guarda un favorito (anónimo) */
+var favCat=null;
+function gaFav(id){
+  if(!window.pkGA)return;
+  (favCat||(favCat=fetch('/productos.json').then(function(r){return r.json()}).catch(function(){return []}))).then(function(all){
+    var p=(all||[]).filter(function(x){return x.id===id})[0]||{}, v=p.vars&&p.vars[0], pr=Number(v&&v.precio)||0;
+    window.pkGA('add_to_wishlist',{currency:'EUR',value:pr,items:[{item_id:id,item_name:p.nombre||id,item_brand:p.marca||'',item_category:p.cat||'',price:pr,quantity:1}]});
+  });
+}
 function toggleFav(id){
   var f=favs(),i=f.indexOf(id),on=i<0; if(on)f.push(id);else f.splice(i,1); saveFavs(f); paintHearts();
   if(on)toast('Añadido a tus favoritos ❤️');
+  if(on)gaFav(id);
   if(sb&&user){ if(on)sb.from('favoritos').upsert({user_id:user.id,producto_id:id}); else sb.from('favoritos').delete().eq('user_id',user.id).eq('producto_id',id);}
   document.dispatchEvent(new CustomEvent('pk:favs'));
 }

@@ -26,7 +26,7 @@ function load(){
 
 /* Eventos de la tienda: se guardan y se envían solo si hay permiso */
 var queue=[];
-var FB={add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',purchase:'Purchase',view_cart:null,remove_from_cart:null};
+var FB={add_to_cart:'AddToCart',add_to_wishlist:'AddToWishlist',begin_checkout:'InitiateCheckout',purchase:'Purchase',view_cart:null,remove_from_cart:null};
 function fbSend(ev,p){var n=FB[ev];if(!n||!window.fbq)return;
   var o={currency:p.currency||'EUR',value:p.value||0,content_type:'product',contents:(p.items||[]).map(function(i){return{id:i.meta_id||i.item_id,quantity:i.quantity,item_price:i.price}}),content_ids:(p.items||[]).map(function(i){return i.meta_id||i.item_id})};
   if(n==='Purchase'&&p.transaction_id)fbq('track',n,o,{eventID:p.transaction_id});else fbq('track',n,o)}
