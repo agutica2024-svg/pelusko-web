@@ -1,6 +1,7 @@
 (function(){
 var P=window.Pelusko, $=function(s,r){return (r||document).querySelector(s)}, perfil=null, pedidos=null, PRODS=null;
 var ESTADOS=['Pagado','Preparando','Enviado','Entregado'];
+var ADMIN=['agutica2024@gmail.com'];
 function show(id){['pk-loading','pk-off','pk-auth','pk-dash'].forEach(function(x){$('#'+x).hidden=x!==id})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function eur(n){return Number(n||0).toLocaleString('es-ES',{style:'currency',currency:'EUR'})}
@@ -20,6 +21,8 @@ async function render(){
   var r=await P.sb.from('perfiles').select('*').eq('id',P.user.id).maybeSingle(); perfil=r.data||{};
   $('#d-name').textContent=perfil.nombre||(P.user.user_metadata&&P.user.user_metadata.nombre)||'';
   $('#d-mail').textContent=P.user.email;
+  var side=$('.side');
+  if(ADMIN.indexOf(String(P.user.email).toLowerCase())>-1&&side&&!$('a[href="#resenas"]',side)){var a=document.createElement('a');a.href='#resenas';a.textContent='⭐ Reseñas (tienda)';side.insertBefore(a,$('a[href="#salir"]',side))}
   route();
 }
 window.addEventListener('hashchange',function(){if(P.user)route()});
@@ -45,6 +48,22 @@ async function route(){
     var b=$('#b-sub'); if(b)b.onclick=async function(){b.disabled=true;
       try{await P.subscribe(perfil.nombre||'',P.user.email,perfil.mascota||'')}catch(e){}
       await P.sb.from('perfiles').upsert({id:P.user.id,newsletter:true}); perfil.newsletter=true; P.toast('¡Cupón activado! También te lo hemos enviado por e-mail'); route()};
+  }else if(h==='resenas'&&ADMIN.indexOf(String(P.user.email).toLowerCase())>-1){
+    var rr=await P.sb.from('resenas').select('id,producto_id,nombre,estrellas,texto,creada,aprobada').order('creada',{ascending:false}).limit(300);
+    var all=await prods(), nm={}; all.forEach(function(x){nm[x.id]=x.nombre});
+    var rs=rr.data||[], pend=rs.filter(function(x){return!x.aprobada}), pub=rs.filter(function(x){return x.aprobada});
+    function st(n){var t='';for(var i=1;i<=5;i++)t+=i<=n?'★':'☆';return t}
+    function card(x){return'<div class="order" data-r="'+x.id+'"><div class="top"><span><strong>'+esc(nm[x.producto_id]||x.producto_id)+'</strong></span><span class="state">'+(x.aprobada?'Publicada':'Pendiente')+'</span></div><p style="margin:8px 0 0"><span style="color:#F2A900;letter-spacing:1px">'+st(x.estrellas)+'</span> · <strong>'+esc(x.nombre)+'</strong> · '+fecha(x.creada)+'</p><p style="margin:6px 0 10px">'+esc(x.texto)+'</p>'+
+      (x.aprobada?'<button class="btn" data-act="ocultar">Ocultar</button> ':'<button class="btn primary" data-act="aprobar">✅ Aprobar y publicar</button> ')+'<button class="btn" data-act="borrar">🗑️ Borrar</button></div>'}
+    p.innerHTML='<h2>Reseñas de productos</h2>'+(rr.error?'<p class="empty">No se han podido cargar las reseñas.</p>':'')+'<h3 style="margin:10px 0">Pendientes ('+pend.length+')</h3>'+(pend.length?pend.map(card).join(''):'<p class="empty">No hay reseñas pendientes.</p>')+'<h3 style="margin:22px 0 10px">Publicadas ('+pub.length+')</h3>'+(pub.length?pub.map(card).join(''):'<p class="empty">Todavía no hay reseñas publicadas.</p>');
+    p.querySelectorAll('[data-act]').forEach(function(b){b.onclick=async function(){
+      var id=+b.closest('[data-r]').dataset.r, act=b.dataset.act, res;
+      if(act==='borrar'&&!confirm('¿Borrar esta reseña para siempre?'))return;
+      b.disabled=true;
+      if(act==='borrar')res=await P.sb.from('resenas').delete().eq('id',id);
+      else res=await P.sb.from('resenas').update({aprobada:act==='aprobar'}).eq('id',id);
+      if(res.error){b.disabled=false;P.toast('No se ha podido guardar');return}
+      P.toast(act==='aprobar'?'Reseña publicada':act==='ocultar'?'Reseña ocultada':'Reseña borrada');route()}});
   }else if(h==='favoritos'){
     var all=await prods(), f=P.favs(), list=all.filter(function(x){return f.indexOf(x.id)>-1});
     p.innerHTML='<h2>Mis favoritos</h2>'+(list.length?'<div class="favgrid">'+list.map(function(x){return'<a class="it" href="'+x.url+'" data-fav="'+x.id+'"><div class="ph"><img src="'+x.img+'" alt="'+esc(x.nombre)+'" loading="lazy"></div><div class="b"><strong>'+esc(x.nombre)+'</strong><br>'+(x.precio?eur(x.precio):'Próximamente')+'</div></a>'}).join('')+'</div>':'<p class="empty">Aún no tienes favoritos. Pulsa el ❤️ en las fotos de la tienda para guardarlos aquí.</p><a class="btn primary" href="/tienda/">Ir a la tienda</a>');
