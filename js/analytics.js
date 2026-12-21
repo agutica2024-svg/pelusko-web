@@ -1,7 +1,7 @@
 /* Pelusko: Google Analytics 4 con aviso de cookies.
    Analytics solo se carga si el cliente pulsa "Aceptar". */
 (function(){
-var GA_ID='G-XVYT2E83BM', PIXEL_ID='1697227275128001', KEY='pelusko_cookies', loaded=false;
+var GA_ID='G-XVYT2E83BM', GTM_ID='GTM-TVKTSHCX', PIXEL_ID='1697227275128001', KEY='pelusko_cookies', loaded=false;
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
 window.gtag=window.gtag||gtag;
@@ -11,11 +11,14 @@ function setChoice(v){try{localStorage.setItem(KEY,v)}catch(e){}}
 
 function load(){
   if(loaded)return;loaded=true;
-  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'});
   gtag('js',new Date());
   gtag('config',GA_ID,{anonymize_ip:true});
   var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
   document.head.appendChild(s);
+  /* Etiqueta de Google Ads (contenedor creado por Google Ads) */
+  dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(g);
   /* Píxel de Meta (solo Pelusko) */
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -46,7 +49,7 @@ function banner(){
   if(document.getElementById('pk-cookies'))return;
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var d=document.createElement('div');d.id='pk-cookies';d.setAttribute('role','dialog');d.setAttribute('aria-label','Aviso de cookies');
-  d.innerHTML='<b>🍪 ¿Nos dejas medir las visitas?</b><p>Usamos Google Analytics y el píxel de Meta para saber cuánta gente entra, qué productos gustan más y si nuestros anuncios funcionan. Solo se activan si aceptas. <a href="/privacidad#cookies">Más información</a></p><div class="bt"><button type="button" class="no">Rechazar</button><button type="button" class="ok">Aceptar</button></div>';
+  d.innerHTML='<b>🍪 ¿Nos dejas medir las visitas?</b><p>Usamos Google Analytics, Google Ads y el píxel de Meta para saber cuánta gente entra, qué productos gustan más y si nuestros anuncios funcionan. Solo se activan si aceptas. <a href="/privacidad#cookies">Más información</a></p><div class="bt"><button type="button" class="no">Rechazar</button><button type="button" class="ok">Aceptar</button></div>';
   document.body.appendChild(d);
   d.querySelector('.ok').onclick=function(){setChoice('si');d.remove();load()};
   d.querySelector('.no').onclick=function(){setChoice('no');d.remove();borrar()};
@@ -55,7 +58,7 @@ function banner(){
 function borrar(){
   var host=location.hostname.replace(/^www\./,'');
   document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
-    if(/^_ga|^_fbp|^_fbc/.test(n)){['', '.'+host, host].forEach(function(dm){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(dm?'; domain='+dm:'')})}});
+    if(/^_ga|^_gcl|^_fbp|^_fbc/.test(n)){['', '.'+host, host].forEach(function(dm){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(dm?'; domain='+dm:'')})}});
 }
 /* Enlace "Configurar cookies" en el pie para cambiar de opinión */
 function footerLink(){
