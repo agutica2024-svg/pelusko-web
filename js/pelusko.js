@@ -148,9 +148,22 @@ function searchBox(){
   document.addEventListener('keydown',function(e){if((e.key==='/'&&!/input|textarea/i.test((e.target.tagName||'')))){e.preventDefault();open()}});
 }
 
+/* Promo: quitapelos de regalo en los 9 primeros pedidos de 25 € o más */
+function regalo(){
+  var u=((window.PELUSKO_CFG&&PELUSKO_CFG.supabaseUrl)||'https://oaeclhljgzzsvpcxbkar.supabase.co')+'/functions/v1/regalos';
+  fetch(u).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j)return; window.PK_REGALOS=j.quedan;
+    if(window.PeluskoCartRender)try{window.PeluskoCartRender()}catch(e){}
+    if(j.quedan<=0)return;
+    var st=document.createElement('style');st.textContent='.pk-regalo{display:flex;align-items:center;justify-content:center;gap:10px;background:#23305C;color:#fff;font-weight:700;font-size:14.5px;padding:7px 14px;text-align:center;line-height:1.3}.pk-regalo img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;flex:none}.pk-regalo a{color:#F2C14E;text-decoration:underline;white-space:nowrap}.pk-regalo b{color:#F2C14E}';document.head.appendChild(st);
+    var b=document.createElement('div');b.className='pk-regalo';
+    b.innerHTML='<img src="/img/regalo-quitapelos.png" alt=""><span>🎁 Quitapelos reutilizable <b>DE REGALO</b> en los 9 primeros pedidos de +25 € · <b>¡Quedan '+j.quedan+'!</b> <a href="/condiciones-de-venta#regalo">Condiciones</a></span>';
+    var x=document.querySelector('.xmasbar'); if(x)x.insertAdjacentElement('afterend',b); else document.body.insertAdjacentElement('afterbegin',b);
+  }).catch(function(){});
+}
 /* ---- arranque ---- */
 function start(){
-  headerIcon(); searchBox(); hearts(); newsletter();
+  headerIcon(); searchBox(); regalo(); hearts(); newsletter();
   if(!CFG.supabaseUrl||!window.supabase){user=null;done();return}
   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,detectSessionInUrl:true}});
   sb.auth.getSession().then(function(r){user=r.data.session?r.data.session.user:null; mark(); if(user)syncFavs(); done()});
