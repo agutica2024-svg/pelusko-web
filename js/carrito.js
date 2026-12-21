@@ -58,7 +58,7 @@ function paint(){
   var subs=a.some(function(x){return x.s});
   d.querySelector('.note').innerHTML='Envío gratis a península y Baleares. Si tienes un código de descuento, al pagar escribe primero tu correo y luego el código.'+(subs?'<br><b>🔁 Los productos con suscripción se cobran y se envían cada mes.</b> Puedes cancelarla cuando quieras.':'');
   var q=window.PK_REGALOS;
-  if(a.length&&q>0){var falta=25-tot;d.querySelector('.note').innerHTML+='<br><b style="color:#C8102E">'+(falta<=0?'🎁 ¡Tu pedido entra en el regalo del quitapelos (si pagas 25 € o más con descuentos)! Quedan '+q+'.':'🎁 Te faltan '+eur(falta)+' para llevarte el quitapelos de regalo (quedan '+q+').')+'</b>';}
+  if(a.length&&q>0){var falta=25-tot;d.querySelector('.note').innerHTML+='<br><b style="color:#C8102E">'+(falta<=0?'🎁 ¡Tu pedido entra en el regalo del quitapelos! Quedan '+q+'.':'🎁 Te faltan '+eur(falta)+' para llevarte el quitapelos de regalo (quedan '+q+').')+'</b>';}
 }
 function pay(){
   var d=document.getElementById('pk-cart'),b=d.querySelector('.pay'),m=d.querySelector('.msg');
