@@ -29,7 +29,7 @@ function setup(){
     if(!c.querySelector('.count')){var s=document.createElement('span');s.className='count';s.hidden=true;c.appendChild(s)}
     c.addEventListener('click',function(e){e.preventDefault();open()});}
   var d=document.createElement('div');d.id='pk-cart';d.hidden=true;
-  d.innerHTML='<div class="pk-cart-bg"></div><aside role="dialog" aria-label="Tu carrito"><div class="hd"><strong>Tu carrito</strong><button type="button" class="x" aria-label="Cerrar">×</button></div><div class="list"></div><div class="ft"><div class="tot"><span>Total</span><strong>0,00 €</strong></div><p class="note">Envío gratis a península y Baleares. Si tienes un código de descuento, lo pones al pagar.</p><p class="msg"></p><button type="button" class="btn primary pay">Pagar</button></div></aside>';
+  d.innerHTML='<div class="pk-cart-bg"></div><aside role="dialog" aria-label="Tu carrito"><div class="hd"><strong>Tu carrito</strong><button type="button" class="x" aria-label="Cerrar">×</button></div><div class="list"></div><div class="ft"><div class="tot"><span>Total</span><strong>0,00 €</strong></div><p class="note">Envío gratis a península y Baleares. Si tienes un código de descuento, al pagar escribe primero tu correo y luego el código.</p><p class="msg"></p><button type="button" class="btn primary pay">Pagar</button></div></aside>';
   document.body.appendChild(d);
   d.querySelector('.pk-cart-bg').onclick=close;d.querySelector('.x').onclick=close;
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
@@ -56,7 +56,7 @@ function paint(){
   d.querySelector('.tot strong').textContent=eur(tot);
   d.querySelector('.pay').disabled=!a.length;
   var subs=a.some(function(x){return x.s});
-  d.querySelector('.note').innerHTML='Envío gratis a península y Baleares. Si tienes un código de descuento, lo pones al pagar.'+(subs?'<br><b>🔁 Los productos con suscripción se cobran y se envían cada mes.</b> Puedes cancelarla cuando quieras.':'');
+  d.querySelector('.note').innerHTML='Envío gratis a península y Baleares. Si tienes un código de descuento, al pagar escribe primero tu correo y luego el código.'+(subs?'<br><b>🔁 Los productos con suscripción se cobran y se envían cada mes.</b> Puedes cancelarla cuando quieras.':'');
 }
 function pay(){
   var d=document.getElementById('pk-cart'),b=d.querySelector('.pay'),m=d.querySelector('.msg');
