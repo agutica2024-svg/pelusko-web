@@ -22,7 +22,7 @@ async function render(){
   $('#d-name').textContent=perfil.nombre||(P.user.user_metadata&&P.user.user_metadata.nombre)||'';
   $('#d-mail').textContent=P.user.email;
   var side=$('.side');
-  if(ADMIN.indexOf(String(P.user.email).toLowerCase())>-1&&side&&!$('a[href="#resenas"]',side)){var a=document.createElement('a');a.href='#resenas';a.textContent='⭐ Reseñas (tienda)';side.insertBefore(a,$('a[href="#salir"]',side))}
+  if(ADMIN.indexOf(String(P.user.email).toLowerCase())>-1&&side&&!$('a[href="#resenas"]',side)){var a=document.createElement('a');a.href='#resenas';a.textContent='⭐ Reseñas (tienda)';side.insertBefore(a,$('a[href="#salir"]',side));var v=document.createElement('a');v.href='#visitas';v.textContent='📈 Visitas (tienda)';side.insertBefore(v,a)}
   route();
 }
 window.addEventListener('hashchange',function(){if(P.user)route()});
@@ -48,6 +48,27 @@ async function route(){
     var b=$('#b-sub'); if(b)b.onclick=async function(){b.disabled=true;
       try{await P.subscribe(perfil.nombre||'',P.user.email,perfil.mascota||'')}catch(e){}
       await P.sb.from('perfiles').upsert({id:P.user.id,newsletter:true}); perfil.newsletter=true; P.toast('¡Cupón activado! También te lo hemos enviado por e-mail'); route()};
+  }else if(h==='visitas'&&ADMIN.indexOf(String(P.user.email).toLowerCase())>-1){
+    var desde=new Date(Date.now()-29*864e5);desde.setHours(0,0,0,0);
+    var vv=await P.sb.from('visitas').select('creada,ruta,origen,disp').gte('creada',desde.toISOString()).order('creada',{ascending:false}).limit(20000);
+    if(vv.error){p.innerHTML='<h2>Visitas</h2><p class="empty">No se han podido cargar las visitas.</p>';return}
+    var V=vv.data||[];
+    function dkey(t){var d=new Date(t);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+    var hoy=dkey(Date.now()), ent=V.filter(function(x){return x.origen!=='interno'});
+    function cnt(arr,f){var m={};arr.forEach(function(x){var k=f(x);m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+    function since(n){var t=Date.now()-n*864e5;return function(x){return new Date(x.creada).getTime()>=t}}
+    var dias=[];for(var i=13;i>=0;i--){dias.push(dkey(Date.now()-i*864e5))}
+    var porDia={},pvDia={};ent.forEach(function(x){var k=dkey(x.creada);porDia[k]=(porDia[k]||0)+1});V.forEach(function(x){var k=dkey(x.creada);pvDia[k]=(pvDia[k]||0)+1});
+    var mx=Math.max.apply(null,dias.map(function(k){return porDia[k]||0}).concat([1]));
+    function tabla(t,rows){return'<h3 style="margin:22px 0 8px">'+t+'</h3>'+(rows.length?'<table style="width:100%;border-collapse:collapse">'+rows.slice(0,10).map(function(r){return'<tr><td style="padding:6px 0;border-bottom:1px solid #eee">'+esc(r[0])+'</td><td style="padding:6px 0;border-bottom:1px solid #eee;text-align:right"><strong>'+r[1]+'</strong></td></tr>'}).join('')+'</table>':'<p class="empty">Sin datos todavía.</p>')}
+    var ON={directo:'Directo (escriben la web o enlace guardado)',instagram:'Instagram',facebook:'Facebook',google:'Google',tiktok:'TikTok',temu:'Temu',pinterest:'Pinterest',whatsapp:'WhatsApp',buscadores:'Otros buscadores'};
+    var e7=ent.filter(since(7)), v7=V.filter(since(7));
+    p.innerHTML='<h2>Visitas de la tienda</h2><p style="font-size:14px;margin-top:-6px">Contador propio y anónimo: cuenta a <strong>todos</strong> los que entran, acepten o no las cookies. Una «visita» es cada vez que alguien llega desde fuera; «páginas vistas» son todas las páginas que miran.</p>'+
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0">'+[['Hoy',porDia[hoy]||0,pvDia[hoy]||0],['Últimos 7 días',e7.length,v7.length],['Últimos 30 días',ent.length,V.length]].map(function(c){return'<div class="order" style="flex:1;min-width:150px;margin:0"><small>'+c[0]+'</small><div style="font-size:30px;font-weight:700">'+c[1]+'</div><small>visitas · '+c[2]+' páginas vistas</small></div>'}).join('')+'</div>'+
+      '<h3 style="margin:18px 0 8px">Visitas por día (últimas 2 semanas)</h3><div style="display:flex;align-items:flex-end;gap:4px;height:130px;border-bottom:1px solid #ddd">'+dias.map(function(k){var n=porDia[k]||0;return'<div title="'+k+': '+n+' visitas" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center"><small style="font-size:11px">'+(n||'')+'</small><div style="width:100%;background:#23305C;border-radius:4px 4px 0 0;height:'+Math.round(100*n/mx)+'px"></div></div>'}).join('')+'</div><div style="display:flex;gap:4px">'+dias.map(function(k){return'<small style="flex:1;text-align:center;font-size:10px">'+k.slice(8)+'/'+k.slice(5,7)+'</small>'}).join('')+'</div>'+
+      tabla('¿De dónde vienen? (7 días)',cnt(e7,function(x){return ON[x.origen]||x.origen}))+
+      tabla('Páginas más vistas (7 días)',cnt(v7,function(x){return x.ruta}))+
+      tabla('Dispositivo (7 días)',cnt(e7,function(x){return{movil:'📱 Móvil',tablet:'Tablet',ordenador:'💻 Ordenador'}[x.disp]||x.disp}));
   }else if(h==='resenas'&&ADMIN.indexOf(String(P.user.email).toLowerCase())>-1){
     var rr=await P.sb.from('resenas').select('id,producto_id,nombre,estrellas,texto,creada,aprobada').order('creada',{ascending:false}).limit(300);
     var all=await prods(), nm={}; all.forEach(function(x){nm[x.id]=x.nombre});

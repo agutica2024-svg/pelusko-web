@@ -68,7 +68,38 @@ function footerLink(){
   f.appendChild(document.createTextNode(' · '));f.appendChild(a);
 }
 
+/* Contador propio: no guarda nada en el navegador ni datos personales */
+function contar(){
+  try{
+    var ua=navigator.userAgent||'';
+    if(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(ua))return;
+    var cfg=window.PELUSKO_CFG;if(!cfg||!cfg.supabaseUrl)return;
+    var q=new URLSearchParams(location.search), o=q.get('utm_source')||'', r='';
+    try{r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''}catch(e){}
+    if(!o){
+      if(!r)o='directo';
+      else if(r.indexOf(location.hostname.replace(/^www\./,''))>-1)o='interno';
+      else if(/instagram/.test(r))o='instagram';
+      else if(/facebook|fb\.com|messenger/.test(r))o='facebook';
+      else if(/google\./.test(r))o='google';
+      else if(/tiktok/.test(r))o='tiktok';
+      else if(/temu/.test(r))o='temu';
+      else if(/pinterest/.test(r))o='pinterest';
+      else if(/whatsapp|wa\.me/.test(r))o='whatsapp';
+      else if(/bing|duckduckgo|yahoo|ecosia/.test(r))o='buscadores';
+      else o=r.slice(0,40);
+    }
+    o=String(o).toLowerCase().slice(0,40);
+    var d=/ipad|tablet/i.test(ua)?'tablet':(/mobi|android|iphone/i.test(ua)?'movil':'ordenador');
+    var ruta=(location.pathname||'/').slice(0,200);
+    fetch(cfg.supabaseUrl+'/rest/v1/visitas',{method:'POST',keepalive:true,credentials:'omit',
+      headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({ruta:ruta,origen:o,disp:d})}).catch(function(){});
+  }catch(e){}
+}
+
 function start(){
+  contar();
   footerLink();
   var c=choice();
   if(c==='si')load();else if(c!=='no')banner();
