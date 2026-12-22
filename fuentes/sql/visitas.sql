@@ -19,3 +19,12 @@ do $$ declare q text; begin
   select qual into q from pg_policies where schemaname='public' and tablename='resenas' and policyname='admin ve todas';
   execute format('create policy "admin ve visitas" on public.visitas for select to authenticated using (%s)', q);
 end $$;
+
+-- v2: zona aproximada y eventos de carrito; desde ahora solo escribe la función "visita"
+alter table public.visitas add column if not exists tipo text not null default 'visita' check (tipo in ('visita','carrito','pago'));
+alter table public.visitas add column if not exists producto text check (char_length(producto) <= 120);
+alter table public.visitas add column if not exists provincia text check (char_length(provincia) <= 60);
+alter table public.visitas add column if not exists ciudad text check (char_length(ciudad) <= 60);
+revoke insert on public.visitas from anon, authenticated;
+drop policy if exists "cualquiera cuenta una visita" on public.visitas;
+delete from public.visitas where origen = 'prueba' or ruta like '/cuenta%';

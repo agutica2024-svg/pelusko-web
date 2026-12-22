@@ -35,6 +35,7 @@ function fbSend(ev,p){var n=FB[ev];if(!n||!window.fbq)return;
   if(n==='Purchase'&&p.transaction_id)fbq('track',n,o,{eventID:p.transaction_id});else fbq('track',n,o)}
 function flush(){while(queue.length){var q=queue.shift();gtag('event',q[0],q[1]);fbSend(q[0],q[1])}}
 window.pkGA=function(ev,params){
+  try{if(ev==='add_to_cart'){var it=(params&&params.items||[])[0]||{};window.pkCount('carrito',String(it.item_name||it.item_id||'').slice(0,120))}else if(ev==='begin_checkout')window.pkCount('pago','')}catch(e){}
   if(choice()!=='si')return;
   queue.push([ev,params||{}]);
   if(loaded)flush();
@@ -69,6 +70,19 @@ function footerLink(){
 }
 
 /* Contador propio: no guarda nada en el navegador ni datos personales */
+function enviar(datos){
+  try{
+    var ua=navigator.userAgent||'';
+    if(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(ua))return;
+    try{if(localStorage.getItem('pk_admin')==='1')return}catch(e){}
+    var cfg=window.PELUSKO_CFG;if(!cfg||!cfg.supabaseUrl)return;
+    datos.disp=/ipad|tablet/i.test(ua)?'tablet':(/mobi|android|iphone/i.test(ua)?'movil':'ordenador');
+    datos.ruta=(location.pathname||'/').slice(0,200);
+    fetch(cfg.supabaseUrl+'/functions/v1/visita',{method:'POST',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain'},body:JSON.stringify(datos)}).catch(function(){});
+  }catch(e){}
+}
+var origenVisita='directo';
+window.pkCount=function(tipo,producto){enviar({tipo:tipo,producto:producto||'',origen:origenVisita})};
 function contar(){
   try{
     var ua=navigator.userAgent||'';
@@ -90,11 +104,8 @@ function contar(){
       else o=r.slice(0,40);
     }
     o=String(o).toLowerCase().slice(0,40);
-    var d=/ipad|tablet/i.test(ua)?'tablet':(/mobi|android|iphone/i.test(ua)?'movil':'ordenador');
-    var ruta=(location.pathname||'/').slice(0,200);
-    fetch(cfg.supabaseUrl+'/rest/v1/visitas',{method:'POST',keepalive:true,credentials:'omit',
-      headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},
-      body:JSON.stringify({ruta:ruta,origen:o,disp:d})}).catch(function(){});
+    origenVisita=o;
+    enviar({tipo:'visita',origen:o});
   }catch(e){}
 }
 
