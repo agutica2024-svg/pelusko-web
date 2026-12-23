@@ -425,7 +425,7 @@ PRODUCTOS.forEach(p=>{
   const sel=document.querySelector(`[data-sel="${p.id}"]`), opt=document.querySelector(`[data-opt="${p.id}"]`), pr=document.querySelector(`[data-price="${p.id}"]`), btn=document.querySelector(`[data-add="${p.id}"]`), modo=document.querySelector(`[data-modo="${p.id}"]`);
   const vi=()=>sel?+sel.value:0, sub=()=>modo?+modo.querySelector('input:checked').value===1:false;
   function upd(){const v=p.vars[vi()]; pr.textContent=eur(sub()&&v.sub?v.sub:v.precio);
-    if(modo){modo.querySelector(`[data-p1="${p.id}"]`).textContent=eur(v.precio);modo.querySelector(`[data-p2="${p.id}"]`).textContent=eur(v.sub)}}
+    if(modo){modo.querySelector(`[data-p1="${p.id}"]`).textContent=eur(v.precio);const r2=modo.querySelector('input[value="1"]');if(v.sub){modo.querySelector(`[data-p2="${p.id}"]`).textContent=eur(v.sub);r2.closest('label').style.display=''}else{r2.closest('label').style.display='none';if(r2.checked){r2.checked=false;modo.querySelector('input[value="0"]').checked=true}}}}
   if(sel) sel.addEventListener('change',upd); if(modo) modo.addEventListener('change',upd); upd();
   btn.addEventListener('click',()=>{ if(window.PeluskoCart) PeluskoCart.add({id:p.id,v:vi(),o:opt?opt.value:'',s:sub(),q:1}); btn.textContent='¡Añadido! ✓'; setTimeout(()=>btn.textContent='Añadir al carrito',1500)});
 });
