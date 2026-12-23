@@ -161,15 +161,17 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <div class="hero-text">
       <span class="xmas-kicker">❄ Especial Navidad ❄</span>
-      <h1>Esta Navidad, regala mimos y no pelos</h1>
-      <p>Camas, casitas y accesorios para perros y gatos con envío gratis. Y próximamente, nuestro rodillo quitapelos Pelusko: sin pilas y reutilizable.</p>
+      <h1 id="hero-t">Quitapelos <span class="oro">de regalo</span> con tu compra de 25&nbsp;€ o más</h1>
+      <p id="hero-p">Para los 9 primeros pedidos. Reutilizable y sin pilas: adiós a los pelos del sofá. <a href="/condiciones-de-venta#regalo">Condiciones</a></p>
       <div class="btns">
-        <a class="btn primary" href="/tienda/">🎁 Ver regalos</a>
-        <a class="btn ghost" href="/quitapelos/#como">Cómo funciona el quitapelos</a>
+        <a class="btn primary" href="/tienda/">🎁 Elegir productos</a>
+        <a class="btn ghost" href="/quitapelos/#como">Cómo funciona</a>
       </div>
     </div>
-    <div class="hero-art"><img src="/img/rodillo-pelusko.png" alt="Ilustración de un perrito con gorro de Papá Noel en el sofá junto al rodillo quitapelos Pelusko" width="800" height="800"><span class="hero-badge">🎄 Próximamente</span></div>
+    <div class="hero-art"><img id="hero-i" src="/img/regalo-navidad.webp" alt="Quitapelos reutilizable con un lazo rojo saliendo de una caja de regalo, entre un perrito con gorro de Papá Noel y un gato con cuernos de reno" width="800" height="740" fetchpriority="high"><span class="hero-badge" id="hero-b" hidden></span></div>
   </div>
+  <style>.hero .oro{color:#F2C14E}.hero.xmas p a{color:#fff;white-space:nowrap}.hero-badge[hidden]{display:none}.hero.xmas .hero-badge{top:auto;bottom:2%;right:0;font-size:16px;background:#F2C14E;color:#23305C}
+  @media(max-width:820px){.hero.xmas .wrap{padding-top:26px;padding-bottom:26px;gap:14px}.hero.xmas .hero-text{flex-basis:auto;gap:14px}.hero.xmas .hero-text h1{font-size:36px}.hero.xmas .hero-text p{font-size:18px;line-height:1.45}.hero.xmas .btns{gap:10px}.hero.xmas .btns .btn{font-size:16px;padding:12px 14px}}</style>
 </div>
 
 <section id="destacados" aria-labelledby="dest-t">
@@ -391,5 +393,5 @@ b.addEventListener('click',function(){set(!document.body.classList.contains('men
 o.addEventListener('click',function(){set(false)});
 n.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.menu-close'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
-<script src="/js/config.js?v=35"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=51"></script><script src="/js/analytics.js?v=56"></script><script src="/js/carrito.js?v=61"></script></body>
+<script src="/js/config.js?v=35"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/pelusko.js?v=52"></script><script src="/js/analytics.js?v=56"></script><script src="/js/carrito.js?v=61"></script></body>
 </html>

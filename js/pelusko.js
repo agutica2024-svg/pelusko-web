@@ -154,6 +154,15 @@ function regalo(){
   fetch(u).then(function(r){return r.ok?r.json():null}).then(function(j){
     if(!j)return; window.PK_REGALOS=j.quedan;
     if(window.PeluskoCartRender)try{window.PeluskoCartRender()}catch(e){}
+    /* Portada: el regalo se anuncia en el banner. Al agotarse, vuelve el banner general */
+    var hb=document.getElementById('hero-b');
+    if(hb){
+      if(j.quedan>0){hb.textContent=j.quedan===1?'🎁 ¡Queda 1!':'🎁 ¡Quedan '+j.quedan+'!';hb.hidden=false}
+      else{document.getElementById('hero-t').textContent='Esta Navidad, regala mimos y no pelos';
+        document.getElementById('hero-p').textContent='Camas, casitas y accesorios para perros y gatos con envío gratis a península y Baleares.';
+        var hi=document.getElementById('hero-i');hi.src='/img/rodillo-pelusko.png';hi.alt='Perrito con gorro de Papá Noel en el sofá junto al quitapelos Pelusko';hb.textContent='🎄 Próximamente';hb.hidden=false}
+      return;
+    }
     if(j.quedan<=0)return;
     var st=document.createElement('style');st.textContent='.pk-regalo{display:flex;align-items:center;justify-content:center;gap:10px;background:#23305C;color:#fff;font-weight:700;font-size:14.5px;padding:7px 14px;text-align:center;line-height:1.3}.pk-regalo img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;flex:none}.pk-regalo a{color:#F2C14E;text-decoration:underline;white-space:nowrap}.pk-regalo b{color:#F2C14E}';document.head.appendChild(st);
     var b=document.createElement('div');b.className='pk-regalo';
