@@ -1,5 +1,5 @@
 /* Pelusko · app instalable. Red primero; si no hay conexión, se muestra lo último guardado. */
-const CACHE='pelusko-v58';
+const CACHE='pelusko-v59';
 const BASE=['/','/tienda/','/css/pelusko.css?v=55','/js/carrito.js?v=55','/js/pelusko.js','/icon-192.png','/favicon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE).catch(()=>{})));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
