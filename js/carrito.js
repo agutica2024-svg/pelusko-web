@@ -126,7 +126,7 @@ window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.
 var std=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(std)return;
 var KEY='pelusko_app_oculta';try{if(localStorage.getItem(KEY)&&Date.now()-(+localStorage.getItem(KEY))<7*864e5)return}catch(e){}
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),mov=/android|iphone|ipad|ipod/i.test(navigator.userAgent),ev=null;
-function bar(txt,btn,fn){if(document.getElementById('pk-app'))return;var d=document.createElement('div');d.id='pk-app';
+function bar(txt,btn,fn){if(document.getElementById('pk-app'))return;if(document.getElementById('pk-cookies')){setTimeout(function(){bar(txt,btn,fn)},3000);return}var d=document.createElement('div');d.id='pk-app';
 d.innerHTML='<img src="/icon-192.png" alt=""><div><b>App de Pelusko</b><span>'+txt+'</span></div>'+(btn?'<button type="button" class="ok">'+btn+'</button>':'')+'<button type="button" class="x" aria-label="Cerrar">×</button>';
 var s=document.createElement('style');s.textContent='#pk-app{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;display:flex;align-items:center;gap:10px;background:#fff;color:#1F2A5C;border-radius:18px;padding:10px 12px;box-shadow:0 8px 30px rgba(31,42,92,.25);font-size:14px;max-width:520px;margin:0 auto}#pk-app img{width:42px;height:42px;border-radius:10px}#pk-app div{flex:1;display:flex;flex-direction:column;line-height:1.25}#pk-app span{font-size:12.5px;color:#5A6380}#pk-app .ok{background:#EE6B4D;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer}#pk-app .x{background:none;border:0;font-size:22px;color:#8C93AD;cursor:pointer;padding:0 4px}';
 document.head.appendChild(s);document.body.appendChild(d);

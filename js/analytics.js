@@ -42,15 +42,14 @@ window.pkGA=function(ev,params){
 };
 
 /* ---- aviso de cookies ---- */
-var css='#pk-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:3000;max-width:560px;margin:0 auto;background:#fff;color:#23305C;border:2px solid #23305C;border-radius:20px;box-shadow:0 12px 40px rgba(35,48,92,.22);padding:18px 20px;font-size:15px;line-height:1.45}'+
-'#pk-cookies b{display:block;font-size:17px;margin-bottom:4px}#pk-cookies p{margin:0 0 12px}#pk-cookies a{color:#23305C}'+
-'#pk-cookies .bt{display:flex;gap:10px;flex-wrap:wrap}#pk-cookies button{flex:1;min-width:120px;font:inherit;font-weight:700;padding:11px 16px;border-radius:999px;cursor:pointer;border:2px solid #23305C}'+
-'#pk-cookies .ok{background:#23305C;color:#fff}#pk-cookies .no{background:#fff;color:#23305C}';
+var css='#pk-cookies{position:fixed;left:10px;right:10px;bottom:10px;z-index:3000;max-width:620px;margin:0 auto;background:#fff;color:#23305C;border:1.5px solid #23305C;border-radius:16px;box-shadow:0 6px 24px rgba(35,48,92,.18);padding:10px 12px;font-size:14px;line-height:1.35;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}'+
+'#pk-cookies p{margin:0;flex:1 1 260px}#pk-cookies a{color:#23305C;white-space:nowrap}'+
+'#pk-cookies .bt{display:flex;gap:8px;flex:1 1 210px}#pk-cookies button{flex:1;font:inherit;font-weight:700;min-height:40px;padding:6px 12px;border-radius:999px;cursor:pointer;border:2px solid #23305C;background:#fff;color:#23305C}';
 function banner(){
   if(document.getElementById('pk-cookies'))return;
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var d=document.createElement('div');d.id='pk-cookies';d.setAttribute('role','dialog');d.setAttribute('aria-label','Aviso de cookies');
-  d.innerHTML='<b>🍪 ¿Nos dejas medir las visitas?</b><p>Usamos Google Analytics, Google Ads y el píxel de Meta para saber cuánta gente entra, qué productos gustan más y si nuestros anuncios funcionan. Solo se activan si aceptas. <a href="/privacidad#cookies">Más información</a></p><div class="bt"><button type="button" class="no">Rechazar</button><button type="button" class="ok">Aceptar</button></div>';
+  d.innerHTML='<p>🍪 Cookies de Google y Meta para medir visitas y anuncios, solo si aceptas. <a href="/privacidad#cookies">Más información</a></p><div class="bt"><button type="button" class="no">Rechazar</button><button type="button" class="ok">Aceptar</button></div>';
   document.body.appendChild(d);
   d.querySelector('.ok').onclick=function(){setChoice('si');d.remove();load()};
   d.querySelector('.no').onclick=function(){setChoice('no');d.remove();borrar()};

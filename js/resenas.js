@@ -22,8 +22,8 @@ function paint(){
     var id=c.getAttribute('data-id'), a=R[id]||[], b=c.querySelector('.pk-rev');
     if(!b){b=document.createElement('button');b.type='button';b.className='pk-rev';b.onclick=function(){open(c)};
       var h=c.querySelector('h3');if(!h)return;h.insertAdjacentElement('afterend',b);}
-    b.innerHTML=a.length?'<span class="st" aria-hidden="true">'+stars(media(a))+'</span><span>'+fmt(media(a))+'</span><span class="n">'+a.length+(a.length===1?' opinión':' opiniones')+'</span>':'<span class="st" aria-hidden="true">☆☆☆☆☆</span><span class="n">Opiniones de clientes</span>';
-    b.setAttribute('aria-label',a.length?('Valoración '+fmt(media(a))+' de 5, '+a.length+' opiniones. Ver opiniones'):'Ver o escribir opiniones');
+    b.innerHTML=a.length?'<span class="st" aria-hidden="true">'+stars(media(a))+'</span><span>'+fmt(media(a))+'</span><span class="n">'+a.length+(a.length===1?' opinión':' opiniones')+'</span>':'<span aria-hidden="true">✍️</span><span class="n">Escribe tu opinión</span>';
+    b.setAttribute('aria-label',a.length?('Valoración '+fmt(media(a))+' de 5, '+a.length+' opiniones. Ver opiniones'):'Escribe tu opinión');
   });
 }
 function open(card){
