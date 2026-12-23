@@ -136,3 +136,6 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=
   setTimeout(function(){bar('Instálala gratis en tu móvil','Instalar',function(){ev.prompt();ev.userChoice.finally(function(){var d=document.getElementById('pk-app');if(d)d.remove()})})},4000)});
 if(ios&&mov)setTimeout(function(){bar('Pulsa <b>Compartir</b> ⬆️ y luego <b>«Añadir a pantalla de inicio»</b>')},5000);
 })();
+
+/* «También por unidad»: elige la opción de una unidad en la tarjeta */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ud]');if(!b)return;var s=document.querySelector('select[data-sel="'+b.getAttribute('data-ud')+'"]');if(!s)return;s.value=b.getAttribute('data-v');s.dispatchEvent(new Event('change',{bubbles:true}));s.focus()});
