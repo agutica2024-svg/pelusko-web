@@ -139,3 +139,19 @@ if(ios&&mov)setTimeout(function(){bar('Pulsa <b>Compartir</b> ⬆️ y luego <b>
 
 /* «También por unidad»: elige la opción de una unidad en la tarjeta */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ud]');if(!b)return;var s=document.querySelector('select[data-sel="'+b.getAttribute('data-ud')+'"]');if(!s)return;s.value=b.getAttribute('data-v');s.dispatchEvent(new Event('change',{bubbles:true}));s.focus()});
+/* Stock según Yagu: tallas/colores agotados */
+(function(){
+  var ST=null;
+  function agot(pid,v,col){var s=ST&&ST[pid];if(!s)return false;if(s.v&&s.v.indexOf(v)>-1)return true;if(s.c&&col&&s.c[col]&&s.c[col].indexOf(v)>-1)return true;return false}
+  function colOf(pid){var o=document.querySelector('select[data-opt="'+pid+'"]');return o?(o.options[o.selectedIndex]||{}).text:''}
+  function upd(pid){var sel=document.querySelector('select[data-sel="'+pid+'"]'),btn=document.querySelector('[data-add="'+pid+'"]'),col=colOf(pid),hay=false;
+    if(sel){[].forEach.call(sel.options,function(op){if(!op.hasAttribute('data-t0'))op.setAttribute('data-t0',op.textContent);var a=agot(pid,+op.value,col);op.disabled=a;op.textContent=op.getAttribute('data-t0')+(a?' · agotado':'');if(!a)hay=true});
+      if(sel.options[sel.selectedIndex]&&sel.options[sel.selectedIndex].disabled){var f=[].find.call(sel.options,function(o){return !o.disabled});if(f){sel.value=f.value;sel.dispatchEvent(new Event('change',{bubbles:true}))}}
+      document.querySelectorAll('[data-ud="'+pid+'"]').forEach(function(u){u.style.display=agot(pid,+u.getAttribute('data-v'),col)?'none':'block'})}
+    else hay=!agot(pid,0,col);
+    if(btn){if(!btn.hasAttribute('data-l0'))btn.setAttribute('data-l0',btn.textContent);btn.disabled=!hay;btn.textContent=hay?btn.getAttribute('data-l0'):'Agotado';btn.style.opacity=hay?'':'.5'}}
+  function ini(){if(!ST)return;Object.keys(ST).forEach(upd)}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.matches&&t.matches('select[data-opt]'))upd(t.getAttribute('data-opt'))});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-add]');if(!b||!ST)return;var pid=b.getAttribute('data-add'),sel=document.querySelector('select[data-sel="'+pid+'"]');if(agot(pid,sel?+sel.value:0,colOf(pid))){e.stopImmediatePropagation();e.preventDefault();alert('Lo sentimos, esta talla está agotada ahora mismo.')}},true);
+  fetch('/stock.json?v=1',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){ST=j;window.PeluskoStock=j;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini()}).catch(function(){});
+})();
