@@ -35,7 +35,7 @@ function fbSend(ev,p){var n=FB[ev];if(!n||!window.fbq)return;
   if(n==='Purchase'&&p.transaction_id)fbq('track',n,o,{eventID:p.transaction_id});else fbq('track',n,o)}
 function flush(){while(queue.length){var q=queue.shift();gtag('event',q[0],q[1]);fbSend(q[0],q[1])}}
 window.pkGA=function(ev,params){
-  try{if(ev==='add_to_cart'){var it=(params&&params.items||[])[0]||{};window.pkCount('carrito',String(it.item_name||it.item_id||'').slice(0,120))}else if(ev==='begin_checkout')window.pkCount('pago','')}catch(e){}
+  try{if(ev==='add_to_cart'){var it=(params&&params.items||[])[0]||{};window.pkCount('carrito',(String(it.item_name||it.item_id||'')+(it.item_variant?' · '+it.item_variant:'')).slice(0,120))}else if(ev==='begin_checkout')window.pkCount('pago','')}catch(e){}
   if(choice()!=='si')return;
   queue.push([ev,params||{}]);
   if(loaded)flush();
