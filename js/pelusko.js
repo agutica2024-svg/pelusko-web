@@ -51,6 +51,7 @@ function menuShare(btn,url,titulo){
   var txt=encodeURIComponent(titulo+' en Pelusko 🐾 '+url);
   m.innerHTML='<button type="button" data-a="copy">🔗 Copiar enlace</button>'+
     '<a href="https://wa.me/?text='+txt+'" target="_blank" rel="noopener">💬 WhatsApp</a>'+
+    '<button type="button" data-a="ig">📸 Instagram</button>'+
     '<a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'" target="_blank" rel="noopener">📘 Facebook</a>'+
     '<a href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(titulo)+'" target="_blank" rel="noopener">✈️ Telegram</a>'+
     '<a href="mailto:?subject='+encodeURIComponent(titulo+' · Pelusko')+'&body='+txt+'">✉️ Email</a>';
@@ -58,6 +59,7 @@ function menuShare(btn,url,titulo){
   var r=btn.getBoundingClientRect(), w=m.offsetWidth;
   m.style.top=(window.scrollY+r.bottom+6)+'px';
   m.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+document.documentElement.clientWidth-w-8))+'px';
+  m.querySelector('[data-a="ig"]').addEventListener('click',function(){copiar(url).then(function(){toast('Enlace copiado: pégalo en tu mensaje o historia de Instagram 📸')});window.open('https://www.instagram.com/direct/inbox/','_blank','noopener');cerrarShare()});
   m.querySelector('[data-a="copy"]').addEventListener('click',function(){copiar(url).then(function(){toast('Enlace copiado ✅')});cerrarShare()});
   m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setTimeout(cerrarShare,100)})});
   setTimeout(function(){document.addEventListener('click',function f(e){if(!m.contains(e.target)){cerrarShare();document.removeEventListener('click',f)}})},0);
