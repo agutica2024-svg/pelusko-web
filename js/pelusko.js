@@ -33,6 +33,50 @@ function headerIcon(){
 }
 function updateFavCount(){var c=document.querySelector('.favlink .count');if(!c)return;var n=favs().length;c.textContent=n;c.hidden=!n}
 
+
+/* ---- botón compartir / copiar enlace en cada producto ---- */
+function shareUrl(card,id){
+  var u=location.origin+location.pathname;
+  if(card.tagName!=='ARTICLE'){var h=card.getAttribute('href');if(h)u=new URL(h.split('#')[0],location.href).href}
+  return u+(u.indexOf('?')>-1?'&':'?')+'utm_source=compartido#'+id;
+}
+function copiar(txt){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt);
+  return new Promise(function(ok){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();ok()});
+}
+function cerrarShare(){var m=document.querySelector('.share-pop');if(m)m.remove()}
+function menuShare(btn,url,titulo){
+  cerrarShare();
+  var m=document.createElement('div');m.className='share-pop';m.setAttribute('role','menu');
+  var txt=encodeURIComponent(titulo+' en Pelusko 🐾 '+url);
+  m.innerHTML='<button type="button" data-a="copy">🔗 Copiar enlace</button>'+
+    '<a href="https://wa.me/?text='+txt+'" target="_blank" rel="noopener">💬 WhatsApp</a>'+
+    '<a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'" target="_blank" rel="noopener">📘 Facebook</a>'+
+    '<a href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(titulo)+'" target="_blank" rel="noopener">✈️ Telegram</a>'+
+    '<a href="mailto:?subject='+encodeURIComponent(titulo+' · Pelusko')+'&body='+txt+'">✉️ Email</a>';
+  document.body.appendChild(m);
+  var r=btn.getBoundingClientRect(), w=m.offsetWidth;
+  m.style.top=(window.scrollY+r.bottom+6)+'px';
+  m.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+document.documentElement.clientWidth-w-8))+'px';
+  m.querySelector('[data-a="copy"]').addEventListener('click',function(){copiar(url).then(function(){toast('Enlace copiado ✅')});cerrarShare()});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setTimeout(cerrarShare,100)})});
+  setTimeout(function(){document.addEventListener('click',function f(e){if(!m.contains(e.target)){cerrarShare();document.removeEventListener('click',f)}})},0);
+}
+function shares(){
+  document.querySelectorAll('[data-fav]').forEach(function(card){
+    if(card.querySelector('.share-btn'))return;
+    var id=card.getAttribute('data-fav'), ph=card.querySelector('.ph');if(!ph)return;
+    var b=document.createElement('button');b.type='button';b.className='share-btn';b.setAttribute('aria-label','Compartir o copiar enlace');b.title='Compartir';
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.2M8.3 13.2l7.4 4.2"/></svg>';
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+      var h=card.querySelector('h3,strong'), titulo=(h?h.textContent:'Mira este producto').trim(), url=shareUrl(card,id);
+      if(navigator.share&&/mobi|android|iphone|ipad/i.test(navigator.userAgent)){navigator.share({title:titulo+' · Pelusko',text:titulo+' en Pelusko 🐾',url:url}).catch(function(){})}
+      else menuShare(b,url,titulo);
+      try{if(window.pkCount)pkCount('compartir',titulo)}catch(x){}
+    });
+    ph.appendChild(b);
+  });
+}
 /* ---- corazones en las fotos ---- */
 function hearts(){
   document.querySelectorAll('[data-fav]').forEach(function(card){
@@ -43,7 +87,7 @@ function hearts(){
     b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();toggleFav(id)});
     ph.appendChild(b);
   });
-  paintHearts();
+  paintHearts(); shares();
 }
 function paintHearts(){var f=favs();document.querySelectorAll('.heart').forEach(function(b){var on=f.indexOf(b.getAttribute('data-id'))>-1;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Quitar de favoritos':'Añadir a favoritos')});updateFavCount()}
 /* Aviso a Analytics cuando alguien guarda un favorito (anónimo) */
@@ -172,7 +216,7 @@ function regalo(){
 }
 /* ---- arranque ---- */
 function start(){
-  headerIcon(); searchBox(); regalo(); hearts(); newsletter();
+  headerIcon(); searchBox(); regalo(); hearts(); shares(); newsletter();
   if(!CFG.supabaseUrl||!window.supabase){user=null;done();return}
   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,detectSessionInUrl:true}});
   sb.auth.getSession().then(function(r){user=r.data.session?r.data.session.user:null; mark(); if(user)syncFavs(); done()});

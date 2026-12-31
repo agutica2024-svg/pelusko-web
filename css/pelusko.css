@@ -108,3 +108,10 @@ body.cart-abierto{overflow:hidden}
 [hidden]{display:none!important}
 .pk-empty{text-align:center;padding:30px 10px}.pk-empty .empty{padding:12px 0 18px}.pk-empty .empty strong{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
 html,body{overflow-x:clip}
+
+.share-btn{position:absolute;top:10px;left:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(35,48,92,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:transform .15s}
+.share-btn:hover{transform:scale(1.08)}
+.share-btn svg{width:20px;height:20px;fill:#23305C;stroke:#23305C;stroke-width:1.8}
+.share-pop{position:absolute;z-index:9999;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(35,48,92,.22);padding:6px;min-width:190px;display:flex;flex-direction:column}
+.share-pop a,.share-pop button{display:block;text-align:left;padding:10px 12px;border:0;background:none;border-radius:10px;font:600 15px Nunito,system-ui,sans-serif;color:#23305C;text-decoration:none;cursor:pointer}
+.share-pop a:hover,.share-pop button:hover{background:#F4EEE4}

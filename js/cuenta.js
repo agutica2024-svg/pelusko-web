@@ -62,7 +62,7 @@ async function route(){
     var porDia={},pvDia={};ent.forEach(function(x){var k=dkey(x.creada);porDia[k]=(porDia[k]||0)+1});V.forEach(function(x){var k=dkey(x.creada);pvDia[k]=(pvDia[k]||0)+1});
     var mx=Math.max.apply(null,dias.map(function(k){return porDia[k]||0}).concat([1]));
     function tabla(t,rows){return'<h3 style="margin:22px 0 8px">'+t+'</h3>'+(rows.length?'<table style="width:100%;border-collapse:collapse">'+rows.slice(0,10).map(function(r){return'<tr><td style="padding:6px 0;border-bottom:1px solid #eee">'+esc(r[0])+'</td><td style="padding:6px 0;border-bottom:1px solid #eee;text-align:right"><strong>'+r[1]+'</strong></td></tr>'}).join('')+'</table>':'<p class="empty">Sin datos todavía.</p>')}
-    var ON={directo:'Directo (escriben la web o enlace guardado)',instagram:'Instagram',facebook:'Facebook',google:'Google',tiktok:'TikTok',temu:'Temu',pinterest:'Pinterest',whatsapp:'WhatsApp',buscadores:'Otros buscadores'};
+    var ON={directo:'Directo (escriben la web o enlace guardado)',instagram:'Instagram',facebook:'Facebook',google:'Google',tiktok:'TikTok',temu:'Temu',pinterest:'Pinterest',whatsapp:'WhatsApp',buscadores:'Otros buscadores',compartido:'🔗 Enlace compartido por un cliente'};
     var e7=ent.filter(since(7)), v7=V.filter(since(7)), c7=CA.filter(since(7)), g7=PG.filter(since(7)), cHoy=CA.filter(function(x){return dkey(x.creada)===hoy}), gHoy=PG.filter(function(x){return dkey(x.creada)===hoy});
     function zona(x){return x.provincia?(x.ciudad?x.ciudad+' ('+x.provincia+')':x.provincia):'Sin dato'}
     function hora(t){var d=new Date(t);return('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
